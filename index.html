@@ -48,16 +48,16 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 </head>
 
-<body class="bg-fjuDark text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-fjuRed selection:text-white">
+<body class="bg-slate-50 text-slate-900 font-sans antialiased min-h-screen flex flex-col selection:bg-fjuRed selection:text-white">
 
   <!-- ===================================================================== -->
   <!-- HEADER INSTITUCIONAL CENTRAL FJU                                      -->
   <!-- ===================================================================== -->
-  <header class="sticky top-0 z-30 bg-fjuNavy/95 backdrop-blur-md border-b border-blue-900/70 shadow-lg">
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
       <!-- Identidade Visual & Logo -->
       <div class="flex items-center gap-3.5">
-        <div class="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full p-0.5 bg-gradient-to-tr from-fjuRed via-fjuCyan to-fjuRoyal shadow-neonRed shrink-0 overflow-hidden">
+        <div class="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full p-0.5 bg-gradient-to-tr from-fjuRed via-fjuCyan to-fjuRoyal shadow-md shrink-0 overflow-hidden">
           <img
             id="fjuLogoImg"
             alt="Logo Central FJU"
@@ -67,16 +67,13 @@
 
         <div>
           <div class="flex items-center gap-2 flex-wrap">
-            <h1 class="text-lg sm:text-xl font-black tracking-tight text-white">
-              CENTRAL <span class="text-fjuCyan">FJU</span>
+            <h1 class="text-lg sm:text-xl font-black tracking-tight text-fjuNavy">
+              CENTRAL <span class="text-blue-600">FJU</span>
             </h1>
-            <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-fjuRed/20 text-rose-300 border border-fjuRed/40">
+            <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-rose-50 text-fjuRed border border-rose-200">
               Frequência & Aulas
             </span>
           </div>
-          <p class="text-xs text-slate-300 mt-0.5">
-            Controle de Aulas, Chamada QR Code & Relatórios Semanais
-          </p>
         </div>
       </div>
 
@@ -84,7 +81,7 @@
       <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
         <span
           id="roleBadge"
-          class="hidden px-3 py-1.5 rounded-xl text-xs font-extrabold uppercase tracking-wider border border-fjuCyan/50 bg-fjuCyan/15 text-fjuCyan"
+          class="hidden px-3 py-1.5 rounded-xl text-xs font-extrabold uppercase tracking-wider border border-blue-200 bg-blue-50 text-blue-700"
         >
           Professor
         </span>
@@ -92,7 +89,7 @@
         <button
           id="btnSwitchRole"
           type="button"
-          class="hidden px-3 py-2 rounded-xl text-xs font-bold bg-fjuSurface hover:bg-blue-900 text-slate-200 border border-blue-700/70 transition cursor-pointer"
+          class="hidden px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 transition cursor-pointer"
         >
           Trocar Acesso
         </button>
@@ -100,7 +97,7 @@
         <button
           id="btnToggleSupabaseModal"
           type="button"
-          class="hidden flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold border border-blue-700/70 bg-fjuCard hover:bg-fjuSurface transition cursor-pointer"
+          class="hidden flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 transition cursor-pointer shadow-sm"
           title="Configurar conexão com Supabase"
         >
           <span id="dbStatusDot" class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
@@ -165,271 +162,296 @@
             >
               <span>📲 Copiar Link QR Code Alunos</span>
             </button>
+
+            <button
+              id="btnLoadDemoData"
+              type="button"
+              class="px-3 py-2 rounded-xl text-xs font-bold bg-amber-500/25 hover:bg-amber-500/40 text-amber-200 border border-amber-400/50 transition flex items-center gap-1.5 cursor-pointer"
+              title="Preencher todas as aulas com alunos e frequências fictícias para teste (apenas na tela, sem sujar o Supabase)"
+            >
+              <span>🧪 Carregar Dados de Teste</span>
+            </button>
+
+            <button
+              id="btnClearDemoData"
+              type="button"
+              class="hidden px-3 py-2 rounded-xl text-xs font-bold bg-rose-950/90 hover:bg-fjuRed text-rose-200 border border-rose-500/50 transition flex items-center gap-1.5 cursor-pointer"
+              title="Remover dados de teste e voltar aos dados reais"
+            >
+              <span>✖ Limpar Teste</span>
+            </button>
           </div>
         </div>
 
-        <!-- Ações de Exportação PDF & Limpeza Pós-Exportação -->
-        <div class="flex flex-wrap items-center gap-2.5">
-          <button
-            id="btnExportPDF"
-            type="button"
-            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-[#450A0A] hover:bg-[#B91C1C] text-white border border-red-300/60 shadow-lg transition flex items-center gap-2 cursor-pointer"
-          >
-            <span>📄 Exportar Relatório em PDF</span>
-          </button>
+        <!-- Exportação PDF & Limpeza de Fotos -->
+        <div class="flex flex-col sm:items-end gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              id="btnExportPDF"
+              type="button"
+              class="px-4 py-2.5 rounded-xl bg-white hover:bg-red-50 text-[#7F1D1D] font-extrabold text-xs sm:text-sm shadow-lg transition flex items-center gap-2 cursor-pointer"
+            >
+              <span>📄 Exportar Relatório em PDF</span>
+            </button>
 
-          <button
-            id="btnCleanupPhotos"
-            type="button"
-            class="hidden px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-amber-500/25 hover:bg-amber-500/35 text-amber-200 border border-amber-400/50 transition flex items-center gap-2 cursor-pointer"
-            title="Apagar fotos da semana após exportar o relatório"
-          >
-            <span>🧹 Apagar Fotos</span>
-          </button>
+            <button
+              id="btnCleanupPhotos"
+              type="button"
+              class="hidden px-3.5 py-2.5 rounded-xl bg-[#450A0A] hover:bg-fjuRed text-red-100 border border-red-400/50 font-bold text-xs transition cursor-pointer"
+            >
+              🗑️ Apagar Fotos
+            </button>
+          </div>
+          <span id="weekExportBadge" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#450A0A]/80 border border-red-400/40 text-red-100">
+            Aguardando exportação
+          </span>
         </div>
-      </div>
-
-      <!-- Aviso sobre ciclo das fotos (apagar após exportar / máximo 10 dias) -->
-      <div class="mt-3 pt-3 border-t border-red-400/35 flex flex-wrap items-center justify-between gap-2 text-xs text-red-100/90">
-        <p>
-          <strong class="text-white">Política de Fotos:</strong> As imagens ficam disponíveis no relatório até a exportação semanal em PDF e expiram automaticamente após <strong class="text-white">10 dias</strong>.
-        </p>
-        <span id="weekExportBadge" class="px-2.5 py-1 rounded-full font-semibold bg-[#450A0A]/80 border border-red-400/40 text-red-100">
-          Aguardando exportação da semana
-        </span>
       </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- SEÇÃO EXCLUSIVA DO ALUNO (ACESSO LIVRE / QR CODE)                  -->
+    <!-- PORTAL DO ALUNO: MINHAS AULAS CADASTRADAS (ACESSO LIVRE QR CODE)    -->
     <!-- =================================================================== -->
-    <section id="studentPortalSection" class="hidden space-y-6">
-      <!-- Identificação rápida do Aluno no aparelho -->
-      <div class="rounded-2xl bg-gradient-to-br from-[#0B2559] via-[#102E6E] to-[#081940] border border-fjuCyan/50 p-4 sm:p-5 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <section id="studentPortalSection" class="hidden rounded-2xl bg-gradient-to-br from-[#0A1638] via-[#0D1C47] to-[#102563] border border-blue-700/60 p-5 shadow-xl space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-fjuCyan/20 text-fjuCyan border border-fjuCyan/40">
-            Área do Aluno • Acesso Livre
-          </span>
-          <h2 id="studentGreetingTitle" class="text-lg sm:text-xl font-black text-white mt-1.5">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-fjuCyan">Portal do Aluno • QR Code</span>
+          <h2 id="studentGreetingTitle" class="text-lg sm:text-xl font-black text-white mt-0.5">
             Bem-vindo(a) à Central FJU!
           </h2>
-          <p id="studentGreetingSub" class="text-xs sm:text-sm text-blue-200 mt-0.5">
-            Cadastre-se nas aulas abaixo ou confirme sua presença quando o professor liberar o check-in.
+          <p id="studentGreetingSub" class="text-xs text-slate-300 mt-0.5">
+            Cadastre-se nas aulas abaixo ou informe seu Nome, WhatsApp e Tribo para ver suas aulas.
           </p>
         </div>
 
-        <button
-          id="btnEditStudentProfile"
-          type="button"
-          class="px-4 py-2.5 rounded-xl text-xs font-extrabold bg-[#07132E] hover:bg-blue-950 text-fjuCyan border border-fjuCyan/50 transition self-start sm:self-auto cursor-pointer"
-        >
-          👤 Meus Dados (Nome / WhatsApp)
-        </button>
+        <div class="flex items-center gap-2 flex-wrap">
+          <button
+            id="btnStudentRegister"
+            type="button"
+            class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white shadow transition cursor-pointer"
+          >
+            📝 Cadastrar
+          </button>
+          <button
+            id="btnStudentLogin"
+            type="button"
+            class="px-3.5 py-2 rounded-xl text-xs font-bold bg-fjuSurface hover:bg-blue-900 text-fjuCyan border border-fjuCyan/40 transition cursor-pointer"
+          >
+            🔑 Entrar
+          </button>
+        </div>
       </div>
 
-      <!-- Bloco Superior: Minhas Aulas Cadastradas -->
-      <div class="rounded-2xl bg-[#07132E] border border-emerald-500/50 p-4 sm:p-5 shadow-xl space-y-4">
-        <div class="flex items-center justify-between gap-2 flex-wrap">
-          <div>
-            <h3 class="text-base sm:text-lg font-extrabold text-white flex items-center gap-2">
-              <span class="w-1.5 h-5 rounded-full bg-emerald-400 inline-block"></span>
-              <span>Minhas Aulas Cadastradas</span>
-            </h3>
-            <p class="text-xs text-slate-400 mt-0.5">
-              Quando o professor liberar o check-in na sala, o botão verde ficará disponível por 10 minutos.
-            </p>
-          </div>
-          <span id="studentEnrolledCountBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
+      <div class="pt-2 border-t border-blue-900/70 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-emerald-300">
+            Minhas Aulas Cadastradas
+          </h3>
+          <span id="studentEnrolledCountBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
             0 aula(s)
           </span>
         </div>
 
-        <div id="studentEnrolledContainer" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5"></div>
+        <div id="studentEnrolledContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
       </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- SEÇÃO 1: SELETOR DE DIA DA SEMANA & AULAS DO DIA                     -->
+    <!-- GRADE DE DIAS E AULAS (COMPARTILHADA ENTRE PERFIS)                  -->
     <!-- =================================================================== -->
-    <section id="scheduleBrowserSection" class="space-y-4">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+    <section class="space-y-4">
+      <div class="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 class="text-lg sm:text-xl font-extrabold text-white flex items-center gap-2">
-            <span class="w-1.5 h-6 rounded-full bg-fjuRed inline-block"></span>
-            <span id="scheduleSectionHeading">Relatório de aulas</span>
+          <h2 id="scheduleSectionHeading" class="text-xl sm:text-2xl font-black text-fjuNavy">
+            Relatório de aulas
           </h2>
-          <p id="scheduleSectionSubheading" class="text-xs sm:text-sm text-slate-400 mt-0.5">
+          <p id="scheduleSectionSubheading" class="text-xs sm:text-sm text-slate-600">
             Selecione um dia para visualizar as aulas e preencher a frequência.
           </p>
         </div>
-        <div id="selectedDayDatePreview" class="text-xs font-bold text-fjuCyan bg-fjuCard px-3 py-1.5 rounded-lg border border-blue-800/70"></div>
+
+        <div id="teacherStudentsSummaryBar" class="hidden flex items-center gap-2">
+          <button
+            id="btnOpenStudentsStatsModal"
+            type="button"
+            class="px-4 py-2 rounded-xl text-xs font-extrabold bg-fjuNavy hover:bg-fjuRoyal text-fjuCyan border border-blue-700/60 shadow transition flex items-center gap-2 cursor-pointer"
+          >
+            <span>📊 Ver Frequência dos Alunos</span>
+          </button>
+        </div>
       </div>
 
-      <!-- Grade dos 7 Dias da Semana (Tom 1: Azul Royal) -->
+      <!-- Abas dos Dias da Semana -->
       <div id="daysTabsContainer" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5"></div>
 
-      <!-- Cards das Aulas do Dia Selecionado (Tom 2: Azul Marinho Profundo) -->
-      <div id="dayClassesContainer" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 pt-1"></div>
+      <!-- Card Container das Aulas do Dia Selecionado -->
+      <div class="rounded-2xl bg-gradient-to-br from-[#0A1638] via-[#0D1C47] to-[#102563] border border-blue-700/60 p-4 sm:p-5 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-blue-900/70">
+          <p id="selectedDayDatePreview" class="text-sm sm:text-base font-extrabold text-white">
+            Carregando dia...
+          </p>
+          <span class="text-[11px] font-semibold text-sky-300">
+            Sincronizado em tempo real
+          </span>
+        </div>
+
+        <div id="dayClassesContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- SEÇÃO 2: DASHBOARD & RANKING SEMANAL (APENAS ADMINISTRADOR)         -->
+    <!-- DASHBOARD SEMANAL & RANKINGS (EXCLUSIVO ADMINISTRADOR)              -->
     <!-- =================================================================== -->
-    <section id="adminDashboardSection" class="rounded-3xl bg-gradient-to-br from-[#06281E] via-[#093A2B] to-[#051F17] border border-emerald-500/40 p-4 sm:p-6 shadow-2xl space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-        <div>
-          <h2 class="text-lg sm:text-xl font-extrabold text-white flex items-center gap-2">
-            <span class="w-1.5 h-6 rounded-full bg-emerald-400 inline-block"></span>
-            <span>Dashboard & Ranking Semanal</span>
-          </h2>
-          <p class="text-xs sm:text-sm text-emerald-200/80 mt-0.5">
-            Consolidado automático de frequência, aulas preenchidas e classificação de presença da semana selecionada.
-          </p>
+    <section id="adminDashboardSection" class="rounded-2xl bg-gradient-to-br from-[#064E3B] via-[#065F46] to-[#022C22] border border-emerald-400/40 p-5 shadow-xl space-y-5">
+      <div>
+        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-200">
+          Painel Estratégico • Administração
+        </span>
+        <h2 class="text-xl sm:text-2xl font-black text-white mt-0.5">
+          Dashboard Semanal & Rankings
+        </h2>
+      </div>
+
+      <!-- KPIs -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <div class="rounded-2xl bg-[#022C22]/80 border border-emerald-400/30 p-4">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-200">Total de Alunos</p>
+          <p id="kpiTotalStudents" class="text-3xl font-black text-white mt-1">0</p>
+          <p class="text-[11px] text-emerald-100/80 mt-0.5">Soma de todas as aulas da semana</p>
+        </div>
+
+        <div class="rounded-2xl bg-[#022C22]/80 border border-emerald-400/30 p-4">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-200">Pela 1ª Vez</p>
+          <p id="kpiFirstTimeStudents" class="text-3xl font-black text-emerald-300 mt-1">0</p>
+          <p id="kpiFirstTimeRate" class="text-[11px] text-emerald-100/80 mt-0.5">0% do público total</p>
+        </div>
+
+        <div class="rounded-2xl bg-[#022C22]/80 border border-emerald-400/30 p-4">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-200">Aulas Lançadas</p>
+          <p id="kpiFilledClasses" class="text-3xl font-black text-white mt-1">0 / 0</p>
+          <p id="kpiPendingClasses" class="text-[11px] text-emerald-100/80 mt-0.5">0 pendente(s) na semana</p>
+        </div>
+
+        <div class="rounded-2xl bg-[#022C22]/80 border border-emerald-400/30 p-4">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-200">Aula Destaque</p>
+          <p id="kpiTopClassName" class="text-lg font-black text-white mt-1 truncate">—</p>
+          <p id="kpiTopClassCount" class="text-[11px] text-emerald-100/80 mt-0.5">Nenhum lançamento ainda</p>
         </div>
       </div>
 
-      <!-- KPIs da Semana -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="rounded-2xl bg-[#072B20]/90 border border-emerald-500/35 p-4 shadow-lg">
-          <p class="text-xs font-bold uppercase tracking-wider text-emerald-200/80">Total de Alunos na Semana</p>
-          <p id="kpiTotalStudents" class="text-3xl font-black text-white mt-2">0</p>
-          <p class="text-xs text-emerald-300/75 mt-1">Soma de todas as aulas lançadas</p>
+      <!-- Tabela Ranking das Aulas -->
+      <div class="rounded-2xl bg-[#022C22]/75 border border-emerald-400/30 overflow-hidden">
+        <div class="px-4 py-3 border-b border-emerald-500/30 flex items-center justify-between">
+          <h3 class="text-sm font-extrabold text-white">🏆 Ranking das Aulas (Semana)</h3>
         </div>
-
-        <div class="rounded-2xl bg-[#072B20]/90 border border-emerald-400/50 p-4 shadow-lg">
-          <p class="text-xs font-bold uppercase tracking-wider text-emerald-300">Alunos pela 1ª Vez</p>
-          <p id="kpiFirstTimeStudents" class="text-3xl font-black text-emerald-300 mt-2">0</p>
-          <p id="kpiFirstTimeRate" class="text-xs text-emerald-200/80 mt-1">0% do público total</p>
-        </div>
-
-        <div class="rounded-2xl bg-[#072B20]/90 border border-teal-400/40 p-4 shadow-lg">
-          <p class="text-xs font-bold uppercase tracking-wider text-teal-200">Aulas Preenchidas</p>
-          <p id="kpiFilledClasses" class="text-3xl font-black text-teal-300 mt-2">0 / 0</p>
-          <p id="kpiPendingClasses" class="text-xs text-emerald-200/80 mt-1">0 pendentes na semana</p>
-        </div>
-
-        <div class="rounded-2xl bg-[#072B20]/90 border border-lime-400/40 p-4 shadow-lg">
-          <p class="text-xs font-bold uppercase tracking-wider text-lime-200">Aula Destaque (Maior Público)</p>
-          <p id="kpiTopClassName" class="text-base sm:text-lg font-black text-white mt-2 truncate">—</p>
-          <p id="kpiTopClassCount" class="text-xs text-lime-300 mt-1">Nenhum lançamento ainda</p>
-        </div>
-      </div>
-
-      <!-- Tabela de Ranking das Aulas -->
-      <div class="rounded-2xl bg-[#06241B]/95 border border-emerald-500/35 overflow-hidden shadow-xl">
-        <div class="px-4 sm:px-6 py-4 border-b border-emerald-500/30 flex flex-wrap items-center justify-between gap-2 bg-[#083125]">
-          <div>
-            <h3 class="text-base font-extrabold text-white">🏆 Ranking de Frequência das Aulas</h3>
-            <p class="text-xs text-emerald-200/80">Ordenado do maior para o menor número de alunos presentes na semana</p>
-          </div>
-          <span class="text-xs font-semibold text-emerald-300">Atualizado em tempo real</span>
-        </div>
-
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
-            <thead>
-              <tr class="bg-[#051D16] text-[11px] font-bold uppercase tracking-wider text-emerald-200/80 border-b border-emerald-500/30">
-                <th class="py-3 px-4">Posição</th>
-                <th class="py-3 px-4">Aula</th>
-                <th class="py-3 px-4">Dia / Horário</th>
-                <th class="py-3 px-4">Professor</th>
-                <th class="py-3 px-4 text-right">Total Alunos</th>
-                <th class="py-3 px-4 text-right">1ª Vez</th>
-                <th class="py-3 px-4">Status</th>
+            <thead class="bg-[#011F18] text-[11px] font-bold uppercase tracking-wider text-emerald-200 border-b border-emerald-500/30">
+              <tr>
+                <th class="py-2.5 px-4">Posição</th>
+                <th class="py-2.5 px-4">Aula</th>
+                <th class="py-2.5 px-4">Dia / Horário</th>
+                <th class="py-2.5 px-4">Professor</th>
+                <th class="py-2.5 px-4 text-right">Alunos</th>
+                <th class="py-2.5 px-4 text-right">1ª Vez</th>
+                <th class="py-2.5 px-4">Status</th>
               </tr>
             </thead>
-            <tbody id="rankingTableBody" class="divide-y divide-emerald-500/20 text-sm"></tbody>
+            <tbody id="rankingTableBody" class="divide-y divide-emerald-800/50 text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tabela Ranking das Tribos -->
+      <div class="rounded-2xl bg-[#022C22]/75 border border-emerald-400/30 overflow-hidden">
+        <div class="px-4 py-3 border-b border-emerald-500/30 flex items-center justify-between gap-2 flex-wrap">
+          <h3 class="text-sm font-extrabold text-white">🛡️ Ranking das Tribos</h3>
+          <span id="tribesTotalBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">
+            0 aluno(s) vinculados
+          </span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-[#011F18] text-[11px] font-bold uppercase tracking-wider text-emerald-200 border-b border-emerald-500/30">
+              <tr>
+                <th class="py-2.5 px-4">Posição</th>
+                <th class="py-2.5 px-4">Tribo</th>
+                <th class="py-2.5 px-4 text-right">Total de Alunos</th>
+                <th class="py-2.5 px-4 text-right">Participação</th>
+              </tr>
+            </thead>
+            <tbody id="tribesRankingTableBody" class="divide-y divide-emerald-800/50 text-sm"></tbody>
           </table>
         </div>
       </div>
     </section>
-
   </main>
 
   <!-- ===================================================================== -->
-  <!-- FOOTER                                                                -->
+  <!-- MODAL DE ACESSO (ALUNO LIVRE, PROFESSOR E ADMINISTRADOR)              -->
   <!-- ===================================================================== -->
-  <footer class="border-t border-blue-900/60 bg-fjuNavy/80 py-4 px-4 text-center text-xs text-slate-400">
-    Central FJU • Sistema de Controle de Aulas, Chamada QR Code & Relatórios Semanais
-  </footer>
-
-  <!-- ===================================================================== -->
-  <!-- MODAL DE ESCOLHA DE PERFIL & SENHA DE ACESSO (3 OPÇÕES)               -->
-  <!-- ===================================================================== -->
-  <div id="authModal" class="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-fjuDark/95 backdrop-blur-md">
-    <div class="w-full max-w-md rounded-2xl bg-fjuCard border border-blue-700/80 shadow-2xl overflow-hidden">
-      <div class="px-6 py-5 bg-gradient-to-r from-fjuNavy to-fjuRoyal border-b border-blue-800/70 flex items-center gap-3.5">
-        <div class="w-12 h-12 rounded-full p-0.5 bg-gradient-to-tr from-fjuRed via-fjuCyan to-fjuRoyal shrink-0 overflow-hidden">
-          <img id="authModalLogoImg" alt="Logo Central FJU" class="w-full h-full object-cover rounded-full bg-fjuNavy" />
+  <div id="authModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/75 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl bg-fjuCard border border-blue-700/70 p-6 shadow-2xl space-y-5">
+      <div class="flex flex-col items-center text-center gap-2">
+        <div class="w-16 h-16 rounded-full p-0.5 bg-gradient-to-tr from-fjuRed via-fjuCyan to-fjuRoyal shadow-lg overflow-hidden">
+          <img id="authModalLogoImg" alt="Central FJU" class="w-full h-full object-cover rounded-full bg-fjuNavy" />
         </div>
+        <h2 class="text-xl font-black text-white">CENTRAL <span class="text-fjuCyan">FJU</span></h2>
+        <p class="text-xs text-slate-300">Escolha como deseja acessar o sistema:</p>
+      </div>
+
+      <button
+        id="btnEnterAsStudent"
+        type="button"
+        class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:brightness-110 text-fjuDark font-black text-sm shadow-lg transition cursor-pointer"
+      >
+        🎓 Sou Aluno (Acesso Livre)
+      </button>
+
+      <div class="relative flex items-center justify-center">
+        <div class="border-t border-blue-800/80 w-full"></div>
+        <span class="bg-fjuCard px-3 text-[11px] font-bold uppercase tracking-wider text-slate-400 shrink-0">
+          ou acesso restrito
+        </span>
+        <div class="border-t border-blue-800/80 w-full"></div>
+      </div>
+
+      <form id="authForm" class="space-y-3">
         <div>
-          <h2 class="text-lg font-black text-white tracking-tight">CENTRAL <span class="text-fjuCyan">FJU</span></h2>
-          <p class="text-xs text-slate-300 font-medium">Escolha como deseja acessar o sistema</p>
+          <label for="inputAccessPassword" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+            Senha (Professor ou Administrador)
+          </label>
+          <input
+            id="inputAccessPassword"
+            type="password"
+            placeholder="Digite sua senha de acesso"
+            class="w-full rounded-xl bg-fjuSurface border border-blue-800/80 focus:border-fjuCyan focus:outline-none px-4 py-2.5 text-white text-sm"
+          />
         </div>
-      </div>
-
-      <div class="p-6 space-y-4">
-        <!-- Opção 1: Aluno (Acesso Livre sem Senha) -->
+        <p id="authErrorMsg" class="hidden text-xs font-bold text-rose-400">
+          Senha incorreta. Tente novamente.
+        </p>
         <button
-          id="btnEnterAsStudent"
-          type="button"
-          class="w-full p-4 rounded-2xl bg-gradient-to-r from-fjuCyan to-fjuBlue text-fjuDark hover:brightness-110 shadow-neonCyan transition flex items-center justify-between gap-3 text-left cursor-pointer"
+          type="submit"
+          class="w-full py-2.5 rounded-xl bg-fjuBlue hover:bg-blue-600 text-white font-extrabold text-sm shadow transition cursor-pointer"
         >
-          <div>
-            <p class="text-sm sm:text-base font-black">🎓 Sou Aluno (Acesso Livre)</p>
-            <p class="text-xs font-semibold opacity-85">Cadastrar nas aulas e marcar presença via QR Code</p>
-          </div>
-          <span class="text-lg font-black">→</span>
+          Entrar com Senha
         </button>
-
-        <div class="relative flex py-1 items-center">
-          <div class="flex-grow border-t border-blue-800/80"></div>
-          <span class="flex-shrink mx-3 text-[11px] font-bold uppercase tracking-wider text-slate-400">Professor ou Administrador</span>
-          <div class="flex-grow border-t border-blue-800/80"></div>
-        </div>
-
-        <!-- Opções 2 e 3: Professor ou Administrador (com senha) -->
-        <form id="authForm" class="space-y-3.5">
-          <div>
-            <label for="inputAccessPassword" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
-              Senha (Professor ou Administrador)
-            </label>
-            <input
-              id="inputAccessPassword"
-              type="password"
-              required
-              autocomplete="current-password"
-              placeholder="Digite a senha de acesso"
-              class="w-full rounded-xl bg-fjuSurface border border-blue-800/80 focus:border-fjuCyan focus:outline-none px-4 py-3 text-white text-sm font-semibold"
-            />
-          </div>
-
-          <p id="authErrorMsg" class="hidden text-xs font-semibold text-red-300 bg-fjuRed/15 border border-fjuRed/40 rounded-xl px-3.5 py-2.5">
-            Senha incorreta. Verifique e tente novamente.
-          </p>
-
-          <button
-            type="submit"
-            class="w-full py-3 rounded-xl text-sm font-extrabold bg-fjuRoyal hover:bg-blue-800 text-white border border-blue-600/70 transition cursor-pointer"
-          >
-            Entrar como Professor / Adm
-          </button>
-        </form>
-      </div>
+      </form>
     </div>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL DE CADASTRO / IDENTIFICAÇÃO DO ALUNO NA AULA                    -->
+  <!-- MODAL DE CADASTRO DO ALUNO (NOME, WHATSAPP E TRIBO)                   -->
   <!-- ===================================================================== -->
   <div id="studentEnrollModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
     <div class="w-full max-w-md rounded-2xl bg-fjuCard border border-blue-700/70 shadow-2xl overflow-hidden">
       <div class="px-5 py-4 bg-gradient-to-r from-fjuNavy to-fjuRoyal border-b border-blue-800/70 flex items-center justify-between gap-3">
         <div>
-          <span id="enrollClassMeta" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-fjuCyan/20 text-fjuCyan border border-fjuCyan/40"></span>
-          <h3 id="enrollClassTitle" class="text-base sm:text-lg font-extrabold text-white mt-1">Cadastrar na Aula</h3>
+          <p id="enrollClassMeta" class="text-[11px] font-bold uppercase tracking-wider text-fjuCyan">Identificação do Aluno</p>
+          <h3 id="enrollClassTitle" class="text-base font-extrabold text-white">Cadastrar na Aula</h3>
         </div>
-        <button id="btnCloseEnrollModal" type="button" class="text-slate-300 hover:text-white p-1.5 rounded-lg hover:bg-white/10 transition cursor-pointer">
+        <button id="btnCloseEnrollModal" type="button" class="text-slate-300 hover:text-white p-2 rounded-xl hover:bg-white/10 transition cursor-pointer">
           ✕
         </button>
       </div>
@@ -439,46 +461,61 @@
 
         <div>
           <label for="inputStudentName" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
-            Nome Completo *
+            Nome Completo
           </label>
           <input
             id="inputStudentName"
             type="text"
             required
-            maxlength="100"
-            placeholder="Digite seu nome completo"
-            class="w-full rounded-xl bg-fjuSurface border border-blue-800/80 focus:border-fjuCyan focus:outline-none px-3.5 py-2.5 text-white text-sm"
+            placeholder="Ex.: Lucas Oliveira"
+            class="w-full rounded-xl bg-fjuSurface border border-blue-800/80 focus:border-fjuCyan focus:outline-none px-4 py-2.5 text-white text-sm"
           />
         </div>
 
         <div>
           <label for="inputStudentWhatsapp" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
-            WhatsApp (com DDD) *
+            WhatsApp (com DDD)
           </label>
           <input
             id="inputStudentWhatsapp"
             type="tel"
             required
-            maxlength="25"
-            placeholder="Ex: (11) 99999-9999"
-            class="w-full rounded-xl bg-fjuSurface border border-blue-800/80 focus:border-fjuCyan focus:outline-none px-3.5 py-2.5 text-white text-sm"
+            placeholder="(11) 99999-9999"
+            class="w-full rounded-xl bg-fjuSurface border border-blue-800/80 focus:border-fjuCyan focus:outline-none px-4 py-2.5 text-white text-sm"
           />
         </div>
 
-        <div class="flex items-center justify-end gap-2.5 pt-2 border-t border-blue-900/70">
-          <button
-            id="btnCancelEnroll"
-            type="button"
-            class="px-4 py-2 rounded-xl text-xs font-bold bg-fjuSurface hover:bg-slate-800 text-slate-300 border border-slate-700 cursor-pointer"
+        <div>
+          <label for="inputStudentTribe" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+            Tribo
+          </label>
+          <select
+            id="inputStudentTribe"
+            required
+            class="w-full rounded-xl bg-fjuSurface border border-blue-800/80 focus:border-fjuCyan focus:outline-none px-4 py-2.5 text-white text-sm"
           >
+            <option value="">Selecione sua tribo...</option>
+            <option value="Aser">Aser</option>
+            <option value="Issacar">Issacar</option>
+            <option value="Zebulom">Zebulom</option>
+            <option value="Gade">Gade</option>
+            <option value="Judá">Judá</option>
+            <option value="Naftali">Naftali</option>
+            <option value="Rúben">Rúben</option>
+            <option value="Simeão">Simeão</option>
+            <option value="Levi">Levi</option>
+            <option value="Benjamim">Benjamim</option>
+            <option value="Efraim">Efraim</option>
+            <option value="Manassés">Manassés</option>
+          </select>
+        </div>
+
+        <div class="flex items-center justify-end gap-2.5 pt-2">
+          <button id="btnCancelEnroll" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-fjuSurface text-slate-300 hover:bg-slate-800 border border-slate-700 cursor-pointer">
             Cancelar
           </button>
-          <button
-            id="btnConfirmEnroll"
-            type="submit"
-            class="px-5 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-fjuCyan to-fjuBlue text-fjuDark hover:brightness-110 shadow-neonCyan cursor-pointer"
-          >
-            Confirmar Cadastro
+          <button type="submit" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white shadow cursor-pointer">
+            Salvar Cadastro
           </button>
         </div>
       </form>
@@ -486,18 +523,65 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL DE CRIAR NOVA AULA (EXCLUSIVO ADMINISTRADOR)                    -->
+  <!-- MODAL DE ENTRAR DO ALUNO (APENAS WHATSAPP)                            -->
+  <!-- ===================================================================== -->
+  <div id="studentLoginModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl bg-fjuCard border border-blue-700/70 shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 bg-gradient-to-r from-fjuNavy to-fjuRoyal border-b border-blue-800/70 flex items-center justify-between gap-3">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-fjuCyan">Acesso Rápido</p>
+          <h3 class="text-base font-extrabold text-white">Entrar com WhatsApp</h3>
+        </div>
+        <button id="btnCloseStudentLoginModal" type="button" class="text-slate-300 hover:text-white p-2 rounded-xl hover:bg-white/10 transition cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <form id="studentLoginForm" class="p-5 space-y-4">
+        <p class="text-xs text-slate-300">
+          Já possui cadastro? Digite apenas o seu número de WhatsApp para carregar suas aulas.
+        </p>
+
+        <div>
+          <label for="inputLoginStudentWhatsapp" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+            WhatsApp (com DDD)
+          </label>
+          <input
+            id="inputLoginStudentWhatsapp"
+            type="tel"
+            required
+            placeholder="(11) 99999-9999"
+            class="w-full rounded-xl bg-fjuSurface border border-blue-800/80 focus:border-fjuCyan focus:outline-none px-4 py-2.5 text-white text-sm"
+          />
+        </div>
+
+        <p id="studentLoginErrorMsg" class="hidden text-xs font-bold text-rose-400">
+          WhatsApp não encontrado. Clique em "Cadastrar" para criar seu cadastro.
+        </p>
+
+        <div class="flex items-center justify-end gap-2.5 pt-2">
+          <button id="btnCancelStudentLogin" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-fjuSurface text-slate-300 hover:bg-slate-800 border border-slate-700 cursor-pointer">
+            Cancelar
+          </button>
+          <button type="submit" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-fjuBlue hover:bg-blue-600 text-white shadow cursor-pointer">
+            Entrar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL CRIAR NOVA AULA (EXCLUSIVO ADMINISTRADOR)                       -->
   <!-- ===================================================================== -->
   <div id="newClassModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
     <div class="w-full max-w-md rounded-2xl bg-fjuCard border border-blue-700/70 shadow-2xl overflow-hidden">
       <div class="px-5 py-4 bg-gradient-to-r from-fjuNavy to-fjuRoyal border-b border-blue-800/70 flex items-center justify-between gap-3">
         <div>
-          <span id="newClassDayLabel" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-fjuCyan/20 text-fjuCyan border border-fjuCyan/40">
-            Nova Aula
-          </span>
-          <h3 class="text-base sm:text-lg font-extrabold text-white mt-1">Criar Nova Aula na Grade</h3>
+          <p id="newClassDayLabel" class="text-[11px] font-bold uppercase tracking-wider text-fjuCyan">Dia selecionado</p>
+          <h3 class="text-base font-extrabold text-white">Criar Nova Aula</h3>
         </div>
-        <button id="btnCloseNewClassModal" type="button" class="text-slate-300 hover:text-white p-1.5 rounded-lg hover:bg-white/10 transition cursor-pointer">
+        <button id="btnCloseNewClassModal" type="button" class="text-slate-300 hover:text-white p-2 rounded-xl hover:bg-white/10 transition cursor-pointer">
           ✕
         </button>
       </div>
@@ -505,44 +589,35 @@
       <form id="newClassForm" class="p-5 space-y-4">
         <div>
           <label for="inputNewClassName" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
-            Nome da Aula *
+            Nome da Aula
           </label>
           <input
             id="inputNewClassName"
             type="text"
             required
-            maxlength="80"
-            placeholder="Ex: Teatro, Inglês Avançado, Violino..."
-            class="w-full rounded-xl bg-fjuSurface border border-blue-800/80 focus:border-fjuCyan focus:outline-none px-3.5 py-2.5 text-white text-sm"
+            placeholder="Ex.: Fotografia"
+            class="w-full rounded-xl bg-fjuSurface border border-blue-800/80 focus:border-fjuCyan focus:outline-none px-4 py-2.5 text-white text-sm"
           />
         </div>
 
         <div>
           <label for="inputNewClassTime" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
-            Horário da Aula *
+            Horário
           </label>
           <input
             id="inputNewClassTime"
             type="text"
             required
-            maxlength="20"
-            placeholder="Ex: 16h30"
-            class="w-full rounded-xl bg-fjuSurface border border-blue-800/80 focus:border-fjuCyan focus:outline-none px-3.5 py-2.5 text-white text-sm"
+            placeholder="Ex.: 19h00"
+            class="w-full rounded-xl bg-fjuSurface border border-blue-800/80 focus:border-fjuCyan focus:outline-none px-4 py-2.5 text-white text-sm"
           />
         </div>
 
-        <div class="flex items-center justify-end gap-2.5 pt-2 border-t border-blue-900/70">
-          <button
-            id="btnCancelNewClass"
-            type="button"
-            class="px-4 py-2 rounded-xl text-xs font-bold bg-fjuSurface hover:bg-slate-800 text-slate-300 border border-slate-700 cursor-pointer"
-          >
+        <div class="flex items-center justify-end gap-2.5 pt-2">
+          <button id="btnCancelNewClass" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-fjuSurface text-slate-300 hover:bg-slate-800 border border-slate-700 cursor-pointer">
             Cancelar
           </button>
-          <button
-            type="submit"
-            class="px-5 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-fjuCyan to-fjuBlue text-fjuDark hover:brightness-110 shadow-neonCyan cursor-pointer"
-          >
+          <button type="submit" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white shadow cursor-pointer">
             Criar Aula
           </button>
         </div>
@@ -551,38 +626,35 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL DE LANÇAMENTO / EDIÇÃO DE FREQUÊNCIA DA AULA                    -->
+  <!-- MODAL DE LANÇAMENTO DE FREQUÊNCIA E LISTA DE CHAMADA                  -->
   <!-- ===================================================================== -->
-  <div id="attendanceModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-    <div class="w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-2xl bg-fjuCard border border-blue-700/70 shadow-2xl">
-      <!-- Cabeçalho do Modal -->
-      <div class="sticky top-0 z-10 px-5 py-4 bg-gradient-to-r from-fjuNavy to-fjuRoyal border-b border-blue-800/70 flex items-center justify-between gap-3">
+  <div id="attendanceModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="w-full max-w-2xl max-h-[92vh] flex flex-col rounded-2xl bg-fjuCard border border-blue-700/70 shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 bg-gradient-to-r from-fjuNavy to-fjuRoyal border-b border-blue-800/70 flex items-center justify-between gap-3">
         <div>
-          <span id="modalClassMeta" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-fjuRed/25 text-rose-200 border border-fjuRed/40"></span>
-          <h3 id="modalClassTitle" class="text-lg font-extrabold text-white mt-1">Nome da Aula</h3>
+          <p id="modalClassMeta" class="text-[11px] font-bold uppercase tracking-wider text-fjuCyan">Dia • Horário</p>
+          <h3 id="modalClassTitle" class="text-base sm:text-lg font-extrabold text-white">Nome da Aula</h3>
         </div>
         <button id="btnCloseAttendanceModal" type="button" class="text-slate-300 hover:text-white p-2 rounded-xl hover:bg-white/10 transition cursor-pointer">
           ✕
         </button>
       </div>
 
-      <!-- Formulário -->
-      <form id="attendanceForm" class="p-5 space-y-4">
+      <form id="attendanceForm" class="overflow-y-auto p-5 space-y-5 flex-1">
         <input type="hidden" id="formClassId" />
         <input type="hidden" id="formRecordId" />
 
-        <!-- LISTA DE CHAMADA INTEGRADA + LIBERAÇÃO DE CHECK-IN (10 MINUTOS) -->
-        <div class="rounded-xl bg-[#07132E] border border-fjuCyan/40 p-3.5 space-y-3">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <!-- Lista de Chamada Integrada -->
+        <div class="rounded-xl bg-[#07132E] border border-blue-800/80 overflow-hidden">
+          <div class="px-3.5 py-2.5 bg-fjuNavy/90 border-b border-blue-900/70 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <p class="text-xs font-extrabold uppercase tracking-wider text-fjuCyan">
-                📋 Lista de Chamada dos Alunos (<span id="rollCallCountLabel">0</span>)
-              </p>
-              <p id="checkinWindowStatusText" class="text-[11px] text-slate-400 mt-0.5">
-                Check-in via QR Code fechado. Marque manualmente ou libere por 10 min.
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-white">
+                Lista de Chamada (<span id="rollCallCountLabel">0</span>)
+              </h4>
+              <p id="checkinWindowStatusText" class="text-[11px] text-slate-300 mt-0.5">
+                Check-in via QR Code fechado.
               </p>
             </div>
-
             <button
               id="btnToggleCheckinWindow"
               type="button"
@@ -591,147 +663,112 @@
               ⏱️ Liberar Check-in (10 min)
             </button>
           </div>
-
-          <div id="rollCallListContainer" class="max-h-48 overflow-y-auto divide-y divide-blue-900/60 rounded-lg bg-fjuSurface/80 border border-blue-900/70"></div>
+          <div id="rollCallListContainer" class="divide-y divide-blue-900/60 max-h-52 overflow-y-auto"></div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <!-- Quantidade Total de Alunos -->
+        <!-- Campos Numéricos e Data -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
           <div>
             <label for="inputTotalStudents" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
-              Quantidade Total de Alunos *
+              Total de Alunos
             </label>
             <input
               id="inputTotalStudents"
               type="number"
               min="0"
-              max="2000"
               required
-              placeholder="Ex: 28"
-              class="w-full rounded-xl bg-fjuSurface border border-blue-800/80 focus:border-fjuCyan focus:outline-none px-3.5 py-2.5 text-white font-semibold"
+              class="w-full rounded-xl bg-fjuSurface border border-blue-800/80 focus:border-fjuCyan focus:outline-none px-4 py-2 text-white text-sm"
             />
           </div>
 
-          <!-- Quantidade de Alunos pela 1ª Vez -->
           <div>
             <label for="inputFirstTimeStudents" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
-              Pela Primeira Vez na Aula *
+              1ª Vez na Aula
             </label>
             <input
               id="inputFirstTimeStudents"
               type="number"
               min="0"
-              max="2000"
               required
-              placeholder="Ex: 4"
-              class="w-full rounded-xl bg-fjuSurface border border-blue-800/80 focus:border-fjuCyan focus:outline-none px-3.5 py-2.5 text-white font-semibold"
+              class="w-full rounded-xl bg-fjuSurface border border-blue-800/80 focus:border-fjuCyan focus:outline-none px-4 py-2 text-white text-sm"
             />
           </div>
-        </div>
 
-        <!-- Alerta de validação caso 1ª vez > total -->
-        <p id="validationWarning" class="hidden text-xs font-semibold text-rose-300 bg-fjuRed/15 border border-fjuRed/40 rounded-xl px-3.5 py-2">
-          A quantidade de alunos pela 1ª vez não pode ser maior que o total de alunos presentes.
-        </p>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <!-- Data da Aula -->
           <div>
             <label for="inputLessonDate" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
-              Data da Aula *
+              Data da Aula
             </label>
             <input
               id="inputLessonDate"
               type="date"
               required
-              class="w-full rounded-xl bg-fjuSurface border border-blue-800/80 focus:border-fjuCyan focus:outline-none px-3.5 py-2.5 text-white font-semibold"
+              class="w-full rounded-xl bg-fjuSurface border border-blue-800/80 focus:border-fjuCyan focus:outline-none px-4 py-2 text-white text-sm"
+            />
+          </div>
+        </div>
+
+        <p id="validationWarning" class="hidden text-xs font-bold text-rose-400">
+          O número de alunos pela 1ª vez não pode ser maior que o total de alunos.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="inputLessonTheme" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+              Tema da Aula
+            </label>
+            <input
+              id="inputLessonTheme"
+              type="text"
+              required
+              placeholder="Ex.: Fundamentos e prática"
+              class="w-full rounded-xl bg-fjuSurface border border-blue-800/80 focus:border-fjuCyan focus:outline-none px-4 py-2 text-white text-sm"
             />
           </div>
 
-          <!-- Nome do Professor -->
           <div>
             <label for="inputTeacherName" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
-              Professor Responsável *
+              Professor Responsável
             </label>
             <input
               id="inputTeacherName"
               type="text"
               required
-              maxlength="100"
-              placeholder="Nome do professor(a)"
-              class="w-full rounded-xl bg-fjuSurface border border-blue-800/80 focus:border-fjuCyan focus:outline-none px-3.5 py-2.5 text-white"
+              placeholder="Ex.: Prof. Marcos"
+              class="w-full rounded-xl bg-fjuSurface border border-blue-800/80 focus:border-fjuCyan focus:outline-none px-4 py-2 text-white text-sm"
             />
           </div>
         </div>
 
-        <!-- Tema da Aula -->
-        <div>
-          <label for="inputLessonTheme" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
-            Tema da Aula *
+        <!-- Fotos da Aula -->
+        <div class="space-y-2.5">
+          <label for="inputLessonPhotos" class="block text-xs font-bold uppercase tracking-wider text-slate-300">
+            Fotos da Aula (máx. 6)
           </label>
           <input
-            id="inputLessonTheme"
-            type="text"
-            required
-            maxlength="180"
-            placeholder="Ex: Fundamentos de Acordes Maiores / Técnica de Respiração"
-            class="w-full rounded-xl bg-fjuSurface border border-blue-800/80 focus:border-fjuCyan focus:outline-none px-3.5 py-2.5 text-white"
+            id="inputLessonPhotos"
+            type="file"
+            accept="image/*"
+            multiple
+            class="block w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-fjuRoyal file:text-fjuCyan hover:file:bg-blue-800 cursor-pointer"
           />
-        </div>
-
-        <!-- Upload de Fotos da Aula -->
-        <div class="space-y-2.5">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <label for="inputLessonPhotos" class="block text-xs font-bold uppercase tracking-wider text-slate-300">
-              Fotos da Aula (Opcional • Máx. 6 fotos por aula)
-            </label>
-            <span class="text-[11px] text-slate-400">
-              Armazenadas por até 10 dias ou até exportar o PDF
-            </span>
-          </div>
-
-          <label
-            for="inputLessonPhotos"
-            class="flex flex-col items-center justify-center gap-1.5 p-4 rounded-xl border-2 border-dashed border-blue-700/80 hover:border-fjuCyan bg-fjuSurface/60 hover:bg-fjuSurface transition cursor-pointer text-center"
-          >
-            <span class="text-sm font-bold text-fjuCyan">📸 Clique para selecionar ou tirar fotos da aula</span>
-            <span class="text-xs text-slate-400">JPG, PNG ou WEBP (otimizadas automaticamente para o PDF)</span>
-            <input
-              id="inputLessonPhotos"
-              type="file"
-              accept="image/*"
-              multiple
-              class="hidden"
-            />
-          </label>
-
-          <!-- Pré-visualização das Fotos -->
           <div id="modalPhotosPreview" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
         </div>
 
-        <!-- Botões do Modal -->
-        <div class="pt-3 border-t border-blue-900/70 flex flex-wrap items-center justify-between gap-3">
+        <!-- Botões de Ação -->
+        <div class="flex flex-wrap items-center justify-between gap-2.5 pt-3 border-t border-blue-900/70">
           <button
             id="btnDeleteRecord"
             type="button"
-            class="hidden px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-950 hover:bg-rose-900 text-rose-200 border border-rose-700/60 transition cursor-pointer"
+            class="hidden px-4 py-2 rounded-xl text-xs font-bold bg-rose-950/80 hover:bg-fjuRed text-rose-200 border border-rose-700/50 cursor-pointer"
           >
             🗑️ Excluir Lançamento
           </button>
 
           <div class="flex items-center gap-2.5 ml-auto">
-            <button
-              id="btnCancelAttendance"
-              type="button"
-              class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-fjuSurface hover:bg-slate-800 text-slate-300 border border-slate-700 transition cursor-pointer"
-            >
+            <button id="btnCancelAttendance" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-fjuSurface text-slate-300 hover:bg-slate-800 border border-slate-700 cursor-pointer">
               Cancelar
             </button>
-            <button
-              id="btnSaveAttendance"
-              type="submit"
-              class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-fjuCyan to-fjuBlue text-fjuDark hover:brightness-110 shadow-neonCyan transition cursor-pointer"
-            >
+            <button id="btnSaveAttendance" type="submit" class="px-5 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white shadow cursor-pointer">
               Salvar Frequência
             </button>
           </div>
@@ -741,192 +778,206 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL DE CONFIGURAÇÃO DO SUPABASE + SCRIPT SQL PRONTO                 -->
+  <!-- MODAL DE CONFIGURAÇÃO DO SUPABASE (ADMIN)                             -->
   <!-- ===================================================================== -->
   <div id="supabaseModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-    <div class="w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-2xl bg-fjuCard border border-blue-700/70 shadow-2xl">
-      <div class="sticky top-0 z-10 px-5 py-4 bg-gradient-to-r from-fjuNavy to-fjuRoyal border-b border-blue-800/70 flex items-center justify-between gap-3">
+    <div class="w-full max-w-xl max-h-[90vh] flex flex-col rounded-2xl bg-fjuCard border border-blue-700/70 shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 bg-gradient-to-r from-fjuNavy to-fjuRoyal border-b border-blue-800/70 flex items-center justify-between gap-3">
         <div>
-          <h3 class="text-base sm:text-lg font-extrabold text-white">Conexão com Supabase (Banco de Dados & Fotos)</h3>
-          <p class="text-xs text-slate-300">Configure a URL e a Anon Key do seu projeto Supabase</p>
+          <h3 class="text-base font-extrabold text-white">Configuração do Supabase</h3>
+          <p class="text-xs text-slate-300">Banco de dados em nuvem e armazenamento de fotos</p>
         </div>
         <button id="btnCloseSupabaseModal" type="button" class="text-slate-300 hover:text-white p-2 rounded-xl hover:bg-white/10 transition cursor-pointer">
           ✕
         </button>
       </div>
 
-      <div class="p-5 space-y-5">
-        <form id="supabaseConfigForm" class="space-y-4">
+      <div class="overflow-y-auto p-5 space-y-4">
+        <form id="supabaseConfigForm" class="space-y-3.5">
           <div>
             <label for="inputSupabaseUrl" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
-              Supabase Project URL
+              Project URL
             </label>
             <input
               id="inputSupabaseUrl"
               type="url"
               required
-              placeholder="https://seu-projeto.supabase.co"
-              class="w-full rounded-xl bg-fjuSurface border border-blue-800/80 focus:border-fjuCyan focus:outline-none px-3.5 py-2.5 text-white text-sm"
+              placeholder="https://xxxx.supabase.co"
+              class="w-full rounded-xl bg-fjuSurface border border-blue-800/80 focus:border-fjuCyan focus:outline-none px-4 py-2 text-white text-xs"
             />
           </div>
 
           <div>
             <label for="inputSupabaseKey" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
-              Supabase Anon / Public Key
+              Anon / Publishable Key
             </label>
             <input
               id="inputSupabaseKey"
               type="text"
               required
-              placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
-              class="w-full rounded-xl bg-fjuSurface border border-blue-800/80 focus:border-fjuCyan focus:outline-none px-3.5 py-2.5 text-white text-sm"
+              placeholder="eyJ... ou sb_publishable_..."
+              class="w-full rounded-xl bg-fjuSurface border border-blue-800/80 focus:border-fjuCyan focus:outline-none px-4 py-2 text-white text-xs"
             />
           </div>
 
           <div>
             <label for="inputSupabaseBucket" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
-              Nome do Bucket de Fotos (Storage)
+              Bucket de Fotos
             </label>
             <input
               id="inputSupabaseBucket"
               type="text"
-              value="aula-fotos"
-              required
-              class="w-full rounded-xl bg-fjuSurface border border-blue-800/80 focus:border-fjuCyan focus:outline-none px-3.5 py-2.5 text-white text-sm"
+              placeholder="aula-fotos"
+              class="w-full rounded-xl bg-fjuSurface border border-blue-800/80 focus:border-fjuCyan focus:outline-none px-4 py-2 text-white text-xs"
             />
           </div>
 
-          <div class="flex flex-wrap items-center justify-end gap-2.5">
-            <button
-              id="btnDisconnectSupabase"
-              type="button"
-              class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-600 cursor-pointer"
-            >
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+            <button id="btnDisconnectSupabase" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-950/80 hover:bg-fjuRed text-rose-200 border border-rose-700/50 cursor-pointer">
               Usar Modo Local
             </button>
-            <button
-              type="submit"
-              class="px-5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-fjuRed hover:bg-fjuRedHover text-white shadow-neonRed cursor-pointer"
-            >
-              Conectar & Sincronizar
+            <button type="submit" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white shadow cursor-pointer">
+              Salvar e Reconectar
             </button>
           </div>
         </form>
 
-        <!-- Script SQL de Setup no Supabase -->
-        <div class="rounded-xl bg-fjuDark border border-blue-900/80 p-4 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <p class="text-xs font-bold text-fjuCyan uppercase tracking-wider">
-              Script SQL para rodar no SQL Editor do Supabase
-            </p>
-            <button
-              id="btnCopySql"
-              type="button"
-              class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-fjuSurface hover:bg-blue-900 text-white border border-blue-700 cursor-pointer"
-            >
+        <div class="pt-3 border-t border-blue-900/70 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-fjuCyan">Script SQL de Estrutura</span>
+            <button id="btnCopySql" type="button" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-fjuSurface hover:bg-blue-900 text-slate-200 border border-blue-700 cursor-pointer">
               Copiar SQL
             </button>
           </div>
-          <pre id="supabaseSqlSnippet" class="text-[11px] leading-relaxed text-slate-300 overflow-x-auto p-3 rounded-lg bg-slate-950/90 border border-slate-800 select-all">-- 1. Tabela de frequência das aulas da Central FJU
-create table if not exists public.frequencia_aulas (
-  id uuid primary key default gen_random_uuid(),
-  class_id text not null,
-  class_name text not null,
-  day_code text not null,
-  scheduled_time text not null,
-  lesson_date date not null,
-  total_students integer not null check (total_students >= 0),
-  first_time_students integer not null check (first_time_students >= 0 and first_time_students <= total_students),
-  theme text not null,
-  teacher text not null,
-  photos jsonb not null default '[]'::jsonb,
-  created_at timestamptz not null default now(),
-  updated_at timestamptz not null default now()
-);
-
--- 2. Tabela da grade oficial/personalizada de aulas
-create table if not exists public.grade_aulas (
-  id text primary key,
-  day text not null,
-  time text not null,
-  name text not null,
-  created_at timestamptz not null default now()
-);
-
--- 3. Liberar permissões (GRANT) e políticas públicas (RLS)
-grant usage on schema public to anon, authenticated;
-grant all on table public.frequencia_aulas to anon, authenticated;
-grant all on table public.grade_aulas to anon, authenticated;
-
-alter table public.frequencia_aulas enable row level security;
-drop policy if exists "Acesso publico frequencia_aulas" on public.frequencia_aulas;
-create policy "Acesso publico frequencia_aulas" on public.frequencia_aulas for all using (true) with check (true);
-
-alter table public.grade_aulas enable row level security;
-drop policy if exists "Acesso publico grade_aulas" on public.grade_aulas;
-create policy "Acesso publico grade_aulas" on public.grade_aulas for all using (true) with check (true);
-
--- 4. Bucket público para fotos das aulas
-insert into storage.buckets (id, name, public)
-values ('aula-fotos', 'aula-fotos', true)
-on conflict (id) do nothing;
-
-drop policy if exists "Leitura publica aula-fotos" on storage.objects;
-create policy "Leitura publica aula-fotos" on storage.objects for select using (bucket_id = 'aula-fotos');
-
-drop policy if exists "Upload publico aula-fotos" on storage.objects;
-create policy "Upload publico aula-fotos" on storage.objects for insert with check (bucket_id = 'aula-fotos');
-
-drop policy if exists "Exclusao publica aula-fotos" on storage.objects;
-create policy "Exclusao publica aula-fotos" on storage.objects for delete using (bucket_id = 'aula-fotos');
-
--- 5. Tabela de Alunos Cadastrados nas Aulas (Matrículas via QR Code)
-create table if not exists public.alunos_aulas (
-  id text primary key,
-  class_id text not null,
-  student_name text not null,
-  whatsapp text not null,
-  created_at timestamptz not null default now()
-);
-
--- 6. Tabela de Controle de Janela de Check-in (10 min) e Presenças na Lista de Chamada
-create table if not exists public.checkin_sessoes (
-  id text primary key,
-  class_id text not null,
-  lesson_date date not null,
-  expires_at timestamptz not null,
-  created_at timestamptz not null default now()
-);
-
-create table if not exists public.chamada_presencas (
-  id text primary key,
-  class_id text not null,
-  lesson_date date not null,
-  enrollment_id text not null,
-  student_name text not null,
-  whatsapp text not null,
-  present boolean not null default true,
-  source text not null default 'professor',
-  updated_at timestamptz not null default now()
-);
-
-grant all on table public.alunos_aulas to anon, authenticated;
-grant all on table public.checkin_sessoes to anon, authenticated;
-grant all on table public.chamada_presencas to anon, authenticated;
-
-alter table public.alunos_aulas enable row level security;
-drop policy if exists "Acesso publico alunos_aulas" on public.alunos_aulas;
-create policy "Acesso publico alunos_aulas" on public.alunos_aulas for all using (true) with check (true);
-
-alter table public.checkin_sessoes enable row level security;
-drop policy if exists "Acesso publico checkin_sessoes" on public.checkin_sessoes;
-create policy "Acesso publico checkin_sessoes" on public.checkin_sessoes for all using (true) with check (true);
-
-alter table public.chamada_presencas enable row level security;
-drop policy if exists "Acesso publico chamada_presencas" on public.chamada_presencas;
-create policy "Acesso publico chamada_presencas" on public.chamada_presencas for all using (true) with check (true);</pre>
+          <pre id="supabaseSqlSnippet" class="text-[10px] leading-relaxed bg-[#050B1F] text-slate-300 p-3 rounded-xl border border-blue-900/80 overflow-x-auto max-h-40">grant usage on schema public to anon, authenticated;
+grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_aulas, public.checkin_sessoes, public.chamada_presencas to anon, authenticated;</pre>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL DE FREQUÊNCIA INDIVIDUAL DOS ALUNOS (PROFESSOR / ADM)           -->
+  <!-- ===================================================================== -->
+  <div id="studentsStatsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="w-full max-w-3xl max-h-[90vh] flex flex-col rounded-2xl bg-fjuCard border border-blue-700/70 shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 bg-gradient-to-r from-fjuNavy to-fjuRoyal border-b border-blue-800/70 flex items-center justify-between gap-3">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold text-white">📊 Frequência Individual dos Alunos</h3>
+          <p class="text-xs text-slate-300">Nome, contato (WhatsApp) e quantidade de aulas que cada aluno participou</p>
+        </div>
+        <button id="btnCloseStudentsStatsModal" type="button" class="text-slate-300 hover:text-white p-2 rounded-xl hover:bg-white/10 transition cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <div class="p-4 border-b border-blue-900/70 flex flex-wrap items-center justify-between gap-3 bg-fjuNavy/60">
+        <div class="flex items-center gap-2 flex-wrap">
+          <label for="filterStatsClassSelect" class="text-xs font-bold uppercase tracking-wider text-slate-300">Filtrar por Aula:</label>
+          <select
+            id="filterStatsClassSelect"
+            class="rounded-xl bg-fjuSurface border border-blue-800/80 focus:border-fjuCyan focus:outline-none px-3 py-1.5 text-white text-xs font-semibold"
+          >
+            <option value="ALL">Todas as Aulas</option>
+          </select>
+        </div>
+        <span id="studentsStatsTotalBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-fjuCyan/15 text-fjuCyan border border-fjuCyan/40">
+          0 aluno(s)
+        </span>
+      </div>
+
+      <div class="overflow-auto flex-1">
+        <table class="w-full text-left border-collapse">
+          <thead class="sticky top-0 bg-[#050B1F] text-[11px] font-bold uppercase tracking-wider text-slate-300 border-b border-blue-900/70">
+            <tr>
+              <th class="py-3 px-4">Aluno</th>
+              <th class="py-3 px-4">Contato (WhatsApp)</th>
+              <th class="py-3 px-4">Tribo</th>
+              <th class="py-3 px-4 text-right">Aulas Participadas</th>
+              <th id="studentsStatsActionsHeader" class="hidden py-3 px-4 text-right">Ações</th>
+            </tr>
+          </thead>
+          <tbody id="studentsStatsTableBody" class="divide-y divide-blue-900/50 text-sm"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL EDITAR ALUNO (EXCLUSIVO ADMINISTRADOR)                          -->
+  <!-- ===================================================================== -->
+  <div id="editStudentAdminModal" class="fixed inset-0 z-[55] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl bg-fjuCard border border-blue-700/70 shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 bg-gradient-to-r from-fjuNavy to-fjuRoyal border-b border-blue-800/70 flex items-center justify-between gap-3">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-fjuCyan">Administração</p>
+          <h3 class="text-base font-extrabold text-white">Editar Dados do Aluno</h3>
+        </div>
+        <button id="btnCloseEditStudentAdminModal" type="button" class="text-slate-300 hover:text-white p-2 rounded-xl hover:bg-white/10 transition cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <form id="editStudentAdminForm" class="p-5 space-y-4">
+        <input type="hidden" id="editStudentOriginalKey" />
+
+        <div>
+          <label for="editStudentName" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+            Nome Completo
+          </label>
+          <input
+            id="editStudentName"
+            type="text"
+            required
+            class="w-full rounded-xl bg-fjuSurface border border-blue-800/80 focus:border-fjuCyan focus:outline-none px-4 py-2.5 text-white text-sm"
+          />
+        </div>
+
+        <div>
+          <label for="editStudentWhatsapp" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+            WhatsApp (com DDD)
+          </label>
+          <input
+            id="editStudentWhatsapp"
+            type="tel"
+            required
+            class="w-full rounded-xl bg-fjuSurface border border-blue-800/80 focus:border-fjuCyan focus:outline-none px-4 py-2.5 text-white text-sm"
+          />
+        </div>
+
+        <div>
+          <label for="editStudentTribe" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+            Tribo
+          </label>
+          <select
+            id="editStudentTribe"
+            class="w-full rounded-xl bg-fjuSurface border border-blue-800/80 focus:border-fjuCyan focus:outline-none px-4 py-2.5 text-white text-sm"
+          >
+            <option value="">Sem tribo informada</option>
+            <option value="Aser">Aser</option>
+            <option value="Issacar">Issacar</option>
+            <option value="Zebulom">Zebulom</option>
+            <option value="Gade">Gade</option>
+            <option value="Judá">Judá</option>
+            <option value="Naftali">Naftali</option>
+            <option value="Rúben">Rúben</option>
+            <option value="Simeão">Simeão</option>
+            <option value="Levi">Levi</option>
+            <option value="Benjamim">Benjamim</option>
+            <option value="Efraim">Efraim</option>
+            <option value="Manassés">Manassés</option>
+          </select>
+        </div>
+
+        <div class="flex items-center justify-end gap-2.5 pt-2">
+          <button id="btnCancelEditStudentAdmin" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-fjuSurface text-slate-300 hover:bg-slate-800 border border-slate-700 cursor-pointer">
+            Cancelar
+          </button>
+          <button type="submit" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white shadow cursor-pointer">
+            Salvar Alterações
+          </button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -969,7 +1020,6 @@ create policy "Acesso publico chamada_presencas" on public.chamada_presencas for
     };
 
     const APP_TIMEZONE = 'America/Sao_Paulo';
-    const PHOTO_MAX_AGE_DAYS = 10;
     const MAX_PHOTOS_PER_CLASS = 6;
 
     const ACCESS_PASSWORDS = {
@@ -986,7 +1036,8 @@ create policy "Acesso publico chamada_presencas" on public.chamada_presencas for
       studentProfile: 'central_fju_student_profile_v1',
       localEnrollments: 'central_fju_enrollments_v1',
       localCheckinSessions: 'central_fju_checkin_sessions_v1',
-      localRollCall: 'central_fju_rollcall_v1'
+      localRollCall: 'central_fju_rollcall_v1',
+      classCycles: 'central_fju_class_cycles_v1'
     };
 
     const DAYS_META = [
@@ -1051,27 +1102,149 @@ create policy "Acesso publico chamada_presencas" on public.chamada_presencas for
       enrollments: [],
       checkinSessions: [],
       rollCallRecords: [],
-      studentProfile: { name: '', whatsapp: '' },
+      studentProfile: { name: '', whatsapp: '', tribe: '' },
       exportedWeeks: {},
+      classCycles: {},
       modalDraftPhotos: [],
       confirmCallback: null,
       checkinTimerInterval: null,
+      isDemoMode: false,
       supabaseConfig: { ...DEFAULT_SUPABASE_CONFIG },
       supabaseClient: null,
       isSupabaseConnected: false,
     };
+    async function loadDemoDataForTesting() {
+      const ALL_TRIBES = [
+        'Aser', 'Issacar', 'Zebulom', 'Gade', 'Judá', 'Naftali',
+        'Rúben', 'Simeão', 'Levi', 'Benjamim', 'Efraim', 'Manassés'
+      ];
+      const SAMPLE_NAMES = [
+        'Lucas Oliveira', 'Mariana Santos', 'Gabriel Almeida', 'Beatriz Costa',
+        'Mateus Ferreira', 'Juliana Lima', 'Pedro Henrique', 'Camila Rocha',
+        'Rafael Souza', 'Larissa Mendes', 'João Vitor', 'Amanda Silva',
+        'Daniel Martins', 'Carolina Ribeiro', 'Gustavo Carvalho', 'Fernanda Alves',
+        'Felipe Pereira', 'Letícia Gomes', 'Thiago Barbosa', 'Isabela Castro',
+        'André Cardoso', 'Vitória Araújo', 'Bruno Nascimento', 'Bianca Dias'
+      ];
+      const SAMPLE_TEACHERS = [
+        'Pr. Ricardo', 'Prof. Marcos', 'Profª. Ana', 'Prof. Eduardo',
+        'Profª. Camila', 'Prof. Roberto', 'Prof. Leandro'
+      ];
+      const SAMPLE_THEMES = [
+        'Fundamentos e prática inicial', 'Acordes e ritmo em grupo', 'Técnicas intermediárias',
+        'Dinâmica de equipe e revisão', 'Expressão e criatividade', 'Treino funcional e disciplina'
+      ];
+
+      state.isDemoMode = true;
+      const sundayISO = state.currentWeekSundayStr;
+      const demoEnrollments = [];
+      const demoRollCalls = [];
+      const demoRecords = [];
+
+      // Cria 24 alunos fictícios distribuídos nas 12 tribos
+      const demoStudents = SAMPLE_NAMES.map((name, i) => ({
+        name,
+        whatsapp: `(11) 9${String(8100 + i * 37).padStart(4, '0')}-${String(1000 + i * 193).padStart(4, '0')}`,
+        tribe: ALL_TRIBES[i % ALL_TRIBES.length]
+      }));
+
+      // Matricula alunos e lança frequência para TODAS as aulas da grade
+      state.schedule.forEach((cls, classIdx) => {
+        const dayMeta = DAYS_META.find(d => d.code === cls.day) || DAYS_META[0];
+        const lessonDate = addDaysISO(sundayISO, dayMeta.offset);
+
+        // Entre 5 e 11 alunos inscritos por aula
+        const enrolledCount = 5 + ((classIdx * 3) % 7);
+        let presentCount = 0;
+
+        for (let k = 0; k < enrolledCount; k++) {
+          const st = demoStudents[(classIdx * 2 + k) % demoStudents.length];
+          const enrId = `demo-enr-${cls.id}-${k}`;
+          demoEnrollments.push({
+            id: enrId,
+            classId: cls.id,
+            studentName: st.name,
+            whatsapp: st.whatsapp,
+            tribe: st.tribe,
+            createdAt: new Date().toISOString()
+          });
+
+          // ~75% de presença na chamada
+          const isPresent = ((classIdx + k) % 4) !== 0;
+          if (isPresent) {
+            presentCount += 1;
+            demoRollCalls.push({
+              id: `demo-rc-${cls.id}-${lessonDate}-${enrId}`,
+              classId: cls.id,
+              lessonDate,
+              enrollmentId: enrId,
+              studentName: st.name,
+              whatsapp: st.whatsapp,
+              present: true,
+              source: k % 2 === 0 ? 'qrcode' : 'professor'
+            });
+          }
+        }
+
+        const firstTimeCount = Math.min(presentCount, 1 + (classIdx % 3));
+        demoRecords.push({
+          id: `demo-rec-${cls.id}-${lessonDate}`,
+          classId: cls.id,
+          className: cls.name,
+          dayCode: cls.day,
+          scheduledTime: cls.time,
+          lessonDate,
+          totalStudents: presentCount,
+          firstTimeStudents: firstTimeCount,
+          theme: SAMPLE_THEMES[classIdx % SAMPLE_THEMES.length],
+          teacher: SAMPLE_TEACHERS[classIdx % SAMPLE_TEACHERS.length],
+          photos: [],
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString()
+        });
+      });
+
+      state.enrollments = demoEnrollments;
+      state.rollCallRecords = demoRollCalls;
+      state.records = demoRecords;
+
+      document.getElementById('btnLoadDemoData')?.classList.add('hidden');
+      document.getElementById('btnClearDemoData')?.classList.remove('hidden');
+
+      renderAll();
+      showToast('Modo Teste ativado! Todas as aulas, rankings e listas de chamada estão preenchidos (não afeta o Supabase).', 'success');
+    }
+
+    async function clearDemoDataAndReloadReal() {
+      state.isDemoMode = false;
+      document.getElementById('btnClearDemoData')?.classList.add('hidden');
+      document.getElementById('btnLoadDemoData')?.classList.remove('hidden');
+
+      await fetchScheduleFromSupabase();
+      await fetchAllRecords();
+      await fetchEnrollmentsAndRollCall();
+      renderAll();
+      showToast('Dados de teste removidos! Voltando aos dados reais do sistema.', 'info');
+    }
 
     function getTodayISOInTZ() {
-      const parts = new Intl.DateTimeFormat('en-CA', {
-        timeZone: APP_TIMEZONE,
-        year: 'numeric',
-        month: '2-digit',
-        day: '2-digit'
-      }).formatToParts(new Date());
-      const y = parts.find(p => p.type === 'year').value;
-      const m = parts.find(p => p.type === 'month').value;
-      const d = parts.find(p => p.type === 'day').value;
-      return `${y}-${m}-${d}`;
+      try {
+        const parts = new Intl.DateTimeFormat('en-CA', {
+          timeZone: APP_TIMEZONE,
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit'
+        }).formatToParts(new Date());
+        const map = {};
+        parts.forEach(p => { map[p.type] = p.value; });
+        return `${map.year}-${map.month}-${map.day}`;
+      } catch (_) {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, '0');
+        const d = String(now.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
     }
 
     function parseISODateUTC(isoStr) {
@@ -1118,8 +1291,9 @@ create policy "Acesso publico chamada_presencas" on public.chamada_presencas for
       return Math.max(0, Math.floor(diffMs / (1000 * 60 * 60 * 24)));
     }
 
-    function isPhotoExpired(photo) {
-      return getPhotoAgeDays(photo) >= PHOTO_MAX_AGE_DAYS;
+    function isPhotoExpired() {
+      // Expiração automática desativada: fotos ficam salvas por tempo indeterminado
+      return false;
     }
 
     function escapeHTML(str) {
@@ -1525,7 +1699,8 @@ create policy "Acesso publico chamada_presencas" on public.chamada_presencas for
           if (parsed && typeof parsed === 'object') {
             state.studentProfile = {
               name: String(parsed.name || ''),
-              whatsapp: String(parsed.whatsapp || '')
+              whatsapp: String(parsed.whatsapp || ''),
+              tribe: String(parsed.tribe || '')
             };
           }
         }
@@ -1534,8 +1709,12 @@ create policy "Acesso publico chamada_presencas" on public.chamada_presencas for
       }
     }
 
-    function saveStudentProfile(name, whatsapp) {
-      state.studentProfile = { name: name.trim(), whatsapp: whatsapp.trim() };
+    function saveStudentProfile(name, whatsapp, tribe) {
+      state.studentProfile = {
+        name: name.trim(),
+        whatsapp: whatsapp.trim(),
+        tribe: String(tribe || '').trim()
+      };
       try {
         localStorage.setItem(STORAGE_KEYS.studentProfile, JSON.stringify(state.studentProfile));
       } catch (_) {
@@ -1572,6 +1751,7 @@ create policy "Acesso publico chamada_presencas" on public.chamada_presencas for
             classId: r.class_id,
             studentName: r.student_name,
             whatsapp: r.whatsapp,
+            tribe: r.tribe || '',
             createdAt: r.created_at
           }));
           localStorage.setItem(STORAGE_KEYS.localEnrollments, JSON.stringify(state.enrollments));
@@ -1601,11 +1781,11 @@ create policy "Acesso publico chamada_presencas" on public.chamada_presencas for
           localStorage.setItem(STORAGE_KEYS.localRollCall, JSON.stringify(state.rollCallRecords));
         }
       } catch (err) {
-        console.error('Erro ao carregar dados da lista de chamada no Supabase:', err);
+        console.error('Erro ao buscar matrículas/chamada no Supabase:', err);
       }
     }
 
-    async function enrollStudentInClass(classId, studentName, whatsapp) {
+    async function enrollStudentInClass(classId, studentName, whatsapp, tribe) {
       const cleanDigits = normalizeWhatsappDigits(whatsapp);
       const existing = state.enrollments.find(
         e => e.classId === classId && normalizeWhatsappDigits(e.whatsapp) === cleanDigits
@@ -1613,7 +1793,21 @@ create policy "Acesso publico chamada_presencas" on public.chamada_presencas for
       if (existing) {
         existing.studentName = studentName.trim();
         existing.whatsapp = formatWhatsappMask(whatsapp);
+        existing.tribe = String(tribe || '').trim();
         localStorage.setItem(STORAGE_KEYS.localEnrollments, JSON.stringify(state.enrollments));
+        if (state.isSupabaseConnected && state.supabaseClient) {
+          try {
+            await state.supabaseClient.from('alunos_aulas').upsert({
+              id: existing.id,
+              class_id: existing.classId,
+              student_name: existing.studentName,
+              whatsapp: existing.whatsapp,
+              tribe: existing.tribe
+            }, { onConflict: 'id' });
+          } catch (err) {
+            console.error('Erro ao atualizar matrícula no Supabase:', err);
+          }
+        }
         return existing;
       }
 
@@ -1622,6 +1816,7 @@ create policy "Acesso publico chamada_presencas" on public.chamada_presencas for
         classId,
         studentName: studentName.trim(),
         whatsapp: formatWhatsappMask(whatsapp),
+        tribe: String(tribe || '').trim(),
         createdAt: new Date().toISOString()
       };
 
@@ -1634,7 +1829,8 @@ create policy "Acesso publico chamada_presencas" on public.chamada_presencas for
             id: enrollment.id,
             class_id: enrollment.classId,
             student_name: enrollment.studentName,
-            whatsapp: enrollment.whatsapp
+            whatsapp: enrollment.whatsapp,
+            tribe: enrollment.tribe
           }, { onConflict: 'id' });
           if (error) throw error;
         } catch (err) {
@@ -1758,6 +1954,52 @@ create policy "Acesso publico chamada_presencas" on public.chamada_presencas for
       } catch (_) {
         // Ignora erro
       }
+    }
+
+    function loadClassCycles() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.classCycles);
+        state.classCycles = raw ? JSON.parse(raw) : {};
+      } catch (_) {
+        state.classCycles = {};
+      }
+    }
+
+    function saveClassCycles() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.classCycles, JSON.stringify(state.classCycles));
+      } catch (_) {
+        // Ignora erro
+      }
+    }
+
+    function startClassCycle(classId) {
+      state.classCycles[classId] = {
+        startedAt: getTodayISOInTZ(),
+        active: true
+      };
+      saveClassCycles();
+    }
+
+    async function resetClassCycle(classId) {
+      // Remove registros de presença desta aula no período atual
+      const toDelete = state.rollCallRecords.filter(r => r.classId === classId);
+      state.rollCallRecords = state.rollCallRecords.filter(r => r.classId !== classId);
+      localStorage.setItem(STORAGE_KEYS.localRollCall, JSON.stringify(state.rollCallRecords));
+
+      if (state.isSupabaseConnected && state.supabaseClient && toDelete.length > 0) {
+        try {
+          await state.supabaseClient
+            .from('chamada_presencas')
+            .delete()
+            .eq('class_id', classId);
+        } catch (err) {
+          console.error('Erro ao limpar presenças da aula no Supabase:', err);
+        }
+      }
+
+      delete state.classCycles[classId];
+      saveClassCycles();
     }
 
     function showToast(message, type = 'info') {
@@ -1891,20 +2133,8 @@ create policy "Acesso publico chamada_presencas" on public.chamada_presencas for
     }
 
     async function purgeExpiredPhotos() {
-      let changed = false;
-      for (const rec of state.records) {
-        if (!Array.isArray(rec.photos) || rec.photos.length === 0) continue;
-        const expired = rec.photos.filter(p => isPhotoExpired(p));
-        if (expired.length > 0) {
-          await removePhotosFromStorage(expired);
-          rec.photos = rec.photos.filter(p => !isPhotoExpired(p));
-          await saveOrUpdateRecord(rec);
-          changed = true;
-        }
-      }
-      if (changed) {
-        showToast('Fotos com mais de 10 dias foram removidas automaticamente.', 'info');
-      }
+      // Limpeza automática desativada a pedido: fotos e dados são preservados
+      return;
     }
 
     async function purgeWeekPhotosAfterExport(sundayISO) {
@@ -2079,6 +2309,7 @@ create policy "Acesso publico chamada_presencas" on public.chamada_presencas for
 
         const rec = getRecordForClassInWeek(cls.id, sundayISO);
         const enrolledForClass = state.enrollments.filter(e => e.classId === cls.id).length;
+        const cycleInfo = state.classCycles[cls.id] || null;
         const card = document.createElement('div');
         card.className = rec
           ? 'rounded-2xl bg-[#07132E] border border-emerald-500/50 hover:border-fjuCyan p-4 transition flex flex-col justify-between gap-3 cursor-pointer shadow-lg'
@@ -2124,16 +2355,31 @@ create policy "Acesso publico chamada_presencas" on public.chamada_presencas for
             <h3 class="text-base font-extrabold text-white mt-3">${escapeHTML(cls.name)}</h3>
 
             ${
-              rec
-                ? `<div class="mt-2.5 space-y-1 text-xs text-slate-300">
-                    <p><span class="text-slate-400">Professor:</span> <strong class="text-white">${escapeHTML(rec.teacher)}</strong></p>
-                    <p class="truncate"><span class="text-slate-400">Tema:</span> ${escapeHTML(rec.theme)}</p>
+              state.userRole === 'admin'
+                ? `<div class="mt-2 flex flex-wrap items-center justify-between gap-2 bg-[#050F26] rounded-xl px-2.5 py-2 border border-blue-900/80">
+                    <span class="text-[11px] font-semibold ${cycleInfo?.active ? 'text-emerald-300' : 'text-slate-400'}">
+                      ${cycleInfo?.active ? `▶ Período ativo desde ${formatDateBR(cycleInfo.startedAt)}` : '⏸ Ciclo não iniciado'}
+                    </span>
+                    <div class="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        class="btn-start-cycle px-2.5 py-1 rounded-lg text-[10px] font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white transition cursor-pointer"
+                        title="Iniciar período desta aula"
+                      >
+                        ▶ Start
+                      </button>
+                      <button
+                        type="button"
+                        class="btn-reset-cycle px-2.5 py-1 rounded-lg text-[10px] font-extrabold bg-amber-600/80 hover:bg-amber-500 text-white transition cursor-pointer"
+                        title="Resetar período e presenças desta aula"
+                      >
+                        ↺ Resetar
+                      </button>
+                    </div>
                   </div>`
-                : `<p class="mt-2.5 text-xs text-slate-400">Clique para abrir a lista de chamada e lançar frequência.</p>`
+                : ''
             }
-          </div>
 
-          <div class="pt-3 border-t border-blue-900/60 flex items-center justify-between text-xs">
             ${
               rec
                 ? `<div class="flex items-center gap-3">
@@ -2146,9 +2392,53 @@ create policy "Acesso publico chamada_presencas" on public.chamada_presencas for
                   <span class="text-slate-400">→</span>`
             }
           </div>
+
+          <div class="pt-2 border-t border-blue-900/50 flex items-center justify-end">
+            <button
+              type="button"
+              class="btn-export-class-pdf px-3 py-1.5 rounded-lg text-[11px] font-bold bg-[#0D214D] hover:bg-fjuBlue text-fjuCyan hover:text-white border border-fjuCyan/40 transition flex items-center gap-1.5 cursor-pointer"
+              title="Exportar relatório PDF individual desta aula"
+            >
+              <span>📄 PDF da Aula</span>
+            </button>
+          </div>
         `;
 
+        const pdfClassBtn = card.querySelector('.btn-export-class-pdf');
+        if (pdfClassBtn) {
+          pdfClassBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            exportSingleClassPDF(cls);
+          });
+        }
+
         if (state.userRole === 'admin') {
+          const startBtn = card.querySelector('.btn-start-cycle');
+          if (startBtn) {
+            startBtn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              startClassCycle(cls.id);
+              renderAll();
+              showToast(`Período da aula "${cls.name}" iniciado!`, 'success');
+            });
+          }
+
+          const resetBtn = card.querySelector('.btn-reset-cycle');
+          if (resetBtn) {
+            resetBtn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              openConfirm({
+                title: 'Resetar Aula',
+                message: `Tem certeza que deseja realmente resetar a aula "${cls.name}"? Isso irá encerrar o período atual e zerar as presenças registradas dessa aula.`,
+                onConfirm: async () => {
+                  await resetClassCycle(cls.id);
+                  renderAll();
+                  showToast(`Aula "${cls.name}" resetada com sucesso.`, 'info');
+                }
+              });
+            });
+          }
+
           const delClassBtn = card.querySelector('.btn-delete-class');
           if (delClassBtn) {
             delClassBtn.addEventListener('click', (e) => {
@@ -2285,6 +2575,52 @@ create policy "Acesso publico chamada_presencas" on public.chamada_presencas for
         `;
         tbody.appendChild(tr);
       });
+
+      // Ranking das Tribos (soma de todos os alunos em todas as aulas)
+      const tribesTbody = document.getElementById('tribesRankingTableBody');
+      const tribesBadge = document.getElementById('tribesTotalBadge');
+      if (tribesTbody && tribesBadge) {
+        const ALL_TRIBES = [
+          'Aser', 'Issacar', 'Zebulom', 'Gade', 'Judá', 'Naftali',
+          'Rúben', 'Simeão', 'Levi', 'Benjamim', 'Efraim', 'Manassés'
+        ];
+        const tribeCounts = new Map();
+        ALL_TRIBES.forEach(t => tribeCounts.set(t, 0));
+
+        let totalEnrolledWithTribe = 0;
+        state.enrollments.forEach((enr) => {
+          const tName = (enr.tribe || '').trim();
+          if (!tName) return;
+          tribeCounts.set(tName, (tribeCounts.get(tName) || 0) + 1);
+          totalEnrolledWithTribe += 1;
+        });
+
+        tribesBadge.textContent = `${totalEnrolledWithTribe} aluno(s) vinculados`;
+
+        const sortedTribes = Array.from(tribeCounts.entries())
+          .map(([tribe, count]) => ({ tribe, count }))
+          .sort((a, b) => b.count - a.count || a.tribe.localeCompare(b.tribe));
+
+        tribesTbody.innerHTML = '';
+        sortedTribes.forEach((item, index) => {
+          const pct = totalEnrolledWithTribe > 0
+            ? Math.round((item.count / totalEnrolledWithTribe) * 100)
+            : 0;
+          const posBadge = item.count > 0
+            ? (index === 0 ? '🥇 1º' : index === 1 ? '🥈 2º' : index === 2 ? '🥉 3º' : `${index + 1}º`)
+            : '—';
+
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-emerald-950/40 transition';
+          tr.innerHTML = `
+            <td class="py-3 px-4 font-extrabold text-white whitespace-nowrap">${posBadge}</td>
+            <td class="py-3 px-4 font-bold text-white">${escapeHTML(item.tribe)}</td>
+            <td class="py-3 px-4 text-right font-black text-white">${item.count}</td>
+            <td class="py-3 px-4 text-right font-bold text-emerald-300">${pct}%</td>
+          `;
+          tribesTbody.appendChild(tr);
+        });
+      }
     }
 
     function renderAll() {
@@ -2387,16 +2723,29 @@ create policy "Acesso publico chamada_presencas" on public.chamada_presencas for
             />
             <div class="truncate">
               <p class="text-xs font-bold text-white truncate">${escapeHTML(enr.studentName)}</p>
-              <p class="text-[11px] text-slate-400">${escapeHTML(enr.whatsapp)}</p>
+              <p class="text-[11px] text-slate-400">${escapeHTML(enr.whatsapp)}${enr.tribe ? ` • Tribo: ${escapeHTML(enr.tribe)}` : ''}</p>
             </div>
           </div>
-          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${
-            isPresent
-              ? (rc?.source === 'qrcode' ? 'bg-fjuCyan/20 text-fjuCyan' : 'bg-emerald-500/20 text-emerald-300')
-              : 'bg-slate-800 text-slate-400'
-          }">
-            ${isPresent ? (rc?.source === 'qrcode' ? '📲 QR Code' : '✓ Presente') : 'Falta'}
-          </span>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${
+              isPresent
+                ? (rc?.source === 'qrcode' ? 'bg-fjuCyan/20 text-fjuCyan' : 'bg-emerald-500/20 text-emerald-300')
+                : 'bg-slate-800 text-slate-400'
+            }">
+              ${isPresent ? (rc?.source === 'qrcode' ? '📲 QR Code' : '✓ Presente') : 'Falta'}
+            </span>
+            ${
+              state.userRole === 'admin'
+                ? `<button
+                    type="button"
+                    class="btn-admin-unenroll-from-class p-1 rounded-lg bg-rose-950/80 hover:bg-fjuRed text-rose-200 hover:text-white border border-rose-700/50 transition cursor-pointer"
+                    title="Excluir aluno desta aula"
+                  >
+                    🗑️
+                  </button>`
+                : ''
+            }
+          </div>
         `;
 
         const cb = row.querySelector('.rollcall-checkbox');
@@ -2415,6 +2764,26 @@ create policy "Acesso publico chamada_presencas" on public.chamada_presencas for
           document.getElementById('inputTotalStudents').value = currentPresents;
           validateStudentCounts();
         });
+
+        if (state.userRole === 'admin') {
+          const removeBtn = row.querySelector('.btn-admin-unenroll-from-class');
+          if (removeBtn) {
+            removeBtn.addEventListener('click', (e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              openConfirm({
+                title: 'Excluir Aluno da Aula',
+                message: `Tem certeza que deseja remover "${enr.studentName}" desta aula?`,
+                onConfirm: async () => {
+                  await unenrollStudentFromClass(enr.id);
+                  renderRollCallInModal(classId, lessonDate, hasExistingRecord);
+                  renderAll();
+                  showToast(`"${enr.studentName}" removido desta aula.`, 'info');
+                }
+              });
+            });
+          }
+        }
 
         listContainer.appendChild(row);
       });
@@ -2457,15 +2826,13 @@ create policy "Acesso publico chamada_presencas" on public.chamada_presencas for
 
       state.modalDraftPhotos.forEach((photo, idx) => {
         const src = photo.dataUrl || photo.url;
-        const ageDays = getPhotoAgeDays(photo);
-        const daysLeft = Math.max(0, PHOTO_MAX_AGE_DAYS - ageDays);
 
         const item = document.createElement('div');
         item.className = 'relative group rounded-xl overflow-hidden border border-blue-700/70 bg-fjuSurface aspect-video';
         item.innerHTML = `
           <img src="${src}" alt="Foto ${idx + 1}" class="w-full h-full object-cover" />
           <div class="absolute inset-x-0 bottom-0 bg-black/75 px-2 py-1 flex items-center justify-between text-[10px] text-slate-200">
-            <span>Expira em ${daysLeft}d</span>
+            <span>Salva na nuvem</span>
             <button type="button" data-photo-idx="${idx}" class="btn-remove-photo text-rose-300 hover:text-rose-100 font-bold cursor-pointer">
               Remover
             </button>
@@ -2634,7 +3001,7 @@ create policy "Acesso publico chamada_presencas" on public.chamada_presencas for
         if (weekPhotosCount > 0) {
           openConfirm({
             title: 'Limpar Fotos da Semana Exportada?',
-            message: `O PDF foi gerado! Deseja apagar agora as ${weekPhotosCount} foto(s) desta semana para liberar espaço (ou mantê-las até o limite de 10 dias)?`,
+            message: `O PDF foi gerado! Deseja apagar agora as ${weekPhotosCount} foto(s) desta semana para liberar espaço ou mantê-las salvas?`,
             onConfirm: async () => {
               await purgeWeekPhotosAfterExport(sundayISO);
             }
@@ -2646,6 +3013,161 @@ create policy "Acesso publico chamada_presencas" on public.chamada_presencas for
       } finally {
         btn.disabled = false;
         btn.innerHTML = originalText;
+      }
+    }
+
+    /**
+     * Exporta um PDF individual contendo o dashboard daquela aula e a
+     * frequência + contato de cada aluno (mostrando quem está vindo e quem não está).
+     */
+    async function exportSingleClassPDF(cls) {
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        showToast('Biblioteca de PDF indisponível no momento.', 'error');
+        return;
+      }
+
+      try {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+        const pageW = doc.internal.pageSize.getWidth();
+        const pageH = doc.internal.pageSize.getHeight();
+        const margin = 14;
+        const contentW = pageW - margin * 2;
+        let y = 16;
+
+        const dayMeta = DAYS_META.find(d => d.code === cls.day);
+        const dayLabel = dayMeta ? dayMeta.name : cls.day;
+        const cycleInfo = state.classCycles[cls.id] || null;
+
+        // Coleta todos os alunos matriculados nesta aula
+        const enrolled = state.enrollments
+          .filter(e => e.classId === cls.id)
+          .sort((a, b) => a.studentName.localeCompare(b.studentName));
+
+        // Coleta todas as presenças desta aula
+        const classRollCalls = state.rollCallRecords.filter(r => r.classId === cls.id && r.present);
+        const uniqueDates = Array.from(new Set(classRollCalls.map(r => r.lessonDate))).sort();
+        const totalSessions = uniqueDates.length;
+
+        const statsByStudent = enrolled.map((enr) => {
+          const attendedDates = classRollCalls.filter(r => r.enrollmentId === enr.id);
+          const count = attendedDates.length;
+          const pct = totalSessions > 0 ? Math.round((count / totalSessions) * 100) : 0;
+          const isAttending = count > 0;
+          return {
+            name: enr.studentName,
+            whatsapp: enr.whatsapp,
+            tribe: enr.tribe || '—',
+            count,
+            pct,
+            status: isAttending ? 'Vindo às aulas' : 'Sem presença'
+          };
+        }).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+
+        const attendingCount = statsByStudent.filter(s => s.count > 0).length;
+        const absentCount = statsByStudent.length - attendingCount;
+        const avgRate = statsByStudent.length > 0 && totalSessions > 0
+          ? Math.round(statsByStudent.reduce((sum, s) => sum + s.pct, 0) / statsByStudent.length)
+          : 0;
+
+        // Cabeçalho
+        doc.setFillColor(10, 22, 56);
+        doc.roundedRect(margin, y, contentW, 24, 3, 3, 'F');
+        doc.setTextColor(255, 255, 255);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(14);
+        doc.text(`CENTRAL FJU • DASHBOARD DA AULA`, margin + 5, y + 9.5);
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(10);
+        doc.setTextColor(56, 189, 248);
+        doc.text(`${cls.name} (${dayLabel} • ${cls.time})${cycleInfo?.active ? `  |  Período desde ${formatDateBR(cycleInfo.startedAt)}` : ''}`, margin + 5, y + 17.5);
+        y += 30;
+
+        // Cards de resumo (Dashboard da Aula)
+        const boxW = (contentW - 9) / 4;
+        const kpis = [
+          { label: 'Inscritos', value: String(statsByStudent.length) },
+          { label: 'Aulas Registradas', value: String(totalSessions) },
+          { label: 'Vindo às Aulas', value: String(attendingCount) },
+          { label: 'Sem Presença', value: String(absentCount) }
+        ];
+        kpis.forEach((k, idx) => {
+          const bx = margin + idx * (boxW + 3);
+          doc.setFillColor(241, 245, 249);
+          doc.setDrawColor(203, 213, 225);
+          doc.roundedRect(bx, y, boxW, 18, 2, 2, 'FD');
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(7.5);
+          doc.setTextColor(71, 85, 105);
+          doc.text(k.label.toUpperCase(), bx + 3, y + 6);
+          doc.setFontSize(13);
+          doc.setTextColor(15, 23, 42);
+          doc.text(k.value, bx + 3, y + 14);
+        });
+        y += 23;
+
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(8.5);
+        doc.setTextColor(71, 85, 105);
+        doc.text(`Média de frequência da turma: ${avgRate}%   |   Gerado em: ${formatDateBR(getTodayISOInTZ())}`, margin, y);
+        y += 7;
+
+        // Cabeçalho da Tabela
+        doc.setFillColor(16, 37, 99);
+        doc.rect(margin, y, contentW, 8, 'F');
+        doc.setTextColor(255, 255, 255);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(8.5);
+        doc.text('Aluno', margin + 2, y + 5.5);
+        doc.text('WhatsApp', margin + 62, y + 5.5);
+        doc.text('Tribo', margin + 100, y + 5.5);
+        doc.text('Presenças', margin + 128, y + 5.5);
+        doc.text('Situação', margin + 150, y + 5.5);
+        y += 8;
+
+        if (statsByStudent.length === 0) {
+          doc.setTextColor(100, 116, 139);
+          doc.setFont('helvetica', 'italic');
+          doc.setFontSize(9.5);
+          doc.text('Nenhum aluno cadastrado nesta aula ainda.', margin + 2, y + 8);
+        } else {
+          statsByStudent.forEach((s, idx) => {
+            if (y + 8 > pageH - 14) {
+              doc.addPage();
+              y = 16;
+            }
+            if (idx % 2 === 0) {
+              doc.setFillColor(248, 250, 252);
+              doc.rect(margin, y, contentW, 7.5, 'F');
+            }
+            doc.setDrawColor(226, 232, 240);
+            doc.line(margin, y + 7.5, margin + contentW, y + 7.5);
+
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(8.5);
+            doc.setTextColor(15, 23, 42);
+            doc.text(doc.splitTextToSize(s.name, 57)[0] || '', margin + 2, y + 5.2);
+            doc.text(s.whatsapp || '—', margin + 62, y + 5.2);
+            doc.text(doc.splitTextToSize(s.tribe, 25)[0] || '', margin + 100, y + 5.2);
+            doc.text(`${s.count}/${totalSessions} (${s.pct}%)`, margin + 128, y + 5.2);
+
+            if (s.count > 0) {
+              doc.setTextColor(5, 150, 105);
+            } else {
+              doc.setTextColor(225, 29, 72);
+            }
+            doc.setFont('helvetica', 'bold');
+            doc.text(s.status, margin + 150, y + 5.2);
+            y += 7.5;
+          });
+        }
+
+        const safeName = cls.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        doc.save(`Aula-${safeName}-${getTodayISOInTZ()}.pdf`);
+        showToast(`PDF da aula "${cls.name}" exportado com sucesso!`, 'success');
+      } catch (err) {
+        console.error('Erro ao gerar PDF da aula:', err);
+        showToast('Erro ao gerar PDF individual da aula.', 'error');
       }
     }
 
@@ -2677,6 +3199,7 @@ create policy "Acesso publico chamada_presencas" on public.chamada_presencas for
       const roleBadge = document.getElementById('roleBadge');
       const switchBtn = document.getElementById('btnSwitchRole');
       const supBtn = document.getElementById('btnToggleSupabaseModal');
+      const teacherStatsBar = document.getElementById('teacherStudentsSummaryBar');
       const scheduleHeading = document.getElementById('scheduleSectionHeading');
       const scheduleSubheading = document.getElementById('scheduleSectionSubheading');
 
@@ -2689,16 +3212,18 @@ create policy "Acesso publico chamada_presencas" on public.chamada_presencas for
         studentSection.classList.add('hidden');
         dashboardSection.classList.remove('hidden');
         supBtn.classList.remove('hidden');
+        teacherStatsBar.classList.remove('hidden');
         scheduleHeading.textContent = 'Relatório de aulas';
         scheduleSubheading.textContent = 'Selecione um dia para visualizar as aulas e preencher a frequência.';
         roleBadge.textContent = 'Administrador';
         roleBadge.className = 'px-3 py-1.5 rounded-xl text-xs font-extrabold uppercase tracking-wider border border-emerald-400/50 bg-emerald-500/15 text-emerald-300';
       } else if (role === 'professor') {
-        // Acesso do Professor: exibe apenas o campo azul de lançamento das aulas
+        // Acesso do Professor: exibe apenas o campo azul de lançamento das aulas + botão de frequência dos alunos
         weekSection.classList.add('hidden');
         studentSection.classList.add('hidden');
         dashboardSection.classList.add('hidden');
         supBtn.classList.add('hidden');
+        teacherStatsBar.classList.remove('hidden');
         scheduleHeading.textContent = 'Relatório de aulas';
         scheduleSubheading.textContent = 'Selecione um dia para visualizar as aulas e preencher a frequência.';
         roleBadge.textContent = 'Professor';
@@ -2710,6 +3235,7 @@ create policy "Acesso publico chamada_presencas" on public.chamada_presencas for
         studentSection.classList.remove('hidden');
         dashboardSection.classList.add('hidden');
         supBtn.classList.add('hidden');
+        teacherStatsBar.classList.add('hidden');
         scheduleHeading.textContent = 'Aulas Disponíveis por Dia da Semana';
         scheduleSubheading.textContent = 'Escolha o dia e toque na aula em que deseja se cadastrar.';
         roleBadge.textContent = 'Aluno';
@@ -2731,6 +3257,7 @@ create policy "Acesso publico chamada_presencas" on public.chamada_presencas for
       document.getElementById('enrollTargetClassId').value = cls ? cls.id : '';
       document.getElementById('inputStudentName').value = state.studentProfile.name || '';
       document.getElementById('inputStudentWhatsapp').value = state.studentProfile.whatsapp || '';
+      document.getElementById('inputStudentTribe').value = state.studentProfile.tribe || '';
 
       const modal = document.getElementById('studentEnrollModal');
       modal.classList.remove('hidden');
@@ -2744,6 +3271,21 @@ create policy "Acesso publico chamada_presencas" on public.chamada_presencas for
       modal.classList.remove('flex');
     }
 
+    function openStudentLoginModal() {
+      document.getElementById('inputLoginStudentWhatsapp').value = state.studentProfile.whatsapp || '';
+      document.getElementById('studentLoginErrorMsg').classList.add('hidden');
+      const modal = document.getElementById('studentLoginModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => document.getElementById('inputLoginStudentWhatsapp').focus(), 50);
+    }
+
+    function closeStudentLoginModal() {
+      const modal = document.getElementById('studentLoginModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
     function renderStudentPortal() {
       if (state.userRole !== 'aluno') return;
 
@@ -2752,15 +3294,15 @@ create policy "Acesso publico chamada_presencas" on public.chamada_presencas for
       const container = document.getElementById('studentEnrolledContainer');
       const badge = document.getElementById('studentEnrolledCountBadge');
 
-      const { name, whatsapp } = state.studentProfile;
+      const { name, whatsapp, tribe } = state.studentProfile;
       const digits = normalizeWhatsappDigits(whatsapp);
 
       if (name && digits) {
         greetingTitle.textContent = `Olá, ${name}!`;
-        greetingSub.textContent = `WhatsApp vinculado: ${whatsapp}`;
+        greetingSub.textContent = `WhatsApp vinculado: ${whatsapp}${tribe ? ` • Tribo: ${tribe}` : ''}`;
       } else {
         greetingTitle.textContent = 'Bem-vindo(a) à Central FJU!';
-        greetingSub.textContent = 'Cadastre-se nas aulas abaixo ou informe seu Nome e WhatsApp para ver suas aulas.';
+        greetingSub.textContent = 'Cadastre-se nas aulas abaixo ou informe seu Nome, WhatsApp e Tribo para ver suas aulas.';
       }
 
       const myEnrollments = digits
@@ -2791,6 +3333,9 @@ create policy "Acesso publico chamada_presencas" on public.chamada_presencas for
         const alreadyCheckedIn = state.rollCallRecords.some(
           r => r.classId === cls.id && r.lessonDate === todayISO && r.enrollmentId === enrollment.id && r.present
         );
+        const attendedCount = state.rollCallRecords.filter(
+          r => r.classId === cls.id && r.enrollmentId === enrollment.id && r.present
+        ).length;
 
         let remainingLabel = '';
         if (activeSess) {
@@ -2817,6 +3362,11 @@ create policy "Acesso publico chamada_presencas" on public.chamada_presencas for
                 Sair da aula
               </button>
             </div>
+            <h4 class="text-base font-extrabold text-white mt-2.5">${escapeHTML(cls.name)}</h4>
+            <p class="text-xs font-semibold text-emerald-300 mt-1.5">
+              📊 Frequência: ${attendedCount} ${attendedCount === 1 ? 'aula participada' : 'aulas participadas'}
+            </p>
+          </div>
             <h4 class="text-base font-extrabold text-white mt-2.5">${escapeHTML(cls.name)}</h4>
           </div>
 
@@ -2876,10 +3426,300 @@ create policy "Acesso publico chamada_presencas" on public.chamada_presencas for
 
     /**
      * =====================================================================
+     * 10B. MODAL DE FREQUÊNCIA INDIVIDUAL DOS ALUNOS (PROFESSOR / ADM)
+     * =====================================================================
+     */
+    function openStudentsStatsModal() {
+      const select = document.getElementById('filterStatsClassSelect');
+      select.innerHTML = '<option value="ALL">Todas as Aulas</option>';
+      const sortedSchedule = [...state.schedule].sort((a, b) => a.name.localeCompare(b.name));
+      sortedSchedule.forEach((cls) => {
+        const dayMeta = DAYS_META.find(d => d.code === cls.day);
+        const opt = document.createElement('option');
+        opt.value = cls.id;
+        opt.textContent = `${cls.name} (${dayMeta ? dayMeta.short : cls.day} • ${cls.time})`;
+        select.appendChild(opt);
+      });
+
+      renderStudentsStatsTable('ALL');
+      const modal = document.getElementById('studentsStatsModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeStudentsStatsModal() {
+      const modal = document.getElementById('studentsStatsModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderStudentsStatsTable(filterClassId) {
+      const tbody = document.getElementById('studentsStatsTableBody');
+      const badge = document.getElementById('studentsStatsTotalBadge');
+      const actionsHeader = document.getElementById('studentsStatsActionsHeader');
+      const isAdmin = state.userRole === 'admin';
+
+      if (actionsHeader) {
+        if (isAdmin) actionsHeader.classList.remove('hidden');
+        else actionsHeader.classList.add('hidden');
+      }
+
+      tbody.innerHTML = '';
+
+      const mapByStudent = new Map();
+
+      // Base: alunos matriculados
+      state.enrollments.forEach((enr) => {
+        if (filterClassId !== 'ALL' && enr.classId !== filterClassId) return;
+        const key = normalizeWhatsappDigits(enr.whatsapp) || enr.studentName.toLowerCase();
+        if (!mapByStudent.has(key)) {
+          mapByStudent.set(key, {
+            key,
+            name: enr.studentName,
+            whatsapp: enr.whatsapp,
+            tribe: enr.tribe || '',
+            attendedCount: 0
+          });
+        }
+      });
+
+      // Contabiliza presenças
+      state.rollCallRecords.forEach((rc) => {
+        if (!rc.present) return;
+        if (filterClassId !== 'ALL' && rc.classId !== filterClassId) return;
+        const key = normalizeWhatsappDigits(rc.whatsapp) || rc.studentName.toLowerCase();
+        if (!mapByStudent.has(key)) {
+          mapByStudent.set(key, {
+            key,
+            name: rc.studentName,
+            whatsapp: rc.whatsapp,
+            tribe: '',
+            attendedCount: 0
+          });
+        }
+        mapByStudent.get(key).attendedCount += 1;
+      });
+
+      const list = Array.from(mapByStudent.values()).sort(
+        (a, b) => b.attendedCount - a.attendedCount || a.name.localeCompare(b.name)
+      );
+
+      badge.textContent = `${list.length} aluno(s)`;
+
+      if (list.length === 0) {
+        const colSpan = isAdmin ? 5 : 4;
+        tbody.innerHTML = `<tr><td colspan="${colSpan}" class="py-6 px-4 text-center text-xs text-slate-400">Nenhum aluno cadastrado ainda para este filtro.</td></tr>`;
+        return;
+      }
+
+      list.forEach((student) => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-blue-950/50 transition';
+        tr.innerHTML = `
+          <td class="py-3 px-4 font-bold text-white">${escapeHTML(student.name)}</td>
+          <td class="py-3 px-4 text-xs text-slate-300">${escapeHTML(student.whatsapp)}</td>
+          <td class="py-3 px-4 text-xs text-slate-300">${escapeHTML(student.tribe || '—')}</td>
+          <td class="py-3 px-4 text-right font-black text-fjuCyan">${student.attendedCount}</td>
+          ${
+            isAdmin
+              ? `<td class="py-3 px-4 text-right whitespace-nowrap">
+                  <div class="inline-flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      class="btn-admin-edit-student px-2.5 py-1 rounded-lg text-[11px] font-bold bg-blue-900/80 hover:bg-fjuBlue text-fjuCyan hover:text-white border border-fjuCyan/30 transition cursor-pointer"
+                      title="Editar dados do aluno"
+                    >
+                      ✏️ Editar
+                    </button>
+                    <button
+                      type="button"
+                      class="btn-admin-delete-student px-2.5 py-1 rounded-lg text-[11px] font-bold bg-rose-950/80 hover:bg-fjuRed text-rose-200 hover:text-white border border-rose-700/50 transition cursor-pointer"
+                      title="Remover aluno"
+                    >
+                      🗑️ Remover
+                    </button>
+                  </div>
+                </td>`
+              : ''
+          }
+        `;
+
+        if (isAdmin) {
+          const editBtn = tr.querySelector('.btn-admin-edit-student');
+          if (editBtn) {
+            editBtn.addEventListener('click', () => openEditStudentAdminModal(student));
+          }
+
+          const deleteBtn = tr.querySelector('.btn-admin-delete-student');
+          if (deleteBtn) {
+            deleteBtn.addEventListener('click', () => {
+              openConfirm({
+                title: 'Remover Aluno',
+                message: `Tem certeza que deseja realmente remover o aluno "${student.name}"? Todas as matrículas e presenças registradas para este aluno serão excluídas.`,
+                onConfirm: async () => {
+                  await deleteStudentByAdmin(student.key);
+                  const currentFilter = document.getElementById('filterStatsClassSelect').value || 'ALL';
+                  renderStudentsStatsTable(currentFilter);
+                  renderAll();
+                  showToast(`Aluno "${student.name}" removido com sucesso.`, 'info');
+                }
+              });
+            });
+          }
+        }
+
+        tbody.appendChild(tr);
+      });
+    }
+
+    function openEditStudentAdminModal(student) {
+      document.getElementById('editStudentOriginalKey').value = student.key;
+      document.getElementById('editStudentName').value = student.name || '';
+      document.getElementById('editStudentWhatsapp').value = student.whatsapp || '';
+      document.getElementById('editStudentTribe').value = student.tribe || '';
+      const modal = document.getElementById('editStudentAdminModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => document.getElementById('editStudentName').focus(), 50);
+    }
+
+    function closeEditStudentAdminModal() {
+      const modal = document.getElementById('editStudentAdminModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    async function updateStudentByAdmin(originalKey, newName, newWhatsapp, newTribe) {
+      const formattedWa = formatWhatsappMask(newWhatsapp);
+      const updatedEnrollments = [];
+      const updatedRollCalls = [];
+
+      state.enrollments.forEach((enr) => {
+        const key = normalizeWhatsappDigits(enr.whatsapp) || enr.studentName.toLowerCase();
+        if (key === originalKey) {
+          enr.studentName = newName;
+          enr.whatsapp = formattedWa;
+          enr.tribe = newTribe;
+          updatedEnrollments.push(enr);
+        }
+      });
+
+      state.rollCallRecords.forEach((rc) => {
+        const key = normalizeWhatsappDigits(rc.whatsapp) || rc.studentName.toLowerCase();
+        if (key === originalKey) {
+          rc.studentName = newName;
+          rc.whatsapp = formattedWa;
+          updatedRollCalls.push(rc);
+        }
+      });
+
+      localStorage.setItem(STORAGE_KEYS.localEnrollments, JSON.stringify(state.enrollments));
+      localStorage.setItem(STORAGE_KEYS.localRollCall, JSON.stringify(state.rollCallRecords));
+
+      if (state.isSupabaseConnected && state.supabaseClient) {
+        try {
+          for (const enr of updatedEnrollments) {
+            await state.supabaseClient.from('alunos_aulas').upsert({
+              id: enr.id,
+              class_id: enr.classId,
+              student_name: enr.studentName,
+              whatsapp: enr.whatsapp,
+              tribe: enr.tribe
+            }, { onConflict: 'id' });
+          }
+          for (const rc of updatedRollCalls) {
+            await state.supabaseClient.from('chamada_presencas').upsert({
+              id: rc.id,
+              class_id: rc.classId,
+              lesson_date: rc.lessonDate,
+              enrollment_id: rc.enrollmentId,
+              student_name: rc.studentName,
+              whatsapp: rc.whatsapp,
+              present: rc.present,
+              source: rc.source,
+              updated_at: new Date().toISOString()
+            }, { onConflict: 'id' });
+          }
+        } catch (err) {
+          console.error('Erro ao atualizar aluno no Supabase:', err);
+          showToast('Alterado localmente; verifique a sincronização no Supabase.', 'error');
+        }
+      }
+    }
+
+    async function deleteStudentByAdmin(studentKey) {
+      const enrollmentsToDelete = state.enrollments.filter((enr) => {
+        const key = normalizeWhatsappDigits(enr.whatsapp) || enr.studentName.toLowerCase();
+        return key === studentKey;
+      });
+      const rollCallsToDelete = state.rollCallRecords.filter((rc) => {
+        const key = normalizeWhatsappDigits(rc.whatsapp) || rc.studentName.toLowerCase();
+        return key === studentKey;
+      });
+
+      const enrIds = new Set(enrollmentsToDelete.map(e => e.id));
+      const rcIds = new Set(rollCallsToDelete.map(r => r.id));
+
+      state.enrollments = state.enrollments.filter(e => !enrIds.has(e.id));
+      state.rollCallRecords = state.rollCallRecords.filter(r => !rcIds.has(r.id));
+
+      localStorage.setItem(STORAGE_KEYS.localEnrollments, JSON.stringify(state.enrollments));
+      localStorage.setItem(STORAGE_KEYS.localRollCall, JSON.stringify(state.rollCallRecords));
+
+      if (state.isSupabaseConnected && state.supabaseClient) {
+        try {
+          for (const enr of enrollmentsToDelete) {
+            await state.supabaseClient.from('alunos_aulas').delete().eq('id', enr.id);
+          }
+          for (const rc of rollCallsToDelete) {
+            await state.supabaseClient.from('chamada_presencas').delete().eq('id', rc.id);
+          }
+        } catch (err) {
+          console.error('Erro ao remover aluno no Supabase:', err);
+          showToast('Removido localmente; verifique a exclusão no Supabase.', 'error');
+        }
+      }
+    }
+
+    /**
+     * =====================================================================
      * 11. EVENTOS DA INTERFACE & INICIALIZAÇÃO
      * =====================================================================
      */
     function bindEvents() {
+      // Botão Frequência dos Alunos (Professor / Admin)
+      document.getElementById('btnOpenStudentsStatsModal').addEventListener('click', openStudentsStatsModal);
+      document.getElementById('btnCloseStudentsStatsModal').addEventListener('click', closeStudentsStatsModal);
+      document.getElementById('filterStatsClassSelect').addEventListener('change', (e) => {
+        renderStudentsStatsTable(e.target.value);
+      });
+
+      // Modal Editar Aluno (Admin)
+      document.getElementById('btnCloseEditStudentAdminModal').addEventListener('click', closeEditStudentAdminModal);
+      document.getElementById('btnCancelEditStudentAdmin').addEventListener('click', closeEditStudentAdminModal);
+      document.getElementById('editStudentWhatsapp').addEventListener('input', (e) => {
+        e.target.value = formatWhatsappMask(e.target.value);
+      });
+      document.getElementById('editStudentAdminForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const originalKey = document.getElementById('editStudentOriginalKey').value;
+        const name = document.getElementById('editStudentName').value.trim();
+        const whatsapp = document.getElementById('editStudentWhatsapp').value.trim();
+        const tribe = document.getElementById('editStudentTribe').value.trim();
+
+        if (!name || normalizeWhatsappDigits(whatsapp).length < 10) {
+          showToast('Informe um nome válido e um WhatsApp com DDD.', 'error');
+          return;
+        }
+
+        await updateStudentByAdmin(originalKey, name, whatsapp, tribe);
+        closeEditStudentAdminModal();
+        const currentFilter = document.getElementById('filterStatsClassSelect').value || 'ALL';
+        renderStudentsStatsTable(currentFilter);
+        renderAll();
+        showToast(`Dados do aluno "${name}" atualizados!`, 'success');
+      });
+
       // Botão de acesso livre para Alunos (QR Code)
       document.getElementById('btnEnterAsStudent').addEventListener('click', () => {
         closeAuthModal();
@@ -2899,9 +3739,53 @@ create policy "Acesso publico chamada_presencas" on public.chamada_presencas for
         showToast(`Link do QR Code copiado: ${qrLink}`, 'success');
       });
 
-      // Modal de cadastro/identificação do Aluno
-      document.getElementById('btnEditStudentProfile').addEventListener('click', () => {
+      // Botões de Simulação / Dados de Teste (Demo)
+      document.getElementById('btnLoadDemoData').addEventListener('click', loadDemoDataForTesting);
+      document.getElementById('btnClearDemoData').addEventListener('click', clearDemoDataAndReloadReal);
+
+      // Modal de cadastro e login do Aluno
+      document.getElementById('btnStudentRegister').addEventListener('click', () => {
         openStudentEnrollModal(null);
+      });
+      document.getElementById('btnStudentLogin').addEventListener('click', () => {
+        openStudentLoginModal();
+      });
+      document.getElementById('btnCloseStudentLoginModal').addEventListener('click', closeStudentLoginModal);
+      document.getElementById('btnCancelStudentLogin').addEventListener('click', closeStudentLoginModal);
+      document.getElementById('inputLoginStudentWhatsapp').addEventListener('input', (e) => {
+        e.target.value = formatWhatsappMask(e.target.value);
+      });
+      document.getElementById('studentLoginForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const whatsapp = document.getElementById('inputLoginStudentWhatsapp').value.trim();
+        const cleanDigits = normalizeWhatsappDigits(whatsapp);
+        const errBox = document.getElementById('studentLoginErrorMsg');
+
+        if (cleanDigits.length < 10) {
+          errBox.textContent = 'Informe um WhatsApp válido com DDD.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+
+        const matchedEnrollment = state.enrollments.find(
+          enr => normalizeWhatsappDigits(enr.whatsapp) === cleanDigits
+        );
+
+        if (!matchedEnrollment) {
+          errBox.textContent = 'WhatsApp não encontrado. Clique em "Cadastrar" para criar seu cadastro.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+
+        errBox.classList.add('hidden');
+        saveStudentProfile(
+          matchedEnrollment.studentName,
+          formatWhatsappMask(matchedEnrollment.whatsapp),
+          matchedEnrollment.tribe || ''
+        );
+        closeStudentLoginModal();
+        renderAll();
+        showToast(`Bem-vindo(a) de volta, ${matchedEnrollment.studentName}!`, 'success');
       });
       document.getElementById('btnCloseEnrollModal').addEventListener('click', closeStudentEnrollModal);
       document.getElementById('btnCancelEnroll').addEventListener('click', closeStudentEnrollModal);
@@ -2912,17 +3796,18 @@ create policy "Acesso publico chamada_presencas" on public.chamada_presencas for
         e.preventDefault();
         const name = document.getElementById('inputStudentName').value.trim();
         const whatsapp = document.getElementById('inputStudentWhatsapp').value.trim();
+        const tribe = document.getElementById('inputStudentTribe').value.trim();
         const classId = document.getElementById('enrollTargetClassId').value;
 
-        if (!name || normalizeWhatsappDigits(whatsapp).length < 10) {
-          showToast('Informe seu nome completo e um WhatsApp válido com DDD.', 'error');
+        if (!name || normalizeWhatsappDigits(whatsapp).length < 10 || !tribe) {
+          showToast('Informe seu nome completo, um WhatsApp válido com DDD e selecione sua tribo.', 'error');
           return;
         }
 
-        saveStudentProfile(name, formatWhatsappMask(whatsapp));
+        saveStudentProfile(name, formatWhatsappMask(whatsapp), tribe);
 
         if (classId) {
-          await enrollStudentInClass(classId, name, whatsapp);
+          await enrollStudentInClass(classId, name, whatsapp, tribe);
           showToast('Cadastro na aula realizado com sucesso!', 'success');
         } else {
           showToast('Seus dados foram atualizados!', 'success');
@@ -3212,6 +4097,7 @@ create policy "Acesso publico chamada_presencas" on public.chamada_presencas for
       loadSavedSupabaseConfig();
       initSupabaseClient();
       loadExportedWeeks();
+      loadClassCycles();
       loadStudentProfile();
       applyFixedLogo();
       bindEvents();
