@@ -118,33 +118,33 @@
     <!-- =================================================================== -->
     <!-- BARRA DE SEMANA & EXPORTAÇÃO PDF (APENAS ADMINISTRADOR)             -->
     <!-- =================================================================== -->
-    <section id="adminWeekSection" class="rounded-2xl bg-gradient-to-r from-[#7F1D1D] via-[#991B1B] to-[#651010] border border-red-400/50 p-4 sm:p-5 shadow-xl">
+    <section id="adminWeekSection" class="rounded-2xl bg-gradient-to-r from-[#1D4ED8] via-[#1E46BE] to-[#1E3A9A] border border-blue-500 p-4 sm:p-5 shadow-xl">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <!-- Navegação da Semana (Domingo a Sábado) -->
         <div class="space-y-1">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-red-100">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-sky-200">
             Ciclo Semanal Oficial (Domingo a Sábado)
           </span>
           <div class="flex flex-wrap items-center gap-2 sm:gap-3">
             <button
               id="btnPrevWeek"
               type="button"
-              class="px-3 py-2 rounded-xl bg-[#450A0A]/80 hover:bg-[#B91C1C] border border-red-400/40 text-sm font-bold text-white transition cursor-pointer"
+              class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/50 text-sm font-bold text-white transition cursor-pointer"
             >
               ← Anterior
             </button>
 
-            <div class="px-4 py-2 rounded-xl bg-[#450A0A]/90 border border-red-400/50 text-center min-w-[230px]">
-              <p id="weekRangeLabel" class="text-sm sm:text-base font-extrabold text-white">
+            <div class="px-4 py-2 rounded-xl bg-white border border-white text-center min-w-[230px]">
+              <p id="weekRangeLabel" class="text-sm sm:text-base font-extrabold text-fjuNavy">
                 Carregando semana...
               </p>
-              <p id="weekStatusSubLabel" class="text-[11px] text-red-100/90"></p>
+              <p id="weekStatusSubLabel" class="text-[11px] text-slate-600"></p>
             </div>
 
             <button
               id="btnNextWeek"
               type="button"
-              class="px-3 py-2 rounded-xl bg-[#450A0A]/80 hover:bg-[#B91C1C] border border-red-400/40 text-sm font-bold text-white transition cursor-pointer"
+              class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/50 text-sm font-bold text-white transition cursor-pointer"
             >
               Próxima →
             </button>
@@ -152,7 +152,7 @@
             <button
               id="btnCurrentWeek"
               type="button"
-              class="px-3 py-2 rounded-xl text-xs font-bold bg-[#B91C1C]/80 hover:bg-[#DC2626] text-white border border-red-400/50 transition cursor-pointer"
+              class="px-3 py-2 rounded-xl text-xs font-bold bg-white/15 hover:bg-white/25 text-white border border-white/50 transition cursor-pointer"
             >
               Semana Atual
             </button>
@@ -160,7 +160,7 @@
             <button
               id="btnCopyStudentQrLink"
               type="button"
-              class="px-3 py-2 rounded-xl text-xs font-bold bg-[#450A0A] hover:bg-[#B91C1C] text-fjuCyan border border-fjuCyan/50 transition flex items-center gap-1.5 cursor-pointer"
+              class="px-3 py-2 rounded-xl text-xs font-bold bg-white hover:bg-blue-50 text-blue-800 border border-white transition flex items-center gap-1.5 cursor-pointer"
               title="Copiar link direto para gerar o QR Code dos alunos"
             >
               <span>📲 Copiar Link QR Code Alunos</span>
@@ -169,7 +169,7 @@
             <button
               id="btnLoadDemoData"
               type="button"
-              class="px-3 py-2 rounded-xl text-xs font-bold bg-amber-500/25 hover:bg-amber-500/40 text-amber-200 border border-amber-400/50 transition flex items-center gap-1.5 cursor-pointer"
+              class="px-3 py-2 rounded-xl text-xs font-bold bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-200 transition flex items-center gap-1.5 cursor-pointer"
               title="Preencher todas as aulas com alunos e frequências fictícias para teste (apenas na tela, sem sujar o Supabase)"
             >
               <span>🧪 Carregar Dados de Teste</span>
@@ -178,7 +178,7 @@
             <button
               id="btnClearDemoData"
               type="button"
-              class="hidden px-3 py-2 rounded-xl text-xs font-bold bg-rose-950/90 hover:bg-fjuRed text-rose-200 border border-rose-500/50 transition flex items-center gap-1.5 cursor-pointer"
+              class="hidden px-3 py-2 rounded-xl text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition flex items-center gap-1.5 cursor-pointer"
               title="Remover dados de teste e voltar aos dados reais"
             >
               <span>✖ Limpar Teste</span>
@@ -192,7 +192,7 @@
             <button
               id="btnExportPDF"
               type="button"
-              class="px-4 py-2.5 rounded-xl bg-white hover:bg-red-50 text-[#7F1D1D] font-extrabold text-xs sm:text-sm shadow-lg transition flex items-center gap-2 cursor-pointer"
+              class="px-4 py-2.5 rounded-xl bg-white hover:bg-blue-50 text-blue-800 font-extrabold text-xs sm:text-sm shadow-lg transition flex items-center gap-2 cursor-pointer"
             >
               <span>📄 Exportar Relatório em PDF</span>
             </button>
@@ -200,12 +200,12 @@
             <button
               id="btnCleanupPhotos"
               type="button"
-              class="hidden px-3.5 py-2.5 rounded-xl bg-[#450A0A] hover:bg-fjuRed text-red-100 border border-red-400/50 font-bold text-xs transition cursor-pointer"
+              class="hidden px-3.5 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-xs transition cursor-pointer"
             >
               🗑️ Apagar Fotos
             </button>
           </div>
-          <span id="weekExportBadge" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#450A0A]/80 border border-red-400/40 text-red-100">
+          <span id="weekExportBadge" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/15 border border-white/40 text-white">
             Aguardando exportação
           </span>
         </div>
@@ -215,14 +215,14 @@
     <!-- =================================================================== -->
     <!-- PORTAL DO ALUNO: MINHAS AULAS CADASTRADAS (ACESSO LIVRE QR CODE)    -->
     <!-- =================================================================== -->
-    <section id="studentPortalSection" class="hidden rounded-2xl bg-gradient-to-br from-[#0A1638] via-[#0D1C47] to-[#102563] border border-blue-700/60 p-5 shadow-xl space-y-4">
+    <section id="studentPortalSection" class="hidden rounded-2xl bg-gradient-to-br from-[#1D4ED8] via-[#1E46BE] to-[#1E3A9A] border border-blue-500 p-5 shadow-xl space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-fjuCyan">Portal do Aluno • QR Code</span>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-sky-200">Portal do Aluno • QR Code</span>
           <h2 id="studentGreetingTitle" class="text-lg sm:text-xl font-black text-white mt-0.5">
             Bem-vindo(a) à Central FJU!
           </h2>
-          <p id="studentGreetingSub" class="text-xs text-slate-300 mt-0.5">
+          <p id="studentGreetingSub" class="text-xs text-blue-100 mt-0.5">
             Cadastre-se nas aulas abaixo ou informe seu Nome, WhatsApp e Tribo para ver suas aulas.
           </p>
         </div>
@@ -231,50 +231,52 @@
           <button
             id="btnStudentRegister"
             type="button"
-            class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white shadow transition cursor-pointer"
+            class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-white hover:bg-blue-50 text-blue-800 shadow transition cursor-pointer"
           >
             📝 Cadastrar
           </button>
           <button
             id="btnStudentLogin"
             type="button"
-            class="px-3.5 py-2 rounded-xl text-xs font-bold bg-fjuSurface hover:bg-blue-900 text-fjuCyan border border-fjuCyan/40 transition cursor-pointer"
+            class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white hover:bg-blue-50 text-blue-800 border border-white transition cursor-pointer"
           >
             🔑 Entrar
           </button>
         </div>
       </div>
 
-      <div class="pt-2 border-t border-blue-900/70 space-y-3">
-        <div class="flex items-center justify-between">
-          <h3 class="text-xs font-extrabold uppercase tracking-wider text-emerald-300">
-            Minhas Aulas Cadastradas
-          </h3>
-          <span id="studentEnrolledCountBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
-            0 aula(s)
-          </span>
-        </div>
+      <!-- Cards da área do aluno (aparecem depois que ele se identifica) -->
+      <nav id="studentCardsNav" class="hidden cards-aluno" aria-label="Área do aluno">
+        <button type="button" data-student-view="aulas" class="card-aluno">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5Z"/><path d="M4 19a2 2 0 0 0 2 2h13"/><path d="M9 8h6"/></svg>
+          <span class="card-aluno-texto"><strong>Minhas aulas</strong><small id="cardAulasInfo"></small></span>
+        </button>
+        <button type="button" data-student-view="conquistas" class="card-aluno">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4c0 3 1 5 3 5M17 6h3c0 3-1 5-3 5M12 14v4M8 21h8M9 18h6"/></svg>
+          <span class="card-aluno-texto"><strong>Minhas conquistas</strong><small id="cardConquistasInfo"></small></span>
+        </button>
+        <button type="button" data-student-view="disponiveis" class="card-aluno">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>
+          <span class="card-aluno-texto"><strong>Aulas disponíveis</strong><small id="cardDisponiveisInfo"></small></span>
+        </button>
+      </nav>
 
+      <div id="studentClassesPanel" class="hidden pt-4 border-t border-white/25 space-y-3">
+        <h3 class="text-base font-extrabold text-white">Minhas aulas</h3>
         <div id="studentEnrolledContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
       </div>
 
-      <!-- Conquistas do aluno (regras e período em conquistas.js) -->
-      <div id="studentAchievementsSection" class="hidden pt-4 border-t border-blue-900/70 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h3 class="text-xs font-extrabold uppercase tracking-wider text-emerald-300">Minhas Conquistas</h3>
-            <p id="studentAchievementsPeriod" class="text-[11px] text-slate-300 mt-0.5"></p>
-          </div>
-          <span id="studentAchievementsBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40"></span>
-        </div>
-        <div id="studentAchievementsContainer" class="grid grid-cols-1 lg:grid-cols-2 gap-3"></div>
+      <!-- Conquistas do aluno (regras em conquistas.js; duração definida no card de cada aula) -->
+      <div id="studentAchievementsSection" class="hidden pt-4 border-t border-white/25 space-y-4">
+        <h3 class="text-base font-extrabold text-white">Minhas conquistas</h3>
+        <div id="studentAchievementsContainer"></div>
       </div>
     </section>
 
     <!-- =================================================================== -->
     <!-- GRADE DE DIAS E AULAS (COMPARTILHADA ENTRE PERFIS)                  -->
     <!-- =================================================================== -->
-    <section class="space-y-4">
+    <section id="scheduleSection" class="space-y-4">
       <div class="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2 id="scheduleSectionHeading" class="text-xl sm:text-2xl font-black text-fjuNavy">
@@ -289,7 +291,7 @@
           <button
             id="btnOpenStudentsStatsModal"
             type="button"
-            class="px-4 py-2 rounded-xl text-xs font-extrabold bg-fjuNavy hover:bg-fjuRoyal text-fjuCyan border border-blue-700/60 shadow transition flex items-center gap-2 cursor-pointer"
+            class="px-4 py-2 rounded-xl text-xs font-extrabold bg-fjuBlue hover:bg-blue-700 text-white border border-blue-600 shadow transition flex items-center gap-2 cursor-pointer"
           >
             <span>📊 Ver Frequência dos Alunos</span>
           </button>
@@ -300,12 +302,12 @@
       <div id="daysTabsContainer" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5"></div>
 
       <!-- Card Container das Aulas do Dia Selecionado -->
-      <div class="rounded-2xl bg-gradient-to-br from-[#0A1638] via-[#0D1C47] to-[#102563] border border-blue-700/60 p-4 sm:p-5 shadow-xl space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-blue-900/70">
+      <div class="rounded-2xl bg-gradient-to-br from-[#1D4ED8] via-[#1E46BE] to-[#1E3A9A] border border-blue-500 p-4 sm:p-5 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/25">
           <p id="selectedDayDatePreview" class="text-sm sm:text-base font-extrabold text-white">
             Carregando dia...
           </p>
-          <span class="text-[11px] font-semibold text-sky-300">
+          <span class="text-[11px] font-semibold text-sky-200">
             Sincronizado em tempo real
           </span>
         </div>
@@ -317,9 +319,9 @@
     <!-- =================================================================== -->
     <!-- DASHBOARD SEMANAL & RANKINGS (EXCLUSIVO ADMINISTRADOR)              -->
     <!-- =================================================================== -->
-    <section id="adminDashboardSection" class="rounded-2xl bg-gradient-to-br from-[#064E3B] via-[#065F46] to-[#022C22] border border-emerald-400/40 p-5 shadow-xl space-y-5">
+    <section id="adminDashboardSection" class="rounded-2xl bg-gradient-to-br from-[#1D4ED8] via-[#1E46BE] to-[#1E3A9A] border border-blue-500 p-5 shadow-xl space-y-5">
       <div>
-        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-200">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-sky-200">
           Painel Estratégico • Administração
         </span>
         <h2 class="text-xl sm:text-2xl font-black text-white mt-0.5">
@@ -329,39 +331,39 @@
 
       <!-- KPIs -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <div class="rounded-2xl bg-[#022C22]/80 border border-emerald-400/30 p-4">
-          <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-200">Total de Alunos</p>
-          <p id="kpiTotalStudents" class="text-3xl font-black text-white mt-1">0</p>
-          <p class="text-[11px] text-emerald-100/80 mt-0.5">Soma de todas as aulas da semana</p>
+        <div class="rounded-2xl bg-white border border-blue-200 p-4">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-blue-800">Total de Alunos</p>
+          <p id="kpiTotalStudents" class="text-3xl font-black text-fjuNavy mt-1">0</p>
+          <p class="text-[11px] text-slate-600 mt-0.5">Soma de todas as aulas da semana</p>
         </div>
 
-        <div class="rounded-2xl bg-[#022C22]/80 border border-emerald-400/30 p-4">
-          <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-200">Pela 1ª Vez</p>
-          <p id="kpiFirstTimeStudents" class="text-3xl font-black text-emerald-300 mt-1">0</p>
-          <p id="kpiFirstTimeRate" class="text-[11px] text-emerald-100/80 mt-0.5">0% do público total</p>
+        <div class="rounded-2xl bg-white border border-blue-200 p-4">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-blue-800">Pela 1ª Vez</p>
+          <p id="kpiFirstTimeStudents" class="text-3xl font-black text-blue-700 mt-1">0</p>
+          <p id="kpiFirstTimeRate" class="text-[11px] text-slate-600 mt-0.5">0% do público total</p>
         </div>
 
-        <div class="rounded-2xl bg-[#022C22]/80 border border-emerald-400/30 p-4">
-          <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-200">Aulas Lançadas</p>
-          <p id="kpiFilledClasses" class="text-3xl font-black text-white mt-1">0 / 0</p>
-          <p id="kpiPendingClasses" class="text-[11px] text-emerald-100/80 mt-0.5">0 pendente(s) na semana</p>
+        <div class="rounded-2xl bg-white border border-blue-200 p-4">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-blue-800">Aulas Lançadas</p>
+          <p id="kpiFilledClasses" class="text-3xl font-black text-fjuNavy mt-1">0 / 0</p>
+          <p id="kpiPendingClasses" class="text-[11px] text-slate-600 mt-0.5">0 pendente(s) na semana</p>
         </div>
 
-        <div class="rounded-2xl bg-[#022C22]/80 border border-emerald-400/30 p-4">
-          <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-200">Aula Destaque</p>
-          <p id="kpiTopClassName" class="text-lg font-black text-white mt-1 truncate">—</p>
-          <p id="kpiTopClassCount" class="text-[11px] text-emerald-100/80 mt-0.5">Nenhum lançamento ainda</p>
+        <div class="rounded-2xl bg-white border border-blue-200 p-4">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-blue-800">Aula Destaque</p>
+          <p id="kpiTopClassName" class="text-lg font-black text-fjuNavy mt-1 truncate">—</p>
+          <p id="kpiTopClassCount" class="text-[11px] text-slate-600 mt-0.5">Nenhum lançamento ainda</p>
         </div>
       </div>
 
       <!-- Tabela Ranking das Aulas -->
-      <div class="rounded-2xl bg-[#022C22]/75 border border-emerald-400/30 overflow-hidden">
-        <div class="px-4 py-3 border-b border-emerald-500/30 flex items-center justify-between">
-          <h3 class="text-sm font-extrabold text-white">🏆 Ranking das Aulas (Semana)</h3>
+      <div class="rounded-2xl bg-white border border-blue-200 overflow-hidden">
+        <div class="px-4 py-3 border-b border-blue-100 flex items-center justify-between">
+          <h3 class="text-sm font-extrabold text-fjuNavy">🏆 Ranking das Aulas (Semana)</h3>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
-            <thead class="bg-[#011F18] text-[11px] font-bold uppercase tracking-wider text-emerald-200 border-b border-emerald-500/30">
+            <thead class="bg-blue-50 text-[11px] font-bold uppercase tracking-wider text-blue-800 border-b border-blue-100">
               <tr>
                 <th class="py-2.5 px-4">Posição</th>
                 <th class="py-2.5 px-4">Aula</th>
@@ -372,22 +374,22 @@
                 <th class="py-2.5 px-4">Status</th>
               </tr>
             </thead>
-            <tbody id="rankingTableBody" class="divide-y divide-emerald-800/50 text-sm"></tbody>
+            <tbody id="rankingTableBody" class="divide-y divide-blue-100 text-sm"></tbody>
           </table>
         </div>
       </div>
 
       <!-- Tabela Ranking das Tribos -->
-      <div class="rounded-2xl bg-[#022C22]/75 border border-emerald-400/30 overflow-hidden">
-        <div class="px-4 py-3 border-b border-emerald-500/30 flex items-center justify-between gap-2 flex-wrap">
-          <h3 class="text-sm font-extrabold text-white">🛡️ Ranking das Tribos</h3>
-          <span id="tribesTotalBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">
+      <div class="rounded-2xl bg-white border border-blue-200 overflow-hidden">
+        <div class="px-4 py-3 border-b border-blue-100 flex items-center justify-between gap-2 flex-wrap">
+          <h3 class="text-sm font-extrabold text-fjuNavy">🛡️ Ranking das Tribos</h3>
+          <span id="tribesTotalBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 border border-blue-200">
             0 aluno(s) vinculados
           </span>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
-            <thead class="bg-[#011F18] text-[11px] font-bold uppercase tracking-wider text-emerald-200 border-b border-emerald-500/30">
+            <thead class="bg-blue-50 text-[11px] font-bold uppercase tracking-wider text-blue-800 border-b border-blue-100">
               <tr>
                 <th class="py-2.5 px-4">Posição</th>
                 <th class="py-2.5 px-4">Tribo</th>
@@ -395,7 +397,7 @@
                 <th class="py-2.5 px-4 text-right">Participação</th>
               </tr>
             </thead>
-            <tbody id="tribesRankingTableBody" class="divide-y divide-emerald-800/50 text-sm"></tbody>
+            <tbody id="tribesRankingTableBody" class="divide-y divide-blue-100 text-sm"></tbody>
           </table>
         </div>
       </div>
@@ -406,44 +408,44 @@
   <!-- MODAL DE ACESSO (ALUNO LIVRE, PROFESSOR E ADMINISTRADOR)              -->
   <!-- ===================================================================== -->
   <div id="authModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/75 backdrop-blur-sm">
-    <div class="w-full max-w-md rounded-2xl bg-fjuCard border border-blue-700/70 p-6 shadow-2xl space-y-5">
+    <div class="w-full max-w-md rounded-2xl bg-white border border-blue-200 p-6 shadow-2xl space-y-5">
       <div class="flex flex-col items-center text-center gap-2">
         <div class="w-16 h-16 rounded-full p-0.5 bg-gradient-to-tr from-fjuRed via-fjuCyan to-fjuRoyal shadow-lg overflow-hidden">
           <img id="authModalLogoImg" alt="Central FJU" class="w-full h-full object-cover rounded-full bg-fjuNavy" />
         </div>
-        <h2 class="text-xl font-black text-white">CENTRAL <span class="text-fjuCyan">FJU</span></h2>
-        <p class="text-xs text-slate-300">Escolha como deseja acessar o sistema:</p>
+        <h2 class="text-xl font-black text-fjuNavy">CENTRAL <span class="text-blue-700">FJU</span></h2>
+        <p class="text-xs text-slate-700">Escolha como deseja acessar o sistema:</p>
       </div>
 
       <button
         id="btnEnterAsStudent"
         type="button"
-        class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:brightness-110 text-fjuDark font-black text-sm shadow-lg transition cursor-pointer"
+        class="w-full py-3 px-4 rounded-xl bg-fjuBlue hover:bg-blue-700 text-white font-black text-sm shadow-lg transition cursor-pointer"
       >
         🎓 Sou Aluno (Acesso Livre)
       </button>
 
       <div class="relative flex items-center justify-center">
-        <div class="border-t border-blue-800/80 w-full"></div>
-        <span class="bg-fjuCard px-3 text-[11px] font-bold uppercase tracking-wider text-slate-400 shrink-0">
+        <div class="border-t border-blue-200 w-full"></div>
+        <span class="bg-white px-3 text-[11px] font-bold uppercase tracking-wider text-slate-600 shrink-0">
           ou acesso restrito
         </span>
-        <div class="border-t border-blue-800/80 w-full"></div>
+        <div class="border-t border-blue-200 w-full"></div>
       </div>
 
       <form id="authForm" class="space-y-3">
         <div>
-          <label for="inputAccessPassword" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+          <label for="inputAccessPassword" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
             Senha (Professor ou Administrador)
           </label>
           <input
             id="inputAccessPassword"
             type="password"
             placeholder="Digite sua senha de acesso"
-            class="w-full rounded-xl bg-fjuSurface border border-blue-800/80 focus:border-fjuCyan focus:outline-none px-4 py-2.5 text-white text-sm"
+            class="w-full rounded-xl bg-white border border-blue-300 focus:border-blue-600 focus:outline-none px-4 py-2.5 text-fjuNavy text-sm"
           />
         </div>
-        <p id="authErrorMsg" class="hidden text-xs font-bold text-rose-400">
+        <p id="authErrorMsg" class="hidden text-xs font-bold text-rose-700">
           Senha incorreta. Tente novamente.
         </p>
         <button
@@ -459,14 +461,14 @@
   <!-- ===================================================================== -->
   <!-- MODAL DE CADASTRO DO ALUNO (NOME, WHATSAPP E TRIBO)                   -->
   <!-- ===================================================================== -->
-  <div id="studentEnrollModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-    <div class="w-full max-w-md rounded-2xl bg-fjuCard border border-blue-700/70 shadow-2xl overflow-hidden">
-      <div class="px-5 py-4 bg-gradient-to-r from-fjuNavy to-fjuRoyal border-b border-blue-800/70 flex items-center justify-between gap-3">
+  <div id="studentEnrollModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#0A1638]/70 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl bg-white border border-blue-200 shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 bg-gradient-to-r from-[#1D4ED8] to-[#1E3A9A] border-b border-blue-200 flex items-center justify-between gap-3">
         <div>
-          <p id="enrollClassMeta" class="text-[11px] font-bold uppercase tracking-wider text-fjuCyan">Identificação do Aluno</p>
+          <p id="enrollClassMeta" class="text-[11px] font-bold uppercase tracking-wider text-sky-200">Identificação do Aluno</p>
           <h3 id="enrollClassTitle" class="text-base font-extrabold text-white">Cadastrar na Aula</h3>
         </div>
-        <button id="btnCloseEnrollModal" type="button" class="text-slate-300 hover:text-white p-2 rounded-xl hover:bg-white/10 transition cursor-pointer">
+        <button id="btnCloseEnrollModal" type="button" class="text-blue-100 hover:text-white p-2 rounded-xl hover:bg-white/10 transition cursor-pointer">
           ✕
         </button>
       </div>
@@ -475,7 +477,7 @@
         <input type="hidden" id="enrollTargetClassId" />
 
         <div>
-          <label for="inputStudentName" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+          <label for="inputStudentName" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
             Nome Completo
           </label>
           <input
@@ -483,12 +485,12 @@
             type="text"
             required
             placeholder="Ex.: Lucas Oliveira"
-            class="w-full rounded-xl bg-fjuSurface border border-blue-800/80 focus:border-fjuCyan focus:outline-none px-4 py-2.5 text-white text-sm"
+            class="w-full rounded-xl bg-white border border-blue-300 focus:border-blue-600 focus:outline-none px-4 py-2.5 text-fjuNavy text-sm"
           />
         </div>
 
         <div>
-          <label for="inputStudentWhatsapp" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+          <label for="inputStudentWhatsapp" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
             WhatsApp (com DDD)
           </label>
           <input
@@ -496,18 +498,18 @@
             type="tel"
             required
             placeholder="(11) 99999-9999"
-            class="w-full rounded-xl bg-fjuSurface border border-blue-800/80 focus:border-fjuCyan focus:outline-none px-4 py-2.5 text-white text-sm"
+            class="w-full rounded-xl bg-white border border-blue-300 focus:border-blue-600 focus:outline-none px-4 py-2.5 text-fjuNavy text-sm"
           />
         </div>
 
         <div>
-          <label for="inputStudentTribe" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+          <label for="inputStudentTribe" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
             Tribo
           </label>
           <select
             id="inputStudentTribe"
             required
-            class="w-full rounded-xl bg-fjuSurface border border-blue-800/80 focus:border-fjuCyan focus:outline-none px-4 py-2.5 text-white text-sm"
+            class="w-full rounded-xl bg-white border border-blue-300 focus:border-blue-600 focus:outline-none px-4 py-2.5 text-fjuNavy text-sm"
           >
             <option value="">Selecione sua tribo...</option>
             <option value="Aser">Aser</option>
@@ -526,7 +528,7 @@
         </div>
 
         <div class="flex items-center justify-end gap-2.5 pt-2">
-          <button id="btnCancelEnroll" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-fjuSurface text-slate-300 hover:bg-slate-800 border border-slate-700 cursor-pointer">
+          <button id="btnCancelEnroll" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-300 cursor-pointer">
             Cancelar
           </button>
           <button type="submit" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white shadow cursor-pointer">
@@ -540,25 +542,25 @@
   <!-- ===================================================================== -->
   <!-- MODAL DE ENTRAR DO ALUNO (APENAS WHATSAPP)                            -->
   <!-- ===================================================================== -->
-  <div id="studentLoginModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-    <div class="w-full max-w-md rounded-2xl bg-fjuCard border border-blue-700/70 shadow-2xl overflow-hidden">
-      <div class="px-5 py-4 bg-gradient-to-r from-fjuNavy to-fjuRoyal border-b border-blue-800/70 flex items-center justify-between gap-3">
+  <div id="studentLoginModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#0A1638]/70 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl bg-white border border-blue-200 shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 bg-gradient-to-r from-[#1D4ED8] to-[#1E3A9A] border-b border-blue-200 flex items-center justify-between gap-3">
         <div>
-          <p class="text-[11px] font-bold uppercase tracking-wider text-fjuCyan">Acesso Rápido</p>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-sky-200">Acesso Rápido</p>
           <h3 class="text-base font-extrabold text-white">Entrar com WhatsApp</h3>
         </div>
-        <button id="btnCloseStudentLoginModal" type="button" class="text-slate-300 hover:text-white p-2 rounded-xl hover:bg-white/10 transition cursor-pointer">
+        <button id="btnCloseStudentLoginModal" type="button" class="text-blue-100 hover:text-white p-2 rounded-xl hover:bg-white/10 transition cursor-pointer">
           ✕
         </button>
       </div>
 
       <form id="studentLoginForm" class="p-5 space-y-4">
-        <p class="text-xs text-slate-300">
+        <p class="text-xs text-slate-700">
           Já possui cadastro? Digite apenas o seu número de WhatsApp para carregar suas aulas.
         </p>
 
         <div>
-          <label for="inputLoginStudentWhatsapp" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+          <label for="inputLoginStudentWhatsapp" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
             WhatsApp (com DDD)
           </label>
           <input
@@ -566,16 +568,16 @@
             type="tel"
             required
             placeholder="(11) 99999-9999"
-            class="w-full rounded-xl bg-fjuSurface border border-blue-800/80 focus:border-fjuCyan focus:outline-none px-4 py-2.5 text-white text-sm"
+            class="w-full rounded-xl bg-white border border-blue-300 focus:border-blue-600 focus:outline-none px-4 py-2.5 text-fjuNavy text-sm"
           />
         </div>
 
-        <p id="studentLoginErrorMsg" class="hidden text-xs font-bold text-rose-400">
+        <p id="studentLoginErrorMsg" class="hidden text-xs font-bold text-rose-700">
           WhatsApp não encontrado. Clique em "Cadastrar" para criar seu cadastro.
         </p>
 
         <div class="flex items-center justify-end gap-2.5 pt-2">
-          <button id="btnCancelStudentLogin" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-fjuSurface text-slate-300 hover:bg-slate-800 border border-slate-700 cursor-pointer">
+          <button id="btnCancelStudentLogin" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-300 cursor-pointer">
             Cancelar
           </button>
           <button type="submit" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-fjuBlue hover:bg-blue-600 text-white shadow cursor-pointer">
@@ -589,21 +591,21 @@
   <!-- ===================================================================== -->
   <!-- MODAL CRIAR NOVA AULA (EXCLUSIVO ADMINISTRADOR)                       -->
   <!-- ===================================================================== -->
-  <div id="newClassModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-    <div class="w-full max-w-md rounded-2xl bg-fjuCard border border-blue-700/70 shadow-2xl overflow-hidden">
-      <div class="px-5 py-4 bg-gradient-to-r from-fjuNavy to-fjuRoyal border-b border-blue-800/70 flex items-center justify-between gap-3">
+  <div id="newClassModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#0A1638]/70 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl bg-white border border-blue-200 shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 bg-gradient-to-r from-[#1D4ED8] to-[#1E3A9A] border-b border-blue-200 flex items-center justify-between gap-3">
         <div>
-          <p id="newClassDayLabel" class="text-[11px] font-bold uppercase tracking-wider text-fjuCyan">Dia selecionado</p>
+          <p id="newClassDayLabel" class="text-[11px] font-bold uppercase tracking-wider text-sky-200">Dia selecionado</p>
           <h3 class="text-base font-extrabold text-white">Criar Nova Aula</h3>
         </div>
-        <button id="btnCloseNewClassModal" type="button" class="text-slate-300 hover:text-white p-2 rounded-xl hover:bg-white/10 transition cursor-pointer">
+        <button id="btnCloseNewClassModal" type="button" class="text-blue-100 hover:text-white p-2 rounded-xl hover:bg-white/10 transition cursor-pointer">
           ✕
         </button>
       </div>
 
       <form id="newClassForm" class="p-5 space-y-4">
         <div>
-          <label for="inputNewClassName" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+          <label for="inputNewClassName" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
             Nome da Aula
           </label>
           <input
@@ -611,12 +613,12 @@
             type="text"
             required
             placeholder="Ex.: Fotografia"
-            class="w-full rounded-xl bg-fjuSurface border border-blue-800/80 focus:border-fjuCyan focus:outline-none px-4 py-2.5 text-white text-sm"
+            class="w-full rounded-xl bg-white border border-blue-300 focus:border-blue-600 focus:outline-none px-4 py-2.5 text-fjuNavy text-sm"
           />
         </div>
 
         <div>
-          <label for="inputNewClassTime" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+          <label for="inputNewClassTime" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
             Horário
           </label>
           <input
@@ -624,12 +626,12 @@
             type="text"
             required
             placeholder="Ex.: 19h00"
-            class="w-full rounded-xl bg-fjuSurface border border-blue-800/80 focus:border-fjuCyan focus:outline-none px-4 py-2.5 text-white text-sm"
+            class="w-full rounded-xl bg-white border border-blue-300 focus:border-blue-600 focus:outline-none px-4 py-2.5 text-fjuNavy text-sm"
           />
         </div>
 
         <div class="flex items-center justify-end gap-2.5 pt-2">
-          <button id="btnCancelNewClass" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-fjuSurface text-slate-300 hover:bg-slate-800 border border-slate-700 cursor-pointer">
+          <button id="btnCancelNewClass" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-300 cursor-pointer">
             Cancelar
           </button>
           <button type="submit" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white shadow cursor-pointer">
@@ -643,14 +645,14 @@
   <!-- ===================================================================== -->
   <!-- MODAL DE LANÇAMENTO DE FREQUÊNCIA E LISTA DE CHAMADA                  -->
   <!-- ===================================================================== -->
-  <div id="attendanceModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-    <div class="w-full max-w-2xl max-h-[92vh] flex flex-col rounded-2xl bg-fjuCard border border-blue-700/70 shadow-2xl overflow-hidden">
-      <div class="px-5 py-4 bg-gradient-to-r from-fjuNavy to-fjuRoyal border-b border-blue-800/70 flex items-center justify-between gap-3">
+  <div id="attendanceModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#0A1638]/70 backdrop-blur-sm">
+    <div class="w-full max-w-2xl max-h-[92vh] flex flex-col rounded-2xl bg-white border border-blue-200 shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 bg-gradient-to-r from-[#1D4ED8] to-[#1E3A9A] border-b border-blue-200 flex items-center justify-between gap-3">
         <div>
-          <p id="modalClassMeta" class="text-[11px] font-bold uppercase tracking-wider text-fjuCyan">Dia • Horário</p>
+          <p id="modalClassMeta" class="text-[11px] font-bold uppercase tracking-wider text-sky-200">Dia • Horário</p>
           <h3 id="modalClassTitle" class="text-base sm:text-lg font-extrabold text-white">Nome da Aula</h3>
         </div>
-        <button id="btnCloseAttendanceModal" type="button" class="text-slate-300 hover:text-white p-2 rounded-xl hover:bg-white/10 transition cursor-pointer">
+        <button id="btnCloseAttendanceModal" type="button" class="text-blue-100 hover:text-white p-2 rounded-xl hover:bg-white/10 transition cursor-pointer">
           ✕
         </button>
       </div>
@@ -660,13 +662,13 @@
         <input type="hidden" id="formRecordId" />
 
         <!-- Lista de Chamada Integrada -->
-        <div class="rounded-xl bg-[#07132E] border border-blue-800/80 overflow-hidden">
-          <div class="px-3.5 py-2.5 bg-fjuNavy/90 border-b border-blue-900/70 flex flex-wrap items-center justify-between gap-2">
+        <div class="rounded-xl bg-white border border-blue-200 overflow-hidden">
+          <div class="px-3.5 py-2.5 bg-blue-50 border-b border-blue-100 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h4 class="text-xs font-extrabold uppercase tracking-wider text-white">
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-fjuNavy">
                 Lista de Chamada (<span id="rollCallCountLabel">0</span>)
               </h4>
-              <p id="checkinWindowStatusText" class="text-[11px] text-slate-300 mt-0.5">
+              <p id="checkinWindowStatusText" class="text-[11px] text-slate-700 mt-0.5">
                 Check-in via QR Code fechado.
               </p>
             </div>
@@ -678,13 +680,13 @@
               ⏱️ Liberar Check-in (10 min)
             </button>
           </div>
-          <div id="rollCallListContainer" class="divide-y divide-blue-900/60 max-h-52 overflow-y-auto"></div>
+          <div id="rollCallListContainer" class="divide-y divide-blue-100 max-h-52 overflow-y-auto"></div>
         </div>
 
         <!-- Campos Numéricos e Data -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
           <div>
-            <label for="inputTotalStudents" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+            <label for="inputTotalStudents" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
               Total de Alunos
             </label>
             <input
@@ -692,12 +694,12 @@
               type="number"
               min="0"
               required
-              class="w-full rounded-xl bg-fjuSurface border border-blue-800/80 focus:border-fjuCyan focus:outline-none px-4 py-2 text-white text-sm"
+              class="w-full rounded-xl bg-white border border-blue-300 focus:border-blue-600 focus:outline-none px-4 py-2 text-fjuNavy text-sm"
             />
           </div>
 
           <div>
-            <label for="inputFirstTimeStudents" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+            <label for="inputFirstTimeStudents" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
               1ª Vez na Aula
             </label>
             <input
@@ -705,30 +707,30 @@
               type="number"
               min="0"
               required
-              class="w-full rounded-xl bg-fjuSurface border border-blue-800/80 focus:border-fjuCyan focus:outline-none px-4 py-2 text-white text-sm"
+              class="w-full rounded-xl bg-white border border-blue-300 focus:border-blue-600 focus:outline-none px-4 py-2 text-fjuNavy text-sm"
             />
           </div>
 
           <div>
-            <label for="inputLessonDate" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+            <label for="inputLessonDate" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
               Data da Aula
             </label>
             <input
               id="inputLessonDate"
               type="date"
               required
-              class="w-full rounded-xl bg-fjuSurface border border-blue-800/80 focus:border-fjuCyan focus:outline-none px-4 py-2 text-white text-sm"
+              class="w-full rounded-xl bg-white border border-blue-300 focus:border-blue-600 focus:outline-none px-4 py-2 text-fjuNavy text-sm"
             />
           </div>
         </div>
 
-        <p id="validationWarning" class="hidden text-xs font-bold text-rose-400">
+        <p id="validationWarning" class="hidden text-xs font-bold text-rose-700">
           O número de alunos pela 1ª vez não pode ser maior que o total de alunos.
         </p>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div>
-            <label for="inputLessonTheme" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+            <label for="inputLessonTheme" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
               Tema da Aula
             </label>
             <input
@@ -736,12 +738,12 @@
               type="text"
               required
               placeholder="Ex.: Fundamentos e prática"
-              class="w-full rounded-xl bg-fjuSurface border border-blue-800/80 focus:border-fjuCyan focus:outline-none px-4 py-2 text-white text-sm"
+              class="w-full rounded-xl bg-white border border-blue-300 focus:border-blue-600 focus:outline-none px-4 py-2 text-fjuNavy text-sm"
             />
           </div>
 
           <div>
-            <label for="inputTeacherName" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+            <label for="inputTeacherName" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
               Professor Responsável
             </label>
             <input
@@ -749,14 +751,14 @@
               type="text"
               required
               placeholder="Ex.: Prof. Marcos"
-              class="w-full rounded-xl bg-fjuSurface border border-blue-800/80 focus:border-fjuCyan focus:outline-none px-4 py-2 text-white text-sm"
+              class="w-full rounded-xl bg-white border border-blue-300 focus:border-blue-600 focus:outline-none px-4 py-2 text-fjuNavy text-sm"
             />
           </div>
         </div>
 
         <!-- Fotos da Aula -->
         <div class="space-y-2.5">
-          <label for="inputLessonPhotos" class="block text-xs font-bold uppercase tracking-wider text-slate-300">
+          <label for="inputLessonPhotos" class="block text-xs font-bold uppercase tracking-wider text-slate-700">
             Fotos da Aula (máx. 6)
           </label>
           <input
@@ -764,23 +766,23 @@
             type="file"
             accept="image/*"
             multiple
-            class="block w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-fjuRoyal file:text-fjuCyan hover:file:bg-blue-800 cursor-pointer"
+            class="block w-full text-xs text-slate-700 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-blue-100 file:text-blue-800 hover:file:bg-blue-200 cursor-pointer"
           />
           <div id="modalPhotosPreview" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
         </div>
 
         <!-- Botões de Ação -->
-        <div class="flex flex-wrap items-center justify-between gap-2.5 pt-3 border-t border-blue-900/70">
+        <div class="flex flex-wrap items-center justify-between gap-2.5 pt-3 border-t border-blue-100">
           <button
             id="btnDeleteRecord"
             type="button"
-            class="hidden px-4 py-2 rounded-xl text-xs font-bold bg-rose-950/80 hover:bg-fjuRed text-rose-200 border border-rose-700/50 cursor-pointer"
+            class="hidden px-4 py-2 rounded-xl text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 cursor-pointer"
           >
             🗑️ Excluir Lançamento
           </button>
 
           <div class="flex items-center gap-2.5 ml-auto">
-            <button id="btnCancelAttendance" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-fjuSurface text-slate-300 hover:bg-slate-800 border border-slate-700 cursor-pointer">
+            <button id="btnCancelAttendance" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-300 cursor-pointer">
               Cancelar
             </button>
             <button id="btnSaveAttendance" type="submit" class="px-5 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white shadow cursor-pointer">
@@ -795,14 +797,14 @@
   <!-- ===================================================================== -->
   <!-- MODAL DE CONFIGURAÇÃO DO SUPABASE (ADMIN)                             -->
   <!-- ===================================================================== -->
-  <div id="supabaseModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-    <div class="w-full max-w-xl max-h-[90vh] flex flex-col rounded-2xl bg-fjuCard border border-blue-700/70 shadow-2xl overflow-hidden">
-      <div class="px-5 py-4 bg-gradient-to-r from-fjuNavy to-fjuRoyal border-b border-blue-800/70 flex items-center justify-between gap-3">
+  <div id="supabaseModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#0A1638]/70 backdrop-blur-sm">
+    <div class="w-full max-w-xl max-h-[90vh] flex flex-col rounded-2xl bg-white border border-blue-200 shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 bg-gradient-to-r from-[#1D4ED8] to-[#1E3A9A] border-b border-blue-200 flex items-center justify-between gap-3">
         <div>
           <h3 class="text-base font-extrabold text-white">Configuração do Supabase</h3>
-          <p class="text-xs text-slate-300">Banco de dados em nuvem e armazenamento de fotos</p>
+          <p class="text-xs text-blue-100">Banco de dados em nuvem e armazenamento de fotos</p>
         </div>
-        <button id="btnCloseSupabaseModal" type="button" class="text-slate-300 hover:text-white p-2 rounded-xl hover:bg-white/10 transition cursor-pointer">
+        <button id="btnCloseSupabaseModal" type="button" class="text-blue-100 hover:text-white p-2 rounded-xl hover:bg-white/10 transition cursor-pointer">
           ✕
         </button>
       </div>
@@ -810,7 +812,7 @@
       <div class="overflow-y-auto p-5 space-y-4">
         <form id="supabaseConfigForm" class="space-y-3.5">
           <div>
-            <label for="inputSupabaseUrl" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
+            <label for="inputSupabaseUrl" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
               Project URL
             </label>
             <input
@@ -818,12 +820,12 @@
               type="url"
               required
               placeholder="https://xxxx.supabase.co"
-              class="w-full rounded-xl bg-fjuSurface border border-blue-800/80 focus:border-fjuCyan focus:outline-none px-4 py-2 text-white text-xs"
+              class="w-full rounded-xl bg-white border border-blue-300 focus:border-blue-600 focus:outline-none px-4 py-2 text-fjuNavy text-xs"
             />
           </div>
 
           <div>
-            <label for="inputSupabaseKey" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
+            <label for="inputSupabaseKey" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
               Anon / Publishable Key
             </label>
             <input
@@ -831,24 +833,24 @@
               type="text"
               required
               placeholder="eyJ... ou sb_publishable_..."
-              class="w-full rounded-xl bg-fjuSurface border border-blue-800/80 focus:border-fjuCyan focus:outline-none px-4 py-2 text-white text-xs"
+              class="w-full rounded-xl bg-white border border-blue-300 focus:border-blue-600 focus:outline-none px-4 py-2 text-fjuNavy text-xs"
             />
           </div>
 
           <div>
-            <label for="inputSupabaseBucket" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
+            <label for="inputSupabaseBucket" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
               Bucket de Fotos
             </label>
             <input
               id="inputSupabaseBucket"
               type="text"
               placeholder="aula-fotos"
-              class="w-full rounded-xl bg-fjuSurface border border-blue-800/80 focus:border-fjuCyan focus:outline-none px-4 py-2 text-white text-xs"
+              class="w-full rounded-xl bg-white border border-blue-300 focus:border-blue-600 focus:outline-none px-4 py-2 text-fjuNavy text-xs"
             />
           </div>
 
           <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
-            <button id="btnDisconnectSupabase" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-950/80 hover:bg-fjuRed text-rose-200 border border-rose-700/50 cursor-pointer">
+            <button id="btnDisconnectSupabase" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 cursor-pointer">
               Usar Modo Local
             </button>
             <button type="submit" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white shadow cursor-pointer">
@@ -857,14 +859,16 @@
           </div>
         </form>
 
-        <div class="pt-3 border-t border-blue-900/70 space-y-2">
+        <div class="pt-3 border-t border-blue-100 space-y-2">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-bold uppercase tracking-wider text-fjuCyan">Script SQL de Estrutura</span>
-            <button id="btnCopySql" type="button" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-fjuSurface hover:bg-blue-900 text-slate-200 border border-blue-700 cursor-pointer">
+            <span class="text-xs font-bold uppercase tracking-wider text-blue-700">Script SQL de Estrutura</span>
+            <button id="btnCopySql" type="button" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 cursor-pointer">
               Copiar SQL
             </button>
           </div>
-          <pre id="supabaseSqlSnippet" class="text-[10px] leading-relaxed bg-[#050B1F] text-slate-300 p-3 rounded-xl border border-blue-900/80 overflow-x-auto max-h-40">grant usage on schema public to anon, authenticated;
+          <pre id="supabaseSqlSnippet" class="text-[10px] leading-relaxed bg-blue-50 text-slate-800 p-3 rounded-xl border border-blue-200 overflow-x-auto max-h-40">grant usage on schema public to anon, authenticated;
+alter table public.grade_aulas add column if not exists duracao_meses int check (duracao_meses between 1 and 12);
+alter table public.grade_aulas add column if not exists periodo_inicio date;
 grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_aulas, public.checkin_sessoes, public.chamada_presencas to anon, authenticated;</pre>
         </div>
       </div>
@@ -874,36 +878,36 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
   <!-- ===================================================================== -->
   <!-- MODAL DE FREQUÊNCIA INDIVIDUAL DOS ALUNOS (PROFESSOR / ADM)           -->
   <!-- ===================================================================== -->
-  <div id="studentsStatsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-    <div class="w-full max-w-3xl max-h-[90vh] flex flex-col rounded-2xl bg-fjuCard border border-blue-700/70 shadow-2xl overflow-hidden">
-      <div class="px-5 py-4 bg-gradient-to-r from-fjuNavy to-fjuRoyal border-b border-blue-800/70 flex items-center justify-between gap-3">
+  <div id="studentsStatsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#0A1638]/70 backdrop-blur-sm">
+    <div class="w-full max-w-3xl max-h-[90vh] flex flex-col rounded-2xl bg-white border border-blue-200 shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 bg-gradient-to-r from-[#1D4ED8] to-[#1E3A9A] border-b border-blue-200 flex items-center justify-between gap-3">
         <div>
           <h3 class="text-base sm:text-lg font-extrabold text-white">📊 Frequência Individual dos Alunos</h3>
-          <p class="text-xs text-slate-300">Nome, contato (WhatsApp) e quantidade de aulas que cada aluno participou</p>
+          <p class="text-xs text-blue-100">Nome, contato (WhatsApp) e quantidade de aulas que cada aluno participou</p>
         </div>
-        <button id="btnCloseStudentsStatsModal" type="button" class="text-slate-300 hover:text-white p-2 rounded-xl hover:bg-white/10 transition cursor-pointer">
+        <button id="btnCloseStudentsStatsModal" type="button" class="text-blue-100 hover:text-white p-2 rounded-xl hover:bg-white/10 transition cursor-pointer">
           ✕
         </button>
       </div>
 
-      <div class="p-4 border-b border-blue-900/70 flex flex-wrap items-center justify-between gap-3 bg-fjuNavy/60">
+      <div class="p-4 border-b border-blue-100 flex flex-wrap items-center justify-between gap-3 bg-white">
         <div class="flex items-center gap-2 flex-wrap">
-          <label for="filterStatsClassSelect" class="text-xs font-bold uppercase tracking-wider text-slate-300">Filtrar por Aula:</label>
+          <label for="filterStatsClassSelect" class="text-xs font-bold uppercase tracking-wider text-slate-700">Filtrar por Aula:</label>
           <select
             id="filterStatsClassSelect"
-            class="rounded-xl bg-fjuSurface border border-blue-800/80 focus:border-fjuCyan focus:outline-none px-3 py-1.5 text-white text-xs font-semibold"
+            class="rounded-xl bg-white border border-blue-300 focus:border-blue-600 focus:outline-none px-3 py-1.5 text-fjuNavy text-xs font-semibold"
           >
             <option value="ALL">Todas as Aulas</option>
           </select>
         </div>
-        <span id="studentsStatsTotalBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-fjuCyan/15 text-fjuCyan border border-fjuCyan/40">
+        <span id="studentsStatsTotalBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-blue-100 text-blue-800 border border-blue-200">
           0 aluno(s)
         </span>
       </div>
 
       <div class="overflow-auto flex-1">
         <table class="w-full text-left border-collapse">
-          <thead class="sticky top-0 bg-[#050B1F] text-[11px] font-bold uppercase tracking-wider text-slate-300 border-b border-blue-900/70">
+          <thead class="sticky top-0 bg-blue-50 text-[11px] font-bold uppercase tracking-wider text-slate-700 border-b border-blue-100">
             <tr>
               <th class="py-3 px-4">Aluno</th>
               <th class="py-3 px-4">Contato (WhatsApp)</th>
@@ -912,7 +916,7 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
               <th id="studentsStatsActionsHeader" class="hidden py-3 px-4 text-right">Ações</th>
             </tr>
           </thead>
-          <tbody id="studentsStatsTableBody" class="divide-y divide-blue-900/50 text-sm"></tbody>
+          <tbody id="studentsStatsTableBody" class="divide-y divide-blue-100 text-sm"></tbody>
         </table>
       </div>
     </div>
@@ -921,14 +925,14 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
   <!-- ===================================================================== -->
   <!-- MODAL EDITAR ALUNO (EXCLUSIVO ADMINISTRADOR)                          -->
   <!-- ===================================================================== -->
-  <div id="editStudentAdminModal" class="fixed inset-0 z-[55] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-    <div class="w-full max-w-md rounded-2xl bg-fjuCard border border-blue-700/70 shadow-2xl overflow-hidden">
-      <div class="px-5 py-4 bg-gradient-to-r from-fjuNavy to-fjuRoyal border-b border-blue-800/70 flex items-center justify-between gap-3">
+  <div id="editStudentAdminModal" class="fixed inset-0 z-[55] hidden items-center justify-center p-4 bg-[#0A1638]/70 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl bg-white border border-blue-200 shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 bg-gradient-to-r from-[#1D4ED8] to-[#1E3A9A] border-b border-blue-200 flex items-center justify-between gap-3">
         <div>
-          <p class="text-[11px] font-bold uppercase tracking-wider text-fjuCyan">Administração</p>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-sky-200">Administração</p>
           <h3 class="text-base font-extrabold text-white">Editar Dados do Aluno</h3>
         </div>
-        <button id="btnCloseEditStudentAdminModal" type="button" class="text-slate-300 hover:text-white p-2 rounded-xl hover:bg-white/10 transition cursor-pointer">
+        <button id="btnCloseEditStudentAdminModal" type="button" class="text-blue-100 hover:text-white p-2 rounded-xl hover:bg-white/10 transition cursor-pointer">
           ✕
         </button>
       </div>
@@ -937,36 +941,36 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
         <input type="hidden" id="editStudentOriginalKey" />
 
         <div>
-          <label for="editStudentName" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+          <label for="editStudentName" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
             Nome Completo
           </label>
           <input
             id="editStudentName"
             type="text"
             required
-            class="w-full rounded-xl bg-fjuSurface border border-blue-800/80 focus:border-fjuCyan focus:outline-none px-4 py-2.5 text-white text-sm"
+            class="w-full rounded-xl bg-white border border-blue-300 focus:border-blue-600 focus:outline-none px-4 py-2.5 text-fjuNavy text-sm"
           />
         </div>
 
         <div>
-          <label for="editStudentWhatsapp" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+          <label for="editStudentWhatsapp" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
             WhatsApp (com DDD)
           </label>
           <input
             id="editStudentWhatsapp"
             type="tel"
             required
-            class="w-full rounded-xl bg-fjuSurface border border-blue-800/80 focus:border-fjuCyan focus:outline-none px-4 py-2.5 text-white text-sm"
+            class="w-full rounded-xl bg-white border border-blue-300 focus:border-blue-600 focus:outline-none px-4 py-2.5 text-fjuNavy text-sm"
           />
         </div>
 
         <div>
-          <label for="editStudentTribe" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+          <label for="editStudentTribe" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
             Tribo
           </label>
           <select
             id="editStudentTribe"
-            class="w-full rounded-xl bg-fjuSurface border border-blue-800/80 focus:border-fjuCyan focus:outline-none px-4 py-2.5 text-white text-sm"
+            class="w-full rounded-xl bg-white border border-blue-300 focus:border-blue-600 focus:outline-none px-4 py-2.5 text-fjuNavy text-sm"
           >
             <option value="">Sem tribo informada</option>
             <option value="Aser">Aser</option>
@@ -985,7 +989,7 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
         </div>
 
         <div class="flex items-center justify-end gap-2.5 pt-2">
-          <button id="btnCancelEditStudentAdmin" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-fjuSurface text-slate-300 hover:bg-slate-800 border border-slate-700 cursor-pointer">
+          <button id="btnCancelEditStudentAdmin" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-300 cursor-pointer">
             Cancelar
           </button>
           <button type="submit" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white shadow cursor-pointer">
@@ -999,12 +1003,12 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
   <!-- ===================================================================== -->
   <!-- MODAL DE CONFIRMAÇÃO CUSTOMIZADO (SUBSTITUI confirm())                -->
   <!-- ===================================================================== -->
-  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-    <div class="w-full max-w-md rounded-2xl bg-fjuCard border border-blue-700/80 p-5 shadow-2xl space-y-4">
-      <h4 id="confirmTitle" class="text-base font-extrabold text-white">Confirmar ação</h4>
-      <p id="confirmMessage" class="text-sm text-slate-300 leading-relaxed"></p>
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#0A1638]/70 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl bg-white border border-blue-700/80 p-5 shadow-2xl space-y-4">
+      <h4 id="confirmTitle" class="text-base font-extrabold text-fjuNavy">Confirmar ação</h4>
+      <p id="confirmMessage" class="text-sm text-slate-700 leading-relaxed"></p>
       <div class="flex items-center justify-end gap-2.5 pt-2">
-        <button id="btnConfirmCancel" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-fjuSurface text-slate-300 hover:bg-slate-800 border border-slate-700 cursor-pointer">
+        <button id="btnConfirmCancel" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-300 cursor-pointer">
           Cancelar
         </button>
         <button id="btnConfirmOk" type="button" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-fjuRed hover:bg-fjuRedHover text-white shadow-neonRed cursor-pointer">
@@ -1052,8 +1056,7 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
       studentProfile: 'central_fju_student_profile_v1',
       localEnrollments: 'central_fju_enrollments_v1',
       localCheckinSessions: 'central_fju_checkin_sessions_v1',
-      localRollCall: 'central_fju_rollcall_v1',
-      classCycles: 'central_fju_class_cycles_v1'
+      localRollCall: 'central_fju_rollcall_v1'
     };
 
     const DAYS_META = [
@@ -1120,7 +1123,7 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
       rollCallRecords: [],
       studentProfile: { name: '', whatsapp: '', tribe: '' },
       exportedWeeks: {},
-      classCycles: {},
+      studentView: null, // 'aulas' | 'conquistas' | 'disponiveis' (null = escolhe pelo contexto)
       modalDraftPhotos: [],
       confirmCallback: null,
       checkinTimerInterval: null,
@@ -1419,14 +1422,16 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
             id: item.id,
             day: item.day,
             time: item.time,
-            name: item.name
+            name: item.name,
+            duracaoMeses: item.duracao_meses ?? null,
+            periodoInicio: item.periodo_inicio ? String(item.periodo_inicio).slice(0, 10) : null
           }));
           writeLocalSchedule(state.schedule);
         } else {
           // Primeira execução: popula a tabela grade_aulas no Supabase com a grade oficial
           await state.supabaseClient
             .from('grade_aulas')
-            .upsert(state.schedule, { onConflict: 'id' });
+            .upsert(state.schedule.map(({ id, day, time, name }) => ({ id, day, time, name })), { onConflict: 'id' });
         }
       } catch (err) {
         console.error('Erro ao sincronizar grade_aulas no Supabase:', err);
@@ -1462,6 +1467,41 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
         }
       }
       return newClass;
+    }
+
+    /**
+     * Salva duração e/ou início do período de uma aula. Fica na grade (Supabase),
+     * porque as conquistas são calculadas no celular de cada aluno.
+     */
+    async function updateClassPeriod(classId, changes) {
+      const cls = state.schedule.find(c => c.id === classId);
+      if (!cls) return false;
+
+      if (!state.isDemoMode && state.isSupabaseConnected && state.supabaseClient) {
+        const row = {};
+        if ('duracaoMeses' in changes) row.duracao_meses = changes.duracaoMeses;
+        if ('periodoInicio' in changes) row.periodo_inicio = changes.periodoInicio;
+        try {
+          const { data, error } = await state.supabaseClient
+            .from('grade_aulas')
+            .update(row)
+            .eq('id', classId)
+            .select('id');
+          if (error) throw error;
+          if (!data || data.length === 0) throw new Error('Nenhuma aula atualizada');
+        } catch (err) {
+          console.error('Erro ao salvar período da aula no Supabase:', err);
+          const semColuna = err.code === 'PGRST204' || err.code === '42703';
+          showToast(semColuna
+            ? 'Falta atualizar o banco: rode o Script SQL da Configuração do Supabase.'
+            : 'Não foi possível salvar o período da aula. Tente novamente.', 'error');
+          return false;
+        }
+      }
+
+      Object.assign(cls, changes);
+      if (!state.isDemoMode) writeLocalSchedule(state.schedule);
+      return true;
     }
 
     async function removeClassFromSchedule(classId) {
@@ -1994,31 +2034,6 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
       }
     }
 
-    function loadClassCycles() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEYS.classCycles);
-        state.classCycles = raw ? JSON.parse(raw) : {};
-      } catch (_) {
-        state.classCycles = {};
-      }
-    }
-
-    function saveClassCycles() {
-      try {
-        localStorage.setItem(STORAGE_KEYS.classCycles, JSON.stringify(state.classCycles));
-      } catch (_) {
-        // Ignora erro
-      }
-    }
-
-    function startClassCycle(classId) {
-      state.classCycles[classId] = {
-        startedAt: getTodayISOInTZ(),
-        active: true
-      };
-      saveClassCycles();
-    }
-
     async function resetClassCycle(classId) {
       // Remove registros de presença desta aula no período atual
       const toDelete = state.rollCallRecords.filter(r => r.classId === classId);
@@ -2036,8 +2051,8 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
         }
       }
 
-      delete state.classCycles[classId];
-      saveClassCycles();
+      const cls = state.schedule.find(c => c.id === classId);
+      return cls?.periodoInicio ? updateClassPeriod(classId, { periodoInicio: null }) : true;
     }
 
     function showToast(message, type = 'info') {
@@ -2045,9 +2060,9 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
       if (!container) return;
 
       const styles = {
-        success: 'bg-emerald-950/95 border-emerald-500/70 text-emerald-100',
-        error: 'bg-rose-950/95 border-rose-500/70 text-rose-100',
-        info: 'bg-fjuCard/95 border-fjuCyan/60 text-slate-100'
+        success: 'bg-emerald-50 border-emerald-400 text-emerald-900',
+        error: 'bg-rose-50 border-rose-400 text-rose-900',
+        info: 'bg-white border-blue-300 text-fjuNavy'
       };
 
       const toast = document.createElement('div');
@@ -2229,10 +2244,10 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
 
       if (isExported) {
         badge.textContent = `✓ Relatório exportado (${totalPhotos} foto(s) ativa(s))`;
-        badge.className = 'px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/25 border border-emerald-300/50 text-emerald-100';
+        badge.className = 'px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-100 border border-emerald-300 text-emerald-800';
       } else {
         badge.textContent = `Aguardando exportação (${totalPhotos} foto(s) na semana)`;
-        badge.className = 'px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#450A0A]/80 border border-red-400/40 text-red-100';
+        badge.className = 'px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/15 border border-white/40 text-white';
       }
 
       if (totalPhotos > 0) {
@@ -2267,21 +2282,21 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
         btn.type = 'button';
         btn.className = isSelected
           ? 'rounded-2xl p-3 text-left bg-gradient-to-br from-[#1D4ED8] to-[#1E40AF] border-2 border-fjuCyan shadow-neonCyan transition cursor-pointer'
-          : 'rounded-2xl p-3 text-left bg-[#132F70] hover:bg-[#193B8A] border border-blue-500/40 transition cursor-pointer';
+          : 'rounded-2xl p-3 text-left bg-white hover:bg-blue-50 border-2 border-blue-200 transition cursor-pointer';
 
         btn.innerHTML = `
           <div class="flex items-center justify-between">
-            <span class="text-xs font-black tracking-wider ${isSelected ? 'text-white' : 'text-blue-200'}">${dayObj.short}</span>
+            <span class="text-xs font-black tracking-wider ${isSelected ? 'text-white' : 'text-blue-700'}">${dayObj.short}</span>
             <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${
               filledCount === dayClasses.length && dayClasses.length > 0
-                ? 'bg-emerald-500/25 text-emerald-200'
-                : 'bg-blue-950/80 text-blue-100'
+                ? 'bg-emerald-100 text-emerald-800'
+                : 'bg-blue-100 text-blue-800'
             }">
               ${state.userRole === 'aluno' ? `${dayClasses.length} aula(s)` : `${filledCount}/${dayClasses.length}`}
             </span>
           </div>
-          <p class="text-sm font-extrabold text-white mt-1 truncate">${dayObj.name}</p>
-          <p class="text-[11px] text-blue-100/80 mt-0.5">${formatDateBR(dayDateISO)}</p>
+          <p class="text-sm font-extrabold ${isSelected ? 'text-white' : 'text-fjuNavy'} mt-1 truncate">${dayObj.name}</p>
+          <p class="text-[11px] ${isSelected ? 'text-blue-100' : 'text-slate-600'} mt-0.5">${formatDateBR(dayDateISO)}</p>
         `;
 
         btn.addEventListener('click', () => {
@@ -2325,32 +2340,32 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
 
           const card = document.createElement('div');
           card.className = enrolledItem
-            ? 'rounded-2xl bg-[#07132E] border border-emerald-500/60 p-4 transition flex flex-col justify-between gap-3 shadow-lg'
-            : 'rounded-2xl bg-[#07132E]/95 border border-sky-800/70 hover:border-fjuCyan/80 p-4 transition flex flex-col justify-between gap-3 cursor-pointer';
+            ? 'rounded-2xl bg-white border border-emerald-400 p-4 transition flex flex-col justify-between gap-3 shadow-lg'
+            : 'rounded-2xl bg-white border border-blue-200 hover:border-fjuCyan/80 p-4 transition flex flex-col justify-between gap-3 cursor-pointer';
 
           card.innerHTML = `
             <div>
               <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-[#0D214D] text-fjuCyan border border-fjuCyan/30">
+                <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 border border-blue-200">
                   ${escapeHTML(formatClassTime(cls.time))}
                 </span>
                 ${
                   enrolledItem
-                    ? '<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">✓ Você está inscrito</span>'
-                    : `<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-sky-950 text-sky-300">${totalEnrolled} aluno(s)</span>`
+                    ? '<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-300">✓ Você está inscrito</span>'
+                    : `<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800">${totalEnrolled} aluno(s)</span>`
                 }
               </div>
-              <h3 class="text-base font-extrabold text-white mt-3">${escapeHTML(cls.name)}</h3>
-              <p class="text-xs text-slate-400 mt-1">
-                ${enrolledItem ? 'Aula já vinculada ao seu perfil no topo da página.' : 'Toque para se cadastrar nesta aula com seu Nome e WhatsApp.'}
+              <h3 class="text-base font-extrabold text-fjuNavy mt-3">${escapeHTML(cls.name)}</h3>
+              <p class="text-xs text-slate-600 mt-1">
+                ${enrolledItem ? 'Acompanhe esta aula em Minhas aulas.' : 'Toque para se cadastrar nesta aula com seu Nome e WhatsApp.'}
               </p>
             </div>
 
-            <div class="pt-3 border-t border-blue-900/60 flex items-center justify-between text-xs">
+            <div class="pt-3 border-t border-blue-100 flex items-center justify-between text-xs">
               ${
                 enrolledItem
-                  ? '<span class="font-bold text-emerald-300">Cadastrado ✓</span>'
-                  : '<span class="font-extrabold text-fjuCyan">+ Cadastrar nesta aula →</span>'
+                  ? '<span class="font-bold text-emerald-700">Cadastrado ✓</span>'
+                  : '<span class="font-extrabold text-blue-700">+ Cadastrar nesta aula →</span>'
               }
             </div>
           `;
@@ -2365,34 +2380,34 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
 
         const rec = getRecordForClassInWeek(cls.id, sundayISO);
         const enrolledForClass = state.enrollments.filter(e => e.classId === cls.id).length;
-        const cycleInfo = state.classCycles[cls.id] || null;
+        const periodo = Conquistas.periodoDaAula(cls);
         const card = document.createElement('div');
         card.className = rec
-          ? 'rounded-2xl bg-[#07132E] border border-emerald-500/50 hover:border-fjuCyan p-4 transition flex flex-col justify-between gap-3 cursor-pointer shadow-lg'
-          : 'rounded-2xl bg-[#07132E]/95 border border-sky-800/70 hover:border-fjuCyan/70 p-4 transition flex flex-col justify-between gap-3 cursor-pointer';
+          ? 'rounded-2xl bg-white border border-emerald-400 hover:border-fjuCyan p-4 transition flex flex-col justify-between gap-3 cursor-pointer shadow-lg'
+          : 'rounded-2xl bg-white border border-blue-200 hover:border-fjuCyan/70 p-4 transition flex flex-col justify-between gap-3 cursor-pointer';
 
         const photosCount = rec && Array.isArray(rec.photos) ? rec.photos.length : 0;
 
         card.innerHTML = `
           <div>
             <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-[#0D214D] text-fjuCyan border border-fjuCyan/30">
+              <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 border border-blue-200">
                 ${escapeHTML(formatClassTime(cls.time))}
               </span>
               <div class="flex items-center gap-1.5">
-                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-blue-950 text-blue-200 border border-blue-700/50" title="Alunos inscritos na lista de chamada">
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 border border-blue-200" title="Alunos inscritos na lista de chamada">
                   👥 ${enrolledForClass}
                 </span>
                 ${
                   rec
-                    ? '<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">✓ Preenchida</span>'
-                    : '<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-sky-950 text-sky-300">Pendente</span>'
+                    ? '<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-300">✓ Preenchida</span>'
+                    : '<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800">Pendente</span>'
                 }
                 ${
                   state.userRole === 'admin'
                     ? `<button
                         type="button"
-                        class="btn-delete-class p-1.5 rounded-lg bg-rose-950/80 hover:bg-fjuRed text-rose-200 hover:text-white border border-rose-700/50 transition cursor-pointer"
+                        class="btn-delete-class p-1.5 rounded-lg bg-rose-50 hover:bg-fjuRed text-rose-700 hover:text-white border border-rose-200 transition cursor-pointer"
                         title="Excluir esta aula da grade"
                       >
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -2408,29 +2423,45 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
               </div>
             </div>
 
-            <h3 class="text-base font-extrabold text-white mt-3">${escapeHTML(cls.name)}</h3>
+            <h3 class="text-base font-extrabold text-fjuNavy mt-3">${escapeHTML(cls.name)}</h3>
 
             ${
               state.userRole === 'admin'
-                ? `<div class="mt-2 flex flex-wrap items-center justify-between gap-2 bg-[#050F26] rounded-xl px-2.5 py-2 border border-blue-900/80">
-                    <span class="text-[11px] font-semibold ${cycleInfo?.active ? 'text-emerald-300' : 'text-slate-400'}">
-                      ${cycleInfo?.active ? `▶ Período ativo desde ${formatDateBR(cycleInfo.startedAt)}` : '⏸ Ciclo não iniciado'}
-                    </span>
-                    <div class="flex items-center gap-1.5">
-                      <button
-                        type="button"
-                        class="btn-start-cycle px-2.5 py-1 rounded-lg text-[10px] font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white transition cursor-pointer"
-                        title="Iniciar período desta aula"
+                ? `<div class="area-periodo mt-3 space-y-2.5 bg-blue-50 rounded-xl p-3 border border-blue-200">
+                    <div class="flex items-center justify-between gap-3">
+                      <label for="duracao-${escapeHTML(cls.id)}" class="text-xs font-bold text-fjuNavy">Duração da aula</label>
+                      <select
+                        id="duracao-${escapeHTML(cls.id)}"
+                        class="select-duracao rounded-lg bg-white border border-blue-300 px-2.5 py-1.5 text-xs font-bold text-fjuNavy cursor-pointer"
                       >
-                        ▶ Start
-                      </button>
-                      <button
-                        type="button"
-                        class="btn-reset-cycle px-2.5 py-1 rounded-lg text-[10px] font-extrabold bg-amber-600/80 hover:bg-amber-500 text-white transition cursor-pointer"
-                        title="Resetar período e presenças desta aula"
-                      >
-                        ↺ Resetar
-                      </button>
+                        ${Array.from({ length: 12 }, (_, i) => i + 1).map(m =>
+                          `<option value="${m}" ${m === periodo.meses ? 'selected' : ''}>${m} ${m === 1 ? 'mês' : 'meses'}</option>`
+                        ).join('')}
+                      </select>
+                    </div>
+                    <p class="text-xs text-slate-700">
+                      ${formatDateBR(periodo.inicio)} a ${formatDateBR(periodo.fim)} • ${periodo.aulas} aulas
+                    </p>
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <span class="text-[11px] font-semibold ${cls.periodoInicio ? 'text-emerald-700' : 'text-slate-600'}">
+                        ${cls.periodoInicio ? '▶ Período iniciado' : 'Início padrão'}
+                      </span>
+                      <div class="flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          class="btn-start-cycle px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-emerald-700 hover:bg-emerald-600 text-white transition cursor-pointer"
+                          title="Iniciar o período desta aula hoje"
+                        >
+                          ▶ Start
+                        </button>
+                        <button
+                          type="button"
+                          class="btn-reset-cycle px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-amber-700 hover:bg-amber-600 text-white transition cursor-pointer"
+                          title="Resetar período e presenças desta aula"
+                        >
+                          ↺ Resetar
+                        </button>
+                      </div>
                     </div>
                   </div>`
                 : ''
@@ -2440,21 +2471,21 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
             ${
               rec
                 ? `<div class="flex items-center gap-3">
-                    <span class="font-bold text-white">👥 ${rec.totalStudents} alunos</span>
-                    <span class="font-bold text-fjuCyan">✨ ${rec.firstTimeStudents} 1ª vez</span>
-                    ${photosCount > 0 ? `<span class="text-slate-300">📷 ${photosCount}</span>` : ''}
+                    <span class="font-bold text-fjuNavy">👥 ${rec.totalStudents} alunos</span>
+                    <span class="font-bold text-blue-700">✨ ${rec.firstTimeStudents} 1ª vez</span>
+                    ${photosCount > 0 ? `<span class="text-slate-700">📷 ${photosCount}</span>` : ''}
                   </div>
-                  <span class="font-bold text-fjuCyan">Editar →</span>`
-                : `<span class="font-bold text-rose-300">+ Lançar Frequência</span>
-                  <span class="text-slate-400">→</span>`
+                  <span class="font-bold text-blue-700">Editar →</span>`
+                : `<span class="font-bold text-rose-700">+ Lançar Frequência</span>
+                  <span class="text-slate-600">→</span>`
             }
             </div>
           </div>
 
-          <div class="pt-2 border-t border-blue-900/50 flex items-center justify-end">
+          <div class="pt-2 border-t border-blue-100 flex items-center justify-end">
             <button
               type="button"
-              class="btn-export-class-pdf px-3 py-1.5 rounded-lg text-[11px] font-bold bg-[#0D214D] hover:bg-fjuBlue text-fjuCyan hover:text-white border border-fjuCyan/40 transition flex items-center gap-1.5 cursor-pointer"
+              class="btn-export-class-pdf px-3 py-1.5 rounded-lg text-[11px] font-bold bg-blue-50 hover:bg-fjuBlue text-blue-700 hover:text-white border border-blue-200 transition flex items-center gap-1.5 cursor-pointer"
               title="Exportar relatório PDF individual desta aula"
             >
               <span>📄 PDF da Aula</span>
@@ -2475,11 +2506,27 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
           if (startBtn) {
             startBtn.addEventListener('click', (e) => {
               e.stopPropagation();
-              startClassCycle(cls.id);
-              renderAll();
-              showToast(`Período da aula "${cls.name}" iniciado!`, 'success');
+              openConfirm({
+                title: 'Iniciar Período',
+                message: `Iniciar hoje o período de "${cls.name}"? As conquistas dos alunos passam a contar só as aulas a partir de ${formatDateBR(getTodayISOInTZ())}.`,
+                onConfirm: async () => {
+                  const ok = await updateClassPeriod(cls.id, { periodoInicio: getTodayISOInTZ() });
+                  renderAll();
+                  if (ok) showToast(`Período da aula "${cls.name}" iniciado!`, 'success');
+                }
+              });
             });
           }
+
+          // Mexer na duração não pode abrir a lista de chamada, que é o clique do card
+          card.querySelector('.area-periodo').addEventListener('click', (e) => e.stopPropagation());
+          card.querySelector('.select-duracao').addEventListener('change', async (e) => {
+            const meses = Number(e.target.value);
+            e.target.disabled = true;
+            const ok = await updateClassPeriod(cls.id, { duracaoMeses: meses });
+            renderAll();
+            if (ok) showToast(`Duração de "${cls.name}": ${meses} ${meses === 1 ? 'mês' : 'meses'}. Conquistas ajustadas!`, 'success');
+          });
 
           const resetBtn = card.querySelector('.btn-reset-cycle');
           if (resetBtn) {
@@ -2489,9 +2536,9 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
                 title: 'Resetar Aula',
                 message: `Tem certeza que deseja realmente resetar a aula "${cls.name}"? Isso irá encerrar o período atual e zerar as presenças registradas dessa aula.`,
                 onConfirm: async () => {
-                  await resetClassCycle(cls.id);
+                  const ok = await resetClassCycle(cls.id);
                   renderAll();
-                  showToast(`Aula "${cls.name}" resetada com sucesso.`, 'info');
+                  if (ok) showToast(`Aula "${cls.name}" resetada com sucesso.`, 'info');
                 }
               });
             });
@@ -2523,13 +2570,13 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
       if (state.userRole === 'admin') {
         const addCard = document.createElement('button');
         addCard.type = 'button';
-        addCard.className = 'rounded-2xl bg-[#07132E]/60 hover:bg-[#0B204D] border-2 border-dashed border-fjuCyan/50 hover:border-fjuCyan p-5 transition flex flex-col items-center justify-center gap-2 text-center min-h-[168px] cursor-pointer group';
+        addCard.className = 'rounded-2xl bg-white/10 hover:bg-white/20 border-2 border-dashed border-white/60 hover:border-white p-5 transition flex flex-col items-center justify-center gap-2 text-center min-h-[168px] cursor-pointer group';
         addCard.innerHTML = `
-          <div class="w-11 h-11 rounded-full bg-fjuCyan/15 group-hover:bg-fjuCyan/25 border border-fjuCyan/50 flex items-center justify-center text-fjuCyan text-2xl font-black transition">
+          <div class="w-11 h-11 rounded-full bg-white flex items-center justify-center text-blue-700 text-2xl font-black transition">
             +
           </div>
           <p class="text-sm font-extrabold text-white">Criar Nova Aula</p>
-          <p class="text-xs text-slate-400">Adicionar aula em ${activeDayMeta.name}</p>
+          <p class="text-xs text-blue-100">Adicionar aula em ${activeDayMeta.name}</p>
         `;
         addCard.addEventListener('click', () => openNewClassModal());
         classesContainer.appendChild(addCard);
@@ -2616,19 +2663,19 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
           : '—';
 
         const tr = document.createElement('tr');
-        tr.className = 'hover:bg-emerald-950/40 transition';
+        tr.className = 'hover:bg-blue-50 transition';
         tr.innerHTML = `
-          <td class="py-3 px-4 font-extrabold text-white whitespace-nowrap">${posBadge}</td>
-          <td class="py-3 px-4 font-bold text-white">${escapeHTML(row.className)}</td>
-          <td class="py-3 px-4 text-xs text-emerald-100/80 whitespace-nowrap">${dayLabel} • ${escapeHTML(formatClassTime(row.time))}</td>
-          <td class="py-3 px-4 text-xs text-emerald-100/90">${escapeHTML(row.teacher)}</td>
-          <td class="py-3 px-4 text-right font-black text-white">${row.filled ? row.totalStudents : '—'}</td>
-          <td class="py-3 px-4 text-right font-bold text-emerald-300">${row.filled ? row.firstTimeStudents : '—'}</td>
+          <td class="py-3 px-4 font-extrabold text-fjuNavy whitespace-nowrap">${posBadge}</td>
+          <td class="py-3 px-4 font-bold text-fjuNavy">${escapeHTML(row.className)}</td>
+          <td class="py-3 px-4 text-xs text-slate-600 whitespace-nowrap">${dayLabel} • ${escapeHTML(formatClassTime(row.time))}</td>
+          <td class="py-3 px-4 text-xs text-slate-600">${escapeHTML(row.teacher)}</td>
+          <td class="py-3 px-4 text-right font-black text-fjuNavy">${row.filled ? row.totalStudents : '—'}</td>
+          <td class="py-3 px-4 text-right font-bold text-blue-700">${row.filled ? row.firstTimeStudents : '—'}</td>
           <td class="py-3 px-4 whitespace-nowrap">
             ${
               row.filled
-                ? '<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">Lançada</span>'
-                : '<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-800/80 text-slate-300">Pendente</span>'
+                ? '<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">Lançada</span>'
+                : '<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">Pendente</span>'
             }
           </td>
         `;
@@ -2670,12 +2717,12 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
             : '—';
 
           const tr = document.createElement('tr');
-          tr.className = 'hover:bg-emerald-950/40 transition';
+          tr.className = 'hover:bg-blue-50 transition';
           tr.innerHTML = `
-            <td class="py-3 px-4 font-extrabold text-white whitespace-nowrap">${posBadge}</td>
-            <td class="py-3 px-4 font-bold text-white">${escapeHTML(item.tribe)}</td>
-            <td class="py-3 px-4 text-right font-black text-white">${item.count}</td>
-            <td class="py-3 px-4 text-right font-bold text-emerald-300">${pct}%</td>
+            <td class="py-3 px-4 font-extrabold text-fjuNavy whitespace-nowrap">${posBadge}</td>
+            <td class="py-3 px-4 font-bold text-fjuNavy">${escapeHTML(item.tribe)}</td>
+            <td class="py-3 px-4 text-right font-black text-fjuNavy">${item.count}</td>
+            <td class="py-3 px-4 text-right font-bold text-blue-700">${pct}%</td>
           `;
           tribesTbody.appendChild(tr);
         });
@@ -2746,7 +2793,7 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
         const remainingSec = Math.max(0, Math.floor((new Date(activeSess.expiresAt).getTime() - Date.now()) / 1000));
         const mins = String(Math.floor(remainingSec / 60)).padStart(2, '0');
         const secs = String(remainingSec % 60).padStart(2, '0');
-        statusText.innerHTML = `<span class="text-emerald-300 font-bold">🟢 Check-in aberto via QR Code! Fecha em ${mins}:${secs}</span>`;
+        statusText.innerHTML = `<span class="text-emerald-700 font-bold">🟢 Check-in aberto via QR Code! Fecha em ${mins}:${secs}</span>`;
         toggleBtn.textContent = '⏹️ Encerrar Check-in Agora';
         toggleBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold bg-fjuRed hover:bg-red-600 text-white shadow transition shrink-0 cursor-pointer';
       } else {
@@ -2756,7 +2803,7 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
       }
 
       if (enrolledList.length === 0) {
-        listContainer.innerHTML = '<p class="p-3 text-xs text-slate-400">Nenhum aluno cadastrado nesta aula pelo QR Code ainda.</p>';
+        listContainer.innerHTML = '<p class="p-3 text-xs text-slate-600">Nenhum aluno cadastrado nesta aula pelo QR Code ainda.</p>';
         return;
       }
 
@@ -2771,25 +2818,25 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
         if (isPresent) presentCount += 1;
 
         const row = document.createElement('label');
-        row.className = 'flex items-center justify-between gap-2.5 px-3 py-2.5 hover:bg-blue-950/60 cursor-pointer transition';
+        row.className = 'flex items-center justify-between gap-2.5 px-3 py-2.5 hover:bg-blue-50 cursor-pointer transition';
         row.innerHTML = `
           <div class="flex items-center gap-2.5 min-w-0">
             <input
               type="checkbox"
               data-enr-id="${enr.id}"
               ${isPresent ? 'checked' : ''}
-              class="rollcall-checkbox w-4 h-4 rounded accent-cyan-400 cursor-pointer"
+              class="rollcall-checkbox w-4 h-4 rounded accent-blue-600 cursor-pointer"
             />
             <div class="truncate">
-              <p class="text-xs font-bold text-white truncate">${escapeHTML(enr.studentName)}</p>
-              <p class="text-[11px] text-slate-400">${escapeHTML(enr.whatsapp)}${enr.tribe ? ` • Tribo: ${escapeHTML(enr.tribe)}` : ''}</p>
+              <p class="text-xs font-bold text-fjuNavy truncate">${escapeHTML(enr.studentName)}</p>
+              <p class="text-[11px] text-slate-600">${escapeHTML(enr.whatsapp)}${enr.tribe ? ` • Tribo: ${escapeHTML(enr.tribe)}` : ''}</p>
             </div>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${
               isPresent
-                ? (rc?.source === 'qrcode' ? 'bg-fjuCyan/20 text-fjuCyan' : 'bg-emerald-500/20 text-emerald-300')
-                : 'bg-slate-800 text-slate-400'
+                ? (rc?.source === 'qrcode' ? 'bg-sky-100 text-sky-800' : 'bg-emerald-100 text-emerald-800')
+                : 'bg-slate-100 text-slate-600'
             }">
               ${isPresent ? (rc?.source === 'qrcode' ? '📲 QR Code' : '✓ Presente') : 'Falta'}
             </span>
@@ -2797,7 +2844,7 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
               state.userRole === 'admin'
                 ? `<button
                     type="button"
-                    class="btn-admin-unenroll-from-class p-1 rounded-lg bg-rose-950/80 hover:bg-fjuRed text-rose-200 hover:text-white border border-rose-700/50 transition cursor-pointer"
+                    class="btn-admin-unenroll-from-class p-1 rounded-lg bg-rose-50 hover:bg-fjuRed text-rose-700 hover:text-white border border-rose-200 transition cursor-pointer"
                     title="Excluir aluno desta aula"
                   >
                     🗑️
@@ -2887,7 +2934,7 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
         const src = photo.dataUrl || photo.url;
 
         const item = document.createElement('div');
-        item.className = 'relative group rounded-xl overflow-hidden border border-blue-700/70 bg-fjuSurface aspect-video';
+        item.className = 'relative group rounded-xl overflow-hidden border border-blue-200 bg-blue-50 aspect-video';
         item.innerHTML = `
           <img src="${src}" alt="Foto ${idx + 1}" class="w-full h-full object-cover" />
           <div class="absolute inset-x-0 bottom-0 bg-black/75 px-2 py-1 flex items-center justify-between text-[10px] text-slate-200">
@@ -3096,7 +3143,6 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
 
         const dayMeta = DAYS_META.find(d => d.code === cls.day);
         const dayLabel = dayMeta ? dayMeta.name : cls.day;
-        const cycleInfo = state.classCycles[cls.id] || null;
 
         // Coleta todos os alunos matriculados nesta aula
         const enrolled = state.enrollments
@@ -3139,7 +3185,7 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(10);
         doc.setTextColor(56, 189, 248);
-        doc.text(`${cls.name} (${dayLabel} • ${formatClassTime(cls.time)})${cycleInfo?.active ? `  |  Período desde ${formatDateBR(cycleInfo.startedAt)}` : ''}`, margin + 5, y + 17.5);
+        doc.text(`${cls.name} (${dayLabel} • ${formatClassTime(cls.time)})${cls.periodoInicio ? `  |  Período desde ${formatDateBR(cls.periodoInicio)}` : ''}`, margin + 5, y + 17.5);
         y += 30;
 
         // Cards de resumo (Dashboard da Aula)
@@ -3251,6 +3297,8 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
 
     function applyAccessRole(role) {
       state.userRole = role;
+      state.studentView = null;
+      document.getElementById('scheduleSection').classList.remove('hidden');
       const mainContent = document.getElementById('appMainContent');
       const weekSection = document.getElementById('adminWeekSection');
       const studentSection = document.getElementById('studentPortalSection');
@@ -3358,13 +3406,44 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
       if (expired) renderStudentPortal();
     }
 
+    /** Mostra os três cards do aluno e só o conteúdo do card escolhido. Devolve a área aberta. */
+    function renderStudentCards(isIdentified, enrollments) {
+      const view = !isIdentified
+        ? 'disponiveis'
+        : state.studentView || (enrollments.length > 0 ? 'aulas' : 'disponiveis');
+      const todayISO = getTodayISOInTZ();
+      const checkinOpen = enrollments.some(e =>
+        getActiveCheckinSession(e.classId, todayISO) &&
+        !state.rollCallRecords.some(r => r.enrollmentId === e.id && r.lessonDate === todayISO && r.present)
+      );
+      const ganhas = Conquistas.contar(enrollments);
+      const n = enrollments.length;
+
+      document.getElementById('studentCardsNav').classList.toggle('hidden', !isIdentified);
+      document.getElementById('studentClassesPanel').classList.toggle('hidden', !isIdentified || view !== 'aulas');
+      document.getElementById('studentAchievementsSection').classList.toggle('hidden', !isIdentified || view !== 'conquistas');
+      document.getElementById('scheduleSection').classList.toggle('hidden', view !== 'disponiveis');
+
+      document.getElementById('cardAulasInfo').textContent = checkinOpen
+        ? 'Check-in aberto!'
+        : n === 0 ? 'Nenhuma ainda' : `${n} ${n === 1 ? 'aula' : 'aulas'}`;
+      document.getElementById('cardConquistasInfo').textContent =
+        ganhas === 0 ? 'Ganhe a primeira' : `${ganhas} ${ganhas === 1 ? 'ganha' : 'ganhas'}`;
+      document.getElementById('cardDisponiveisInfo').textContent = `${state.schedule.length} na semana`;
+
+      document.querySelectorAll('[data-student-view]').forEach((btn) => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.studentView === view));
+        btn.classList.toggle('com-aviso', btn.dataset.studentView === 'aulas' && checkinOpen);
+      });
+      return view;
+    }
+
     function renderStudentPortal() {
       if (state.userRole !== 'aluno') return;
 
       const greetingTitle = document.getElementById('studentGreetingTitle');
       const greetingSub = document.getElementById('studentGreetingSub');
       const container = document.getElementById('studentEnrolledContainer');
-      const badge = document.getElementById('studentEnrolledCountBadge');
 
       const { name, whatsapp, tribe } = state.studentProfile;
       const digits = normalizeWhatsappDigits(whatsapp);
@@ -3379,7 +3458,7 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
 
       const isIdentified = Boolean(name && digits);
       document.getElementById('btnStudentRegister').textContent = isIdentified ? '✏️ Meus dados' : '📝 Cadastrar';
-      document.getElementById('btnStudentLogin').textContent = isIdentified ? '🔄 Trocar aluno' : '🔑 Entrar';
+      document.getElementById('btnStudentLogin').classList.toggle('hidden', isIdentified);
 
       const myEnrollments = digits
         ? state.enrollments
@@ -3388,15 +3467,16 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
             .filter(item => Boolean(item.cls))
         : [];
 
-      badge.textContent = `${myEnrollments.length} aula(s)`;
+      const minhas = myEnrollments.map(item => item.enrollment);
+      const view = renderStudentCards(isIdentified, minhas);
       container.innerHTML = '';
-      Conquistas.render(myEnrollments.map(item => item.enrollment), digits);
+      if (view === 'conquistas') Conquistas.render(minhas, digits);
 
       if (myEnrollments.length === 0) {
         container.innerHTML = `
-          <div class="col-span-full rounded-xl bg-fjuSurface/70 border border-blue-900/70 p-4 text-center">
-            <p class="text-xs sm:text-sm font-semibold text-slate-300">Você ainda não está cadastrado em nenhuma aula.</p>
-            <p class="text-xs text-slate-400 mt-1">Selecione um dia da semana abaixo e clique em uma aula para se cadastrar.</p>
+          <div class="col-span-full rounded-xl bg-white border border-blue-100 p-4 text-center">
+            <p class="text-xs sm:text-sm font-semibold text-slate-700">Você ainda não está cadastrado em nenhuma aula.</p>
+            <p class="text-xs text-slate-600 mt-1">Toque em Aulas disponíveis para escolher a primeira.</p>
           </div>
         `;
         return;
@@ -3423,32 +3503,32 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
         }
 
         const card = document.createElement('div');
-        card.className = 'rounded-xl bg-[#0B1E47] border border-emerald-500/40 p-4 flex flex-col justify-between gap-3';
+        card.className = 'rounded-xl bg-white border border-emerald-300 p-4 flex flex-col justify-between gap-3';
         card.innerHTML = `
           <div>
             <div class="flex items-center justify-between gap-2">
-              <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg bg-[#07132E] text-fjuCyan border border-fjuCyan/30">
+              <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg bg-blue-50 text-blue-700 border border-blue-200">
                 ${dayMeta.short} • ${escapeHTML(formatClassTime(cls.time))}
               </span>
               <button
                 type="button"
                 data-unenroll-id="${enrollment.id}"
-                class="btn-unenroll text-[11px] font-bold text-red-300 hover:text-red-200 underline cursor-pointer"
+                class="btn-unenroll text-[11px] font-bold text-red-700 hover:text-red-800 underline cursor-pointer"
                 title="Remover cadastro desta aula"
               >
                 Sair da aula
               </button>
             </div>
-            <h4 class="text-base font-extrabold text-white mt-2.5">${escapeHTML(cls.name)}</h4>
-            <p class="text-xs font-semibold text-emerald-300 mt-1.5">
+            <h4 class="text-base font-extrabold text-fjuNavy mt-2.5">${escapeHTML(cls.name)}</h4>
+            <p class="text-xs font-semibold text-emerald-700 mt-1.5">
               📊 Frequência: ${attendedCount} ${attendedCount === 1 ? 'aula participada' : 'aulas participadas'}
             </p>
           </div>
 
-          <div class="pt-2.5 border-t border-blue-900/70">
+          <div class="pt-2.5 border-t border-blue-100">
             ${
               alreadyCheckedIn
-                ? `<div class="w-full py-2 px-3 rounded-lg bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-xs font-extrabold text-center">
+                ? `<div class="w-full py-2 px-3 rounded-lg bg-emerald-100 border border-emerald-300 text-emerald-700 text-xs font-extrabold text-center">
                     ✅ Presença Confirmada Hoje!
                   </div>`
                 : activeSess
@@ -3460,7 +3540,7 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
                     >
                       📲 Confirmar Presença Agora (<span data-checkin-countdown="${escapeHTML(activeSess.expiresAt)}">${remainingLabel}</span>)
                     </button>`
-                  : `<div class="w-full py-2 px-3 rounded-lg bg-fjuSurface/80 border border-blue-900 text-slate-400 text-[11px] font-semibold text-center">
+                  : `<div class="w-full py-2 px-3 rounded-lg bg-slate-100 border border-slate-200 text-slate-600 text-[11px] font-semibold text-center">
                       ⏳ Aguardando professor liberar check-in
                     </div>`
             }
@@ -3583,32 +3663,32 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
 
       if (list.length === 0) {
         const colSpan = isAdmin ? 5 : 4;
-        tbody.innerHTML = `<tr><td colspan="${colSpan}" class="py-6 px-4 text-center text-xs text-slate-400">Nenhum aluno cadastrado ainda para este filtro.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="${colSpan}" class="py-6 px-4 text-center text-xs text-slate-600">Nenhum aluno cadastrado ainda para este filtro.</td></tr>`;
         return;
       }
 
       list.forEach((student) => {
         const tr = document.createElement('tr');
-        tr.className = 'hover:bg-blue-950/50 transition';
+        tr.className = 'hover:bg-blue-50 transition';
         tr.innerHTML = `
-          <td class="py-3 px-4 font-bold text-white">${escapeHTML(student.name)}</td>
-          <td class="py-3 px-4 text-xs text-slate-300">${escapeHTML(student.whatsapp)}</td>
-          <td class="py-3 px-4 text-xs text-slate-300">${escapeHTML(student.tribe || '—')}</td>
-          <td class="py-3 px-4 text-right font-black text-fjuCyan">${student.attendedCount}</td>
+          <td class="py-3 px-4 font-bold text-fjuNavy">${escapeHTML(student.name)}</td>
+          <td class="py-3 px-4 text-xs text-slate-700">${escapeHTML(student.whatsapp)}</td>
+          <td class="py-3 px-4 text-xs text-slate-700">${escapeHTML(student.tribe || '—')}</td>
+          <td class="py-3 px-4 text-right font-black text-blue-700">${student.attendedCount}</td>
           ${
             isAdmin
               ? `<td class="py-3 px-4 text-right whitespace-nowrap">
                   <div class="inline-flex items-center gap-1.5">
                     <button
                       type="button"
-                      class="btn-admin-edit-student px-2.5 py-1 rounded-lg text-[11px] font-bold bg-blue-900/80 hover:bg-fjuBlue text-fjuCyan hover:text-white border border-fjuCyan/30 transition cursor-pointer"
+                      class="btn-admin-edit-student px-2.5 py-1 rounded-lg text-[11px] font-bold bg-blue-50 hover:bg-fjuBlue text-blue-700 hover:text-white border border-blue-200 transition cursor-pointer"
                       title="Editar dados do aluno"
                     >
                       ✏️ Editar
                     </button>
                     <button
                       type="button"
-                      class="btn-admin-delete-student px-2.5 py-1 rounded-lg text-[11px] font-bold bg-rose-950/80 hover:bg-fjuRed text-rose-200 hover:text-white border border-rose-700/50 transition cursor-pointer"
+                      class="btn-admin-delete-student px-2.5 py-1 rounded-lg text-[11px] font-bold bg-rose-50 hover:bg-fjuRed text-rose-700 hover:text-white border border-rose-200 transition cursor-pointer"
                       title="Remover aluno"
                     >
                       🗑️ Remover
@@ -3821,6 +3901,12 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
       // Modal de cadastro e login do Aluno
       document.getElementById('btnStudentRegister').addEventListener('click', () => {
         openStudentEnrollModal(null);
+      });
+      document.querySelectorAll('[data-student-view]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.studentView = btn.dataset.studentView;
+          renderAll();
+        });
       });
       document.getElementById('btnStudentLogin').addEventListener('click', () => {
         openStudentLoginModal();
@@ -4194,7 +4280,6 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
       loadSavedSupabaseConfig();
       initSupabaseClient();
       loadExportedWeeks();
-      loadClassCycles();
       loadStudentProfile();
       applyFixedLogo();
       bindEvents();

@@ -4,12 +4,12 @@
  * Tudo é calculado a partir da lista de chamada: não existe tabela de conquistas.
  * Se o professor corrigir uma presença, a conquista se corrige junto.
  *
- * >>> NOVO PERÍODO: basta trocar a data de `inicio` abaixo. <<<
+ * A duração e o início de cada aula são definidos pelo ADM no card da aula.
+ * Os valores abaixo valem só para a aula que ainda não foi configurada.
  */
-const PERIODO_LETIVO = {
+const PERIODO_PADRAO = {
   inicio: '2026-11-22', // domingo da primeira semana de aula (AAAA-MM-DD)
-  semanas: 13,          // 3 meses
-  aulasPrevistas: 12    // aulas por turma no período (uma por semana)
+  meses: 3
 };
 
 const Conquistas = (() => {
@@ -37,15 +37,25 @@ const Conquistas = (() => {
 
   let ultimoHtml = '';
   let vistasMemoria = {};
+  let cursoAberto = null;      // chave do curso em destaque
+  const medalhaAberta = {};    // chave do curso -> medalha escolhida pelo aluno
 
   const semAcento = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
   const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
 
+  /** Período de uma aula. Uma aula por semana: 1 mês = 4 aulas, com folga para feriados (3 meses = 13 semanas). */
+  function periodoDaAula(turma) {
+    const inicio = turma.periodoInicio || PERIODO_PADRAO.inicio;
+    const meses = Number(turma.duracaoMeses) || PERIODO_PADRAO.meses;
+    const semanas = Math.round((meses * 13) / 3);
+    return { inicio, meses, aulas: meses * 4, fim: addDaysISO(inicio, semanas * 7 - 1) };
+  }
+
   /** Aulas dadas de uma turma: datas do período em que houve chamada. Aula cancelada não entra. */
-  function aulasDadas(classId, chamada, fim) {
+  function aulasDadas(classId, chamada, periodo) {
     const datas = new Set();
     chamada.forEach((r) => {
-      if (r.present && r.classId === classId && r.lessonDate >= PERIODO_LETIVO.inicio && r.lessonDate <= fim) {
+      if (r.present && r.classId === classId && r.lessonDate >= periodo.inicio && r.lessonDate <= periodo.fim) {
         datas.add(r.lessonDate);
       }
     });
@@ -54,8 +64,6 @@ const Conquistas = (() => {
 
   /** Junta as turmas do mesmo curso (ex.: FJU DEV de terça e quinta) numa trilha só. */
   function calcular({ matriculas, grade, chamada, hoje }) {
-    const fim = addDaysISO(PERIODO_LETIVO.inicio, PERIODO_LETIVO.semanas * 7 - 1);
-    const encerrado = hoje > fim;
     const porId = new Map(grade.map((c) => [c.id, c]));
     const cursos = new Map();
 
@@ -64,10 +72,15 @@ const Conquistas = (() => {
       if (!turma) return;
       const chave = semAcento(turma.name);
       if (!cursos.has(chave)) cursos.set(chave, { chave, nome: turma.name, matriculas: [] });
-      cursos.get(chave).matriculas.push(m);
+      cursos.get(chave).matriculas.push({ ...m, periodo: periodoDaAula(turma) });
     });
 
     return [...cursos.values()].map((curso) => {
+      const periodos = curso.matriculas.map((m) => m.periodo);
+      const inicio = periodos.map((p) => p.inicio).sort()[0];
+      const fim = periodos.map((p) => p.fim).sort().pop();
+      const encerrado = hoje > fim;
+      const aulas = []; // { data, veio } de cada aula dada
       const presentes = new Set(
         chamada.filter((r) => r.present).map((r) => `${r.enrollmentId}|${r.lessonDate}`)
       );
@@ -76,10 +89,11 @@ const Conquistas = (() => {
       let presencas = 0;
 
       curso.matriculas.forEach((m) => {
-        aulasDadas(m.classId, chamada, fim).forEach((data) => {
+        aulasDadas(m.classId, chamada, m.periodo).forEach((data) => {
           const veio = presentes.has(`${m.id}|${data}`);
           if (!veio && data === hoje) return; // a chamada de hoje ainda pode estar aberta
           dadas += 1;
+          aulas.push({ data, veio });
           if (veio) presencas += 1;
           const domingo = getSundayOfWeek(data);
           semanas.set(domingo, veio && semanas.get(domingo) !== false);
@@ -94,7 +108,7 @@ const Conquistas = (() => {
       });
 
       // Durante o período a meta é o previsto; no fim, vale o que realmente foi dado.
-      const previstas = PERIODO_LETIVO.aulasPrevistas * curso.matriculas.length;
+      const previstas = periodos.reduce((soma, p) => soma + p.aulas, 0);
       const total = encerrado ? Math.max(dadas, Math.ceil(previstas / 2)) : previstas;
 
       const trilha = TRILHA.map((t) => {
@@ -104,7 +118,7 @@ const Conquistas = (() => {
         }
         const meta = t.parte ? Math.ceil(total * t.parte) : 1;
         return { ...t, meta, ganha: presencas >= meta };
-      });
+      }).filter((t, i, todas) => t.id === 'formado' || i === 0 || t.meta > todas[i - 1].meta); // curso curto: sem etapas repetidas
 
       const faltas = dadas - presencas;
       const especiais = [
@@ -124,7 +138,8 @@ const Conquistas = (() => {
         }
       ];
 
-      return { ...curso, presencas, total, encerrado, fim, trilha, especiais };
+      aulas.sort((a, b) => a.data.localeCompare(b.data));
+      return { ...curso, presencas, seguidas, total, encerrado, inicio, fim, aulas, trilha, especiais };
     }).sort((a, b) => b.presencas - a.presencas || a.nome.localeCompare(b.nome));
   }
 
@@ -139,6 +154,14 @@ const Conquistas = (() => {
     return `${faltam === 1 ? 'Falta' : 'Faltam'} ${plural(faltam, 'aula', 'aulas')} para ${proxima.nome}`;
   }
 
+  function comoGanhar(t, curso) {
+    if (t.id === 'primeiro-passo') return 'Participe da sua primeira aula.';
+    if (t.id === 'formado') {
+      return `Participe de pelo menos ${t.meta} das ${curso.total} aulas. Sai no fim do período, em ${formatDateBR(curso.fim)}.`;
+    }
+    return `Participe de ${t.meta} aulas.`;
+  }
+
   function medalha(item, nova) {
     const estado = item.ganha ? (item.ouro ? 'ganha ouro' : 'ganha') : 'bloqueada';
     return `<span class="medalha ${estado}${nova ? ' nova' : ''}" aria-hidden="true">
@@ -146,38 +169,93 @@ const Conquistas = (() => {
     </span>`;
   }
 
+  function htmlSeletor(cursos, aberto) {
+    if (cursos.length < 2) return '';
+    return `<div class="flex flex-wrap gap-2" role="group" aria-label="Escolha a aula">
+      ${cursos.map((c) => `
+        <button type="button" class="chip-curso" data-curso="${escapeHTML(c.chave)}" aria-pressed="${c === aberto}">
+          ${escapeHTML(c.nome)}
+        </button>`).join('')}
+    </div>`;
+  }
+
   function htmlCurso(curso, novas) {
     const ehNova = (item) => novas.has(`${curso.chave}:${item.id}`);
     const ganhas = curso.trilha.filter((t) => t.ganha).length;
-    const avanco = Math.max(0, ganhas - 1) / (curso.trilha.length - 1);
+    const passos = curso.trilha.length;
+    const avanco = Math.max(0, ganhas - 1) / (passos - 1);
+    const parte = Math.min(1, curso.presencas / curso.total);
+    const proxima = curso.trilha.find((t) => !t.ganha);
+    const aberta = curso.trilha.find((t) => t.id === medalhaAberta[curso.chave]) || proxima || curso.trilha[passos - 1];
     const leitor = (item) => `<span class="sr-only">${item.ganha ? '(conquistada)' : '(bloqueada)'}</span>`;
+    const proximas = Math.max(0, curso.total - curso.aulas.length);
+    const faltas = curso.aulas.filter((a) => !a.veio).length;
+    const contagem = Math.min(curso.presencas, aberta.meta);
 
     return `
-      <article class="rounded-xl bg-[#0B1E47] border border-blue-800/70 p-4 space-y-4">
-        <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-          <h4 class="text-base font-extrabold text-white">${escapeHTML(curso.nome)}</h4>
-          <p class="text-xs font-semibold text-slate-300">${curso.presencas} de ${plural(curso.total, 'aula', 'aulas')}</p>
+      <article class="painel-conquistas">
+        <div class="resumo-curso">
+          <div class="anel" style="--parte:${parte}">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="52" pathLength="1" />
+              <circle class="anel-valor" cx="60" cy="60" r="52" pathLength="1" />
+            </svg>
+            <p><strong>${curso.presencas}</strong><span>de ${plural(curso.total, 'aula', 'aulas')}</span></p>
+          </div>
+          <div class="min-w-0 space-y-1.5">
+            <h4 class="text-xl font-black text-fjuNavy">${escapeHTML(curso.nome)}</h4>
+            <p class="text-base font-bold text-blue-700">${proximoPasso(curso)}</p>
+            <p class="text-xs text-slate-600">${formatDateBR(curso.inicio)} a ${formatDateBR(curso.fim)}</p>
+            ${curso.seguidas > 1 ? `<p class="text-sm font-bold text-amber-700">${curso.seguidas} semanas seguidas sem faltar</p>` : ''}
+          </div>
         </div>
-        <ol class="trilha" style="--avanco:${avanco}">
-          ${curso.trilha.map((t) => `
-            <li>
-              ${medalha(t, ehNova(t))}
-              <span class="text-[11px] leading-tight font-bold ${t.ganha ? 'text-white' : 'text-slate-400'}">${t.nome}</span>
-              ${leitor(t)}
-            </li>`).join('')}
-        </ol>
-        <p class="text-xs font-bold text-fjuCyan">${proximoPasso(curso)}</p>
-        <ul class="grid grid-cols-1 min-[480px]:grid-cols-2 gap-3 pt-3 border-t border-blue-900/70">
-          ${curso.especiais.map((e) => `
-            <li class="flex items-center gap-3 min-w-0">
-              ${medalha(e, ehNova(e))}
-              <span class="min-w-0">
-                <span class="block text-xs font-extrabold ${e.ganha ? 'text-white' : 'text-slate-300'}">${e.nome}</span>
-                <span class="block text-[11px] text-slate-400">${e.texto}</span>
-                ${leitor(e)}
-              </span>
-            </li>`).join('')}
-        </ul>
+
+        <div class="space-y-3">
+          <ol class="trilha" style="--avanco:${avanco};--passos:${passos}">
+            ${curso.trilha.map((t) => `
+              <li>
+                <button type="button" data-medalha="${t.id}" aria-pressed="${t === aberta}" class="${t === proxima ? 'proxima' : ''}">
+                  ${medalha(t, ehNova(t))}
+                  <span class="text-xs leading-tight font-bold ${t.ganha || t === proxima ? 'text-fjuNavy' : 'text-slate-600'}">${t.nome}</span>
+                  ${leitor(t)}
+                </button>
+              </li>`).join('')}
+          </ol>
+
+          <div class="detalhe-medalha" aria-live="polite">
+            <div class="flex items-baseline justify-between gap-3">
+              <p class="text-sm font-extrabold text-fjuNavy">${aberta.nome}</p>
+              <p class="text-xs font-bold ${aberta.ganha ? 'text-emerald-700' : 'text-slate-600'}">${aberta.ganha ? 'Conquistada!' : `${contagem} de ${aberta.meta}`}</p>
+            </div>
+            <p class="text-sm text-slate-600">${comoGanhar(aberta, curso)}</p>
+            <div class="barra" aria-hidden="true"><span style="--parte:${contagem / aberta.meta}"></span></div>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <p class="text-sm font-extrabold text-fjuNavy">Sua presença, aula por aula</p>
+          <div class="cartela" aria-hidden="true">
+            ${curso.aulas.map((a) => `<i class="${a.veio ? 'veio' : 'faltou'}" title="${formatDateBR(a.data)}: ${a.veio ? 'presente' : 'falta'}"></i>`).join('')}${'<i></i>'.repeat(proximas)}
+          </div>
+          <p class="text-xs text-slate-600">
+            ${plural(curso.presencas, 'presença', 'presenças')}, ${plural(faltas, 'falta', 'faltas')}${curso.encerrado ? '' : ` e ${plural(proximas, 'aula', 'aulas')} pela frente`}
+          </p>
+        </div>
+
+        <div class="space-y-2">
+          <p class="text-sm font-extrabold text-fjuNavy">Desafios especiais</p>
+          <ul class="grid grid-cols-1 min-[480px]:grid-cols-2 gap-3">
+            ${curso.especiais.map((e) => `
+              <li class="flex items-center gap-3 min-w-0">
+                ${medalha(e, ehNova(e))}
+                <span class="min-w-0">
+                  <span class="block text-sm font-extrabold ${e.ganha ? 'text-fjuNavy' : 'text-fjuNavy'}">${e.nome}</span>
+                  <span class="block text-xs text-slate-600">${e.texto}</span>
+                  ${leitor(e)}
+                </span>
+              </li>`).join('')}
+          </ul>
+        </div>
       </article>`;
   }
 
@@ -206,47 +284,67 @@ const Conquistas = (() => {
     return new Set(novas);
   }
 
-  function render(matriculas, aluno) {
-    const secao = document.getElementById('studentAchievementsSection');
-    const lista = document.getElementById('studentAchievementsContainer');
-    if (!secao || !lista) return;
+  const calcularAgora = (matriculas) => calcular({
+    matriculas,
+    grade: state.schedule,
+    chamada: state.rollCallRecords,
+    hoje: getTodayISOInTZ()
+  });
 
-    const cursos = calcular({
-      matriculas,
-      grade: state.schedule,
-      chamada: state.rollCallRecords,
-      hoje: getTodayISOInTZ()
-    });
-    secao.classList.toggle('hidden', cursos.length === 0);
+  const listarGanhas = (cursos) => cursos.flatMap((c) =>
+    [...c.trilha, ...c.especiais].filter((i) => i.ganha).map((i) => ({
+      id: `${c.chave}:${i.id}`, vista: `${c.inicio}|${c.chave}:${i.id}`, nome: i.nome, curso: c.nome
+    }))
+  );
+
+  /** Total de conquistas ganhas, para o card da área do aluno. */
+  const contar = (matriculas) => listarGanhas(calcularAgora(matriculas)).length;
+
+  function render(matriculas, aluno) {
+    const lista = document.getElementById('studentAchievementsContainer');
+    if (!lista) return;
+
+    const cursos = calcularAgora(matriculas);
     if (cursos.length === 0) {
       ultimoHtml = '';
+      lista.innerHTML = `
+        <p class="rounded-xl bg-white p-4 text-sm text-slate-700">
+          Suas conquistas começam na primeira aula. Toque em Aulas disponíveis para se cadastrar.
+        </p>`;
       return;
     }
 
-    const ganhas = cursos.flatMap((c) =>
-      [...c.trilha, ...c.especiais].filter((i) => i.ganha).map((i) => ({ id: `${c.chave}:${i.id}`, nome: i.nome, curso: c.nome }))
-    );
-    const base = cursos.map((c) => htmlCurso(c, new Set())).join('');
+    const curso = cursos.find((c) => c.chave === cursoAberto) || cursos[0];
+    const montar = (novas) => htmlSeletor(cursos, curso) + htmlCurso(curso, novas);
+    const base = aluno + montar(new Set());
     if (base === ultimoHtml) return; // nada mudou: não repinta nem repete a animação
     ultimoHtml = base;
 
-    const prefixo = PERIODO_LETIVO.inicio;
-    const novas = new Set(
-      [...registrarNovas(aluno, ganhas.map((g) => `${prefixo}|${g.id}`))].map((id) => id.slice(prefixo.length + 1))
-    );
+    const ganhas = listarGanhas(cursos);
+    const vistasAgora = registrarNovas(aluno, ganhas.map((g) => g.vista));
+    const novas = ganhas.filter((g) => vistasAgora.has(g.vista));
+    const foco = lista.contains(document.activeElement) ? { ...document.activeElement.dataset } : null;
+    lista.innerHTML = montar(new Set(novas.map((g) => g.id)));
 
-    document.getElementById('studentAchievementsBadge').textContent = plural(ganhas.length, 'conquista', 'conquistas');
-    document.getElementById('studentAchievementsPeriod').textContent =
-      `Período de ${formatDateBR(PERIODO_LETIVO.inicio)} a ${formatDateBR(cursos[0].fim)}`;
-    lista.innerHTML = cursos.map((c) => htmlCurso(c, novas)).join('');
+    lista.querySelectorAll('[data-curso]').forEach((b) => b.addEventListener('click', () => {
+      cursoAberto = b.dataset.curso;
+      render(matriculas, aluno);
+    }));
+    lista.querySelectorAll('[data-medalha]').forEach((b) => b.addEventListener('click', () => {
+      medalhaAberta[curso.chave] = b.dataset.medalha;
+      render(matriculas, aluno);
+    }));
+    if (foco) {
+      [...lista.querySelectorAll('button')]
+        .find((b) => b.dataset.curso === foco.curso && b.dataset.medalha === foco.medalha)?.focus();
+    }
 
-    if (novas.size === 1) {
-      const g = ganhas.find((x) => novas.has(x.id));
-      showToast(`Nova conquista: ${g.nome} em ${g.curso}!`, 'success');
-    } else if (novas.size > 1) {
-      showToast(`Você tem ${novas.size} novas conquistas!`, 'success');
+    if (novas.length === 1) {
+      showToast(`Nova conquista: ${novas[0].nome} em ${novas[0].curso}!`, 'success');
+    } else if (novas.length > 1) {
+      showToast(`Você tem ${novas.length} novas conquistas!`, 'success');
     }
   }
 
-  return { calcular, render };
+  return { calcular, contar, periodoDaAula, render };
 })();
