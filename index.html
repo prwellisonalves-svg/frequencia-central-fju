@@ -114,6 +114,9 @@
   <!-- CONTEÚDO PRINCIPAL (OCULTO ATÉ ESCOLHA DE PERFIL / SENHA)             -->
   <!-- ===================================================================== -->
   <main id="appMainContent" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-8">
+    <p id="demoBanner" class="hidden rounded-xl bg-amber-100 border border-amber-300 px-4 py-3 text-sm font-bold text-amber-900" role="status">
+      Modo de teste ligado: nada do que você fizer aqui será gravado.
+    </p>
 
     <!-- =================================================================== -->
     <!-- BARRA DE SEMANA & EXPORTAÇÃO PDF (APENAS ADMINISTRADOR)             -->
@@ -242,6 +245,13 @@
           >
             🔑 Entrar
           </button>
+          <button
+            id="btnStudentLogout"
+            type="button"
+            class="hidden px-2 py-2 text-xs font-semibold text-blue-100 hover:text-white underline underline-offset-4 cursor-pointer"
+          >
+            Sair
+          </button>
         </div>
       </div>
 
@@ -287,13 +297,20 @@
           </p>
         </div>
 
-        <div id="teacherStudentsSummaryBar" class="hidden flex items-center gap-2">
+        <div id="teacherStudentsSummaryBar" class="hidden flex flex-wrap items-center gap-2">
           <button
             id="btnOpenStudentsStatsModal"
             type="button"
             class="px-4 py-2 rounded-xl text-xs font-extrabold bg-fjuBlue hover:bg-blue-700 text-white border border-blue-600 shadow transition flex items-center gap-2 cursor-pointer"
           >
             <span>📊 Ver Frequência dos Alunos</span>
+          </button>
+          <button
+            id="btnOpenArchives"
+            type="button"
+            class="hidden px-4 py-2 rounded-xl text-xs font-extrabold bg-white hover:bg-blue-50 text-blue-800 border border-blue-300 transition cursor-pointer"
+          >
+            Períodos arquivados
           </button>
         </div>
       </div>
@@ -330,9 +347,15 @@
       </div>
 
       <!-- KPIs -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
         <div class="rounded-2xl bg-white border border-blue-200 p-4">
-          <p class="text-[11px] font-bold uppercase tracking-wider text-blue-800">Total de Alunos</p>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-blue-800">Alunos Cadastrados</p>
+          <p id="kpiEnrolledStudents" class="text-3xl font-black text-fjuNavy mt-1">0</p>
+          <p id="kpiEnrollments" class="text-[11px] text-slate-600 mt-0.5"></p>
+        </div>
+
+        <div class="rounded-2xl bg-white border border-blue-200 p-4">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-blue-800">Presenças na Semana</p>
           <p id="kpiTotalStudents" class="text-3xl font-black text-fjuNavy mt-1">0</p>
           <p class="text-[11px] text-slate-600 mt-0.5">Soma de todas as aulas da semana</p>
         </div>
@@ -356,6 +379,24 @@
         </div>
       </div>
 
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
+        <div class="rounded-2xl bg-white border border-blue-200 p-4">
+          <h3 class="text-sm font-extrabold text-fjuNavy">Presenças por semana</h3>
+          <p class="text-xs text-slate-600 mt-0.5">Soma dos alunos lançados, nas últimas 8 semanas</p>
+          <ol id="weeklyChart" class="grafico-semanas"></ol>
+        </div>
+        <div class="rounded-2xl bg-white border border-blue-200 overflow-hidden">
+          <div class="px-4 pt-4 pb-3 flex items-start justify-between gap-3">
+            <div>
+              <h3 class="text-sm font-extrabold text-fjuNavy">Alunos em risco</h3>
+              <p class="text-xs text-slate-600 mt-0.5">Faltaram às 2 últimas aulas ou mais, pela lista de chamada</p>
+            </div>
+            <span id="riskBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800"></span>
+          </div>
+          <ul id="riskList" class="divide-y divide-blue-100 max-h-64 overflow-y-auto border-t border-blue-100"></ul>
+        </div>
+      </div>
+
       <!-- Tabela Ranking das Aulas -->
       <div class="rounded-2xl bg-white border border-blue-200 overflow-hidden">
         <div class="px-4 py-3 border-b border-blue-100 flex items-center justify-between">
@@ -369,7 +410,8 @@
                 <th class="py-2.5 px-4">Aula</th>
                 <th class="py-2.5 px-4">Dia / Horário</th>
                 <th class="py-2.5 px-4">Professor</th>
-                <th class="py-2.5 px-4 text-right">Alunos</th>
+                <th class="py-2.5 px-4 text-right">Cadastrados</th>
+                <th class="py-2.5 px-4 text-right">Presentes</th>
                 <th class="py-2.5 px-4 text-right">1ª Vez</th>
                 <th class="py-2.5 px-4">Status</th>
               </tr>
@@ -524,6 +566,7 @@
             <option value="Benjamim">Benjamim</option>
             <option value="Efraim">Efraim</option>
             <option value="Manassés">Manassés</option>
+            <option value="Sem tribo">Sem tribo</option>
           </select>
         </div>
 
@@ -596,7 +639,7 @@
       <div class="px-5 py-4 bg-gradient-to-r from-[#1D4ED8] to-[#1E3A9A] border-b border-blue-200 flex items-center justify-between gap-3">
         <div>
           <p id="newClassDayLabel" class="text-[11px] font-bold uppercase tracking-wider text-sky-200">Dia selecionado</p>
-          <h3 class="text-base font-extrabold text-white">Criar Nova Aula</h3>
+          <h3 id="newClassTitle" class="text-base font-extrabold text-white">Criar Nova Aula</h3>
         </div>
         <button id="btnCloseNewClassModal" type="button" class="text-blue-100 hover:text-white p-2 rounded-xl hover:bg-white/10 transition cursor-pointer">
           ✕
@@ -604,6 +647,7 @@
       </div>
 
       <form id="newClassForm" class="p-5 space-y-4">
+        <input type="hidden" id="editClassId" />
         <div>
           <label for="inputNewClassName" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
             Nome da Aula
@@ -617,24 +661,30 @@
           />
         </div>
 
-        <div>
-          <label for="inputNewClassTime" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
-            Horário
-          </label>
-          <input
-            id="inputNewClassTime"
-            type="text"
-            required
-            placeholder="Ex.: 19h00"
-            class="w-full rounded-xl bg-white border border-blue-300 focus:border-blue-600 focus:outline-none px-4 py-2.5 text-fjuNavy text-sm"
-          />
+        <div class="grid grid-cols-2 gap-3.5">
+          <div>
+            <label for="inputNewClassDay" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Dia</label>
+            <select id="inputNewClassDay" class="w-full rounded-xl bg-white border border-blue-300 focus:border-blue-600 focus:outline-none px-4 py-2.5 text-fjuNavy text-sm"></select>
+          </div>
+          <div>
+            <label for="inputNewClassTime" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Horário</label>
+            <input id="inputNewClassTime" type="time" required class="w-full rounded-xl bg-white border border-blue-300 focus:border-blue-600 focus:outline-none px-4 py-2.5 text-fjuNavy text-sm" />
+          </div>
+          <div>
+            <label for="inputNewClassDuration" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Duração</label>
+            <select id="inputNewClassDuration" class="w-full rounded-xl bg-white border border-blue-300 focus:border-blue-600 focus:outline-none px-4 py-2.5 text-fjuNavy text-sm"></select>
+          </div>
+          <div>
+            <label for="inputNewClassStart" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Início</label>
+            <input id="inputNewClassStart" type="date" required class="w-full rounded-xl bg-white border border-blue-300 focus:border-blue-600 focus:outline-none px-4 py-2.5 text-fjuNavy text-sm" />
+          </div>
         </div>
 
         <div class="flex items-center justify-end gap-2.5 pt-2">
           <button id="btnCancelNewClass" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-300 cursor-pointer">
             Cancelar
           </button>
-          <button type="submit" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white shadow cursor-pointer">
+          <button id="btnSaveClass" type="submit" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white shadow cursor-pointer">
             Criar Aula
           </button>
         </div>
@@ -668,18 +718,22 @@
               <h4 class="text-xs font-extrabold uppercase tracking-wider text-fjuNavy">
                 Lista de Chamada (<span id="rollCallCountLabel">0</span>)
               </h4>
-              <p id="checkinWindowStatusText" class="text-[11px] text-slate-700 mt-0.5">
-                Check-in via QR Code fechado.
+              <p class="text-[11px] text-slate-700 mt-0.5">
+                Marque quem veio. O total de alunos se ajusta sozinho.
               </p>
             </div>
-            <button
-              id="btnToggleCheckinWindow"
-              type="button"
-              class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white shadow transition shrink-0 cursor-pointer"
-            >
-              ⏱️ Liberar Check-in (10 min)
-            </button>
           </div>
+          <details id="addStudentBox" class="border-b border-blue-100">
+            <summary class="px-3.5 py-3 text-xs font-extrabold text-blue-700 cursor-pointer">+ Cadastrar aluno nesta aula</summary>
+            <div class="px-3.5 pb-3.5 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <input id="addStudentName" type="text" aria-label="Nome completo" placeholder="Nome completo" class="rounded-lg bg-white border border-blue-300 px-3 py-2 text-fjuNavy text-sm" />
+              <input id="addStudentWhatsapp" type="tel" aria-label="WhatsApp com DDD" placeholder="WhatsApp com DDD" class="rounded-lg bg-white border border-blue-300 px-3 py-2 text-fjuNavy text-sm" />
+              <select id="addStudentTribe" aria-label="Tribo" class="rounded-lg bg-white border border-blue-300 px-3 py-2 text-fjuNavy text-sm"></select>
+              <button id="btnAddStudentToClass" type="button" class="sm:col-span-3 px-4 py-2 rounded-lg text-xs font-extrabold bg-fjuBlue hover:bg-blue-700 text-white cursor-pointer">
+                Cadastrar e marcar presença
+              </button>
+            </div>
+          </details>
           <div id="rollCallListContainer" class="divide-y divide-blue-100 max-h-52 overflow-y-auto"></div>
         </div>
 
@@ -870,6 +924,9 @@
 alter table public.grade_aulas add column if not exists duracao_meses int check (duracao_meses between 1 and 12);
 alter table public.grade_aulas add column if not exists duracao_semanas int check (duracao_semanas between 1 and 20);
 alter table public.grade_aulas add column if not exists periodo_inicio date;
+alter table public.chamada_presencas add column if not exists arquivado_em timestamptz;
+alter table public.chamada_presencas add column if not exists arquivo_inicio date;
+alter table public.chamada_presencas add column if not exists arquivo_fim date;
 grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_aulas, public.checkin_sessoes, public.chamada_presencas to anon, authenticated;</pre>
         </div>
       </div>
@@ -973,7 +1030,6 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
             id="editStudentTribe"
             class="w-full rounded-xl bg-white border border-blue-300 focus:border-blue-600 focus:outline-none px-4 py-2.5 text-fjuNavy text-sm"
           >
-            <option value="">Sem tribo informada</option>
             <option value="Aser">Aser</option>
             <option value="Issacar">Issacar</option>
             <option value="Zebulom">Zebulom</option>
@@ -986,6 +1042,7 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
             <option value="Benjamim">Benjamim</option>
             <option value="Efraim">Efraim</option>
             <option value="Manassés">Manassés</option>
+            <option value="Sem tribo">Sem tribo</option>
           </select>
         </div>
 
@@ -998,6 +1055,70 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
           </button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <div id="startModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#0A1638]/70 backdrop-blur-sm">
+    <div class="w-full max-w-md max-h-[92vh] flex flex-col rounded-2xl bg-white border border-blue-200 shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 bg-gradient-to-r from-[#1D4ED8] to-[#1E3A9A] border-b border-blue-200 flex items-center justify-between gap-3">
+        <div>
+          <p id="startModalSub" class="text-[11px] font-bold uppercase tracking-wider text-sky-200">Aula</p>
+          <h3 id="startModalTitle" class="text-base font-extrabold text-white">Iniciar período</h3>
+        </div>
+        <button id="btnCloseStartModal" type="button" class="text-blue-100 hover:text-white p-2 rounded-xl hover:bg-white/10 transition cursor-pointer">✕</button>
+      </div>
+      <form id="startForm" class="p-5 space-y-4">
+        <input type="hidden" id="startClassId" />
+        <div>
+          <label for="inputStartDate" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Data de início</label>
+          <input id="inputStartDate" type="date" required class="w-full rounded-xl bg-white border border-blue-300 focus:border-blue-600 focus:outline-none px-4 py-2.5 text-fjuNavy text-sm" />
+        </div>
+        <p class="text-sm text-slate-700">As conquistas passam a contar só as aulas a partir desta data.</p>
+        <div class="flex items-center justify-end gap-2.5">
+          <button id="btnCancelStart" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-300 cursor-pointer">Cancelar</button>
+          <button type="submit" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white shadow cursor-pointer">Iniciar período</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="archivesModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#0A1638]/70 backdrop-blur-sm">
+    <div class="w-full max-w-2xl max-h-[92vh] flex flex-col rounded-2xl bg-white border border-blue-200 shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 bg-gradient-to-r from-[#1D4ED8] to-[#1E3A9A] border-b border-blue-200 flex items-center justify-between gap-3">
+        <div>
+          <p id="archivesModalSub" class="text-[11px] font-bold uppercase tracking-wider text-sky-200">Administração</p>
+          <h3 id="archivesModalTitle" class="text-base font-extrabold text-white">Períodos arquivados</h3>
+        </div>
+        <button id="btnCloseArchivesModal" type="button" class="text-blue-100 hover:text-white p-2 rounded-xl hover:bg-white/10 transition cursor-pointer">✕</button>
+      </div>
+      <div id="archivesList" class="overflow-y-auto divide-y divide-blue-100"></div>
+    </div>
+  </div>
+
+  <div id="shareModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#0A1638]/70 backdrop-blur-sm">
+    <div class="w-full max-w-md max-h-[92vh] flex flex-col rounded-2xl bg-white border border-blue-200 shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 bg-gradient-to-r from-[#1D4ED8] to-[#1E3A9A] border-b border-blue-200 flex items-center justify-between gap-3">
+        <div>
+          <p id="shareModalSub" class="text-[11px] font-bold uppercase tracking-wider text-sky-200">Minhas conquistas</p>
+          <h3 id="shareModalTitle" class="text-base font-extrabold text-white">Compartilhar conquista</h3>
+        </div>
+        <button id="btnCloseShareModal" type="button" class="text-blue-100 hover:text-white p-2 rounded-xl hover:bg-white/10 transition cursor-pointer">✕</button>
+      </div>
+      <div class="overflow-y-auto p-5 space-y-4">
+        <canvas id="shareCanvas" width="1080" height="1350" role="img" class="block mx-auto w-full max-w-[17rem] rounded-xl shadow-lg"></canvas>
+        <div class="flex flex-wrap items-center justify-center gap-2.5">
+          <label for="inputSharePhoto" class="px-4 py-2.5 rounded-xl text-xs font-extrabold bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 cursor-pointer">
+            <span id="sharePhotoLabel">Adicionar minha foto</span>
+            <input id="inputSharePhoto" type="file" accept="image/*" class="sr-only" />
+          </label>
+          <button id="btnRemoveSharePhoto" type="button" class="hidden px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-300 cursor-pointer">Remover foto</button>
+        </div>
+        <p class="text-xs text-center text-slate-600">Sua foto não é enviada para o sistema. Ela só entra na imagem, aqui no seu aparelho.</p>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button id="btnDownloadShare" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-300 cursor-pointer">Baixar imagem</button>
+          <button id="btnShareNow" type="button" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white shadow cursor-pointer">Compartilhar</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1028,6 +1149,7 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
   <!-- LÓGICA DA APLICAÇÃO (GRADE FJU, SUPABASE, CHAMADA, PDF E EXPIRAÇÃO)   -->
   <!-- ===================================================================== -->
   <script src="conquistas.js"></script>
+  <script src="compartilhar.js"></script>
   <script>
     /**
      * =====================================================================
@@ -1056,8 +1178,8 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
       customSchedule: 'central_fju_schedule_v1',
       studentProfile: 'central_fju_student_profile_v1',
       localEnrollments: 'central_fju_enrollments_v1',
-      localCheckinSessions: 'central_fju_checkin_sessions_v1',
-      localRollCall: 'central_fju_rollcall_v1'
+      localRollCall: 'central_fju_rollcall_v1',
+      localArchived: 'central_fju_archived_v1'
     };
 
     const DAYS_META = [
@@ -1120,19 +1242,40 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
       schedule: [],
       records: [],
       enrollments: [],
-      checkinSessions: [],
-      rollCallRecords: [],
+      rollCallRecords: [], // presenças do período atual
+      archivedRollCalls: [], // presenças de períodos arquivados
       studentProfile: { name: '', whatsapp: '', tribe: '' },
       exportedWeeks: {},
       studentView: null, // 'aulas' | 'conquistas' | 'disponiveis' (null = escolhe pelo contexto)
       modalDraftPhotos: [],
       confirmCallback: null,
-      checkinTimerInterval: null,
       isDemoMode: false,
       supabaseConfig: { ...DEFAULT_SUPABASE_CONFIG },
       supabaseClient: null,
       isSupabaseConnected: false,
     };
+    /** Único caminho para gravar dados no aparelho. No modo de teste não grava nada. */
+    function salvarLocal(chave, valor) {
+      if (state.isDemoMode) return;
+      try {
+        localStorage.setItem(chave, JSON.stringify(valor));
+      } catch (_) {
+        // Sem espaço ou sem armazenamento: segue só na memória
+      }
+    }
+
+    /** O supabase-js não lança erro, ele devolve. Avisa a pessoa e responde se gravou. */
+    async function gravar(consulta, aviso) {
+      const { error } = await consulta;
+      if (!error) return true;
+      console.error(aviso, error);
+      const semColuna = error.code === 'PGRST204' || error.code === '42703';
+      showToast(semColuna ? 'Falta atualizar o banco: rode o Script SQL da Configuração do Supabase.' : aviso, 'error');
+      return false;
+    }
+
+    const temBanco = () => Boolean(state.isSupabaseConnected && state.supabaseClient);
+
     async function loadDemoDataForTesting() {
       const ALL_TRIBES = [
         'Aser', 'Issacar', 'Zebulom', 'Gade', 'Judá', 'Naftali',
@@ -1156,6 +1299,9 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
       ];
 
       state.isDemoMode = true;
+      state.isSupabaseConnected = false; // toda gravação no banco depende desta chave
+      updateConnectionBadge();
+      document.getElementById('demoBanner').classList.remove('hidden');
       const sundayISO = state.currentWeekSundayStr;
       const demoEnrollments = [];
       const demoRollCalls = [];
@@ -1171,72 +1317,76 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
       // Matricula alunos e lança frequência para TODAS as aulas da grade
       state.schedule.forEach((cls, classIdx) => {
         const dayMeta = DAYS_META.find(d => d.code === cls.day) || DAYS_META[0];
-        const lessonDate = addDaysISO(sundayISO, dayMeta.offset);
-
-        // Entre 5 e 11 alunos inscritos por aula
-        const enrolledCount = 5 + ((classIdx * 3) % 7);
-        let presentCount = 0;
+        const enrolledCount = 5 + ((classIdx * 3) % 7); // entre 5 e 11 alunos por aula
+        const turma = [];
 
         for (let k = 0; k < enrolledCount; k++) {
           const st = demoStudents[(classIdx * 2 + k) % demoStudents.length];
-          const enrId = `demo-enr-${cls.id}-${k}`;
-          demoEnrollments.push({
-            id: enrId,
+          const enr = {
+            id: `demo-enr-${cls.id}-${k}`,
             classId: cls.id,
             studentName: st.name,
             whatsapp: st.whatsapp,
             tribe: st.tribe,
-            createdAt: new Date().toISOString()
-          });
-
-          // ~75% de presença na chamada
-          const isPresent = ((classIdx + k) % 4) !== 0;
-          if (isPresent) {
-            presentCount += 1;
-            demoRollCalls.push({
-              id: `demo-rc-${cls.id}-${lessonDate}-${enrId}`,
-              classId: cls.id,
-              lessonDate,
-              enrollmentId: enrId,
-              studentName: st.name,
-              whatsapp: st.whatsapp,
-              present: true,
-              source: k % 2 === 0 ? 'qrcode' : 'professor'
-            });
-          }
+            createdAt: `${addDaysISO(sundayISO, -60)}T12:00:00Z`
+          };
+          turma.push(enr);
+          demoEnrollments.push(enr);
         }
 
-        const firstTimeCount = Math.min(presentCount, 1 + (classIdx % 3));
-        demoRecords.push({
-          id: `demo-rec-${cls.id}-${lessonDate}`,
-          classId: cls.id,
-          className: cls.name,
-          dayCode: cls.day,
-          scheduledTime: cls.time,
-          lessonDate,
-          totalStudents: presentCount,
-          firstTimeStudents: firstTimeCount,
-          theme: SAMPLE_THEMES[classIdx % SAMPLE_THEMES.length],
-          teacher: SAMPLE_TEACHERS[classIdx % SAMPLE_TEACHERS.length],
-          photos: [],
-          createdAt: new Date().toISOString(),
-          updatedAt: new Date().toISOString()
-        });
+        // Seis semanas de chamada, para o gráfico e os alunos em risco terem história
+        for (let semana = 0; semana < 6; semana++) {
+          const lessonDate = addDaysISO(sundayISO, dayMeta.offset - semana * 7);
+          let presentCount = 0;
+          turma.forEach((enr, k) => {
+            const sumiu = k === 1 && classIdx % 4 === 0 && semana < 3;
+            if (sumiu || (classIdx + k + semana) % (4 + (semana % 2)) === 0) return;
+            presentCount += 1;
+            demoRollCalls.push({
+              id: `${cls.id}_${lessonDate}_${enr.id}`,
+              classId: cls.id,
+              lessonDate,
+              enrollmentId: enr.id,
+              studentName: enr.studentName,
+              whatsapp: enr.whatsapp,
+              present: true,
+              source: 'professor'
+            });
+          });
+          demoRecords.push({
+            id: `demo-rec-${cls.id}-${lessonDate}`,
+            classId: cls.id,
+            className: cls.name,
+            dayCode: cls.day,
+            scheduledTime: cls.time,
+            lessonDate,
+            totalStudents: presentCount,
+            firstTimeStudents: Math.min(presentCount, (classIdx + semana) % 3),
+            theme: SAMPLE_THEMES[(classIdx + semana) % SAMPLE_THEMES.length],
+            teacher: SAMPLE_TEACHERS[classIdx % SAMPLE_TEACHERS.length],
+            photos: [],
+            createdAt: new Date().toISOString(),
+            updatedAt: new Date().toISOString()
+          });
+        }
       });
 
       state.enrollments = demoEnrollments;
       state.rollCallRecords = demoRollCalls;
+      state.archivedRollCalls = [];
       state.records = demoRecords;
 
       document.getElementById('btnLoadDemoData')?.classList.add('hidden');
       document.getElementById('btnClearDemoData')?.classList.remove('hidden');
 
       renderAll();
-      showToast('Modo Teste ativado! Todas as aulas, rankings e listas de chamada estão preenchidos (não afeta o Supabase).', 'success');
+      showToast('Modo Teste ativado! Os dados são fictícios e nada será gravado.', 'success');
     }
 
     async function clearDemoDataAndReloadReal() {
       state.isDemoMode = false;
+      initSupabaseClient();
+      document.getElementById('demoBanner').classList.add('hidden');
       document.getElementById('btnClearDemoData')?.classList.add('hidden');
       document.getElementById('btnLoadDemoData')?.classList.remove('hidden');
 
@@ -1391,17 +1541,17 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
     function readLocalSchedule() {
       try {
         const raw = localStorage.getItem(STORAGE_KEYS.customSchedule);
-        if (!raw) return [...FJU_SCHEDULE];
+        if (!raw) return FJU_SCHEDULE.map(c => ({ ...c }));
         const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) && parsed.length > 0 ? parsed : [...FJU_SCHEDULE];
+        return Array.isArray(parsed) && parsed.length > 0 ? parsed : FJU_SCHEDULE.map(c => ({ ...c }));
       } catch (_) {
-        return [...FJU_SCHEDULE];
+        return FJU_SCHEDULE.map(c => ({ ...c }));
       }
     }
 
     function writeLocalSchedule(list) {
       try {
-        localStorage.setItem(STORAGE_KEYS.customSchedule, JSON.stringify(list));
+        salvarLocal(STORAGE_KEYS.customSchedule, list);
       } catch (_) {
         // Ignora erro de quota
       }
@@ -1440,7 +1590,7 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
       }
     }
 
-    async function addClassToSchedule({ day, name, time }) {
+    async function addClassToSchedule({ day, name, time, ...periodo }) {
       const slug = name
         .toLowerCase()
         .normalize('NFD')
@@ -1451,59 +1601,50 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
         id: `${day.toLowerCase()}-${Date.now()}-${slug || 'aula'}`,
         day,
         time: time.trim(),
-        name: name.trim()
+        name: name.trim(),
+        ...periodo
       };
+
+      if (temBanco() && !(await gravar(
+        state.supabaseClient.from('grade_aulas').insert(aulaParaBanco(newClass)),
+        'Não foi possível criar a aula. Tente novamente.'
+      ))) return null;
 
       state.schedule.push(newClass);
       writeLocalSchedule(state.schedule);
-
-      if (state.isSupabaseConnected && state.supabaseClient) {
-        try {
-          const { error } = await state.supabaseClient
-            .from('grade_aulas')
-            .insert(newClass);
-          if (error) throw error;
-        } catch (err) {
-          console.error('Erro ao salvar nova aula no Supabase:', err);
-          showToast('Aula salva localmente; verifique a tabela grade_aulas no Supabase.', 'error');
-        }
-      }
       return newClass;
     }
 
-    /**
-     * Salva duração e/ou início do período de uma aula. Fica na grade (Supabase),
-     * porque as conquistas são calculadas no celular de cada aluno.
-     */
-    async function updateClassPeriod(classId, changes) {
+    const COLUNAS_AULA = {
+      id: 'id', day: 'day', time: 'time', name: 'name',
+      duracaoMeses: 'duracao_meses', duracaoSemanas: 'duracao_semanas', periodoInicio: 'periodo_inicio'
+    };
+    const aulaParaBanco = (dados) =>
+      Object.fromEntries(Object.entries(dados).map(([campo, valor]) => [COLUNAS_AULA[campo], valor]));
+
+    /** Código do seletor ("s8", "m3") para os campos da aula. */
+    function camposDuracao(codigo) {
+      const n = Number(codigo.slice(1));
+      return codigo[0] === 's' ? { duracaoSemanas: n, duracaoMeses: null } : { duracaoSemanas: null, duracaoMeses: n };
+    }
+
+    function opcoesDuracao(atual) {
+      return [...new Set([...Conquistas.DURACOES, atual])].map(d =>
+        `<option value="${d}" ${d === atual ? 'selected' : ''}>${Conquistas.nomeDuracao(d)}</option>`
+      ).join('');
+    }
+
+    /** Salva mudanças de uma aula na grade. Fica no banco porque as conquistas são calculadas no celular do aluno. */
+    async function updateClass(classId, changes) {
       const cls = state.schedule.find(c => c.id === classId);
       if (!cls) return false;
-
-      if (!state.isDemoMode && state.isSupabaseConnected && state.supabaseClient) {
-        const row = {};
-        if ('duracaoMeses' in changes) row.duracao_meses = changes.duracaoMeses;
-        if ('duracaoSemanas' in changes) row.duracao_semanas = changes.duracaoSemanas;
-        if ('periodoInicio' in changes) row.periodo_inicio = changes.periodoInicio;
-        try {
-          const { data, error } = await state.supabaseClient
-            .from('grade_aulas')
-            .update(row)
-            .eq('id', classId)
-            .select('id');
-          if (error) throw error;
-          if (!data || data.length === 0) throw new Error('Nenhuma aula atualizada');
-        } catch (err) {
-          console.error('Erro ao salvar período da aula no Supabase:', err);
-          const semColuna = err.code === 'PGRST204' || err.code === '42703';
-          showToast(semColuna
-            ? 'Falta atualizar o banco: rode o Script SQL da Configuração do Supabase.'
-            : 'Não foi possível salvar o período da aula. Tente novamente.', 'error');
-          return false;
-        }
-      }
+      if (temBanco() && !(await gravar(
+        state.supabaseClient.from('grade_aulas').update(aulaParaBanco(changes)).eq('id', classId).select('id').single(),
+        'Não foi possível salvar a aula. Tente novamente.'
+      ))) return false;
 
       Object.assign(cls, changes);
-      if (!state.isDemoMode) writeLocalSchedule(state.schedule);
+      writeLocalSchedule(state.schedule);
       return true;
     }
 
@@ -1570,7 +1711,7 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
         text.textContent = 'Supabase Conectado';
       } else {
         dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400';
-        text.textContent = 'Modo Local (Offline)';
+        text.textContent = state.isDemoMode ? 'Modo de teste' : 'Modo Local (Offline)';
       }
     }
 
@@ -1604,7 +1745,7 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
 
     function writeLocalRecords(list) {
       try {
-        localStorage.setItem(STORAGE_KEYS.localRecords, JSON.stringify(list));
+        salvarLocal(STORAGE_KEYS.localRecords, list);
       } catch (_) {
         // Ignora erro de quota
       }
@@ -1649,15 +1790,11 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
       if (!state.isSupabaseConnected || !state.supabaseClient) return;
 
       try {
-        const { data, error } = await state.supabaseClient
-          .from('frequencia_aulas')
-          .select('*')
-          .order('lesson_date', { ascending: false });
-
+        const { data, error } = await fetchAllRows('frequencia_aulas');
         if (error) throw error;
 
         if (Array.isArray(data)) {
-          state.records = data.map(mapDbRowToRecord);
+          state.records = data.map(mapDbRowToRecord).sort((a, b) => b.lessonDate.localeCompare(a.lessonDate));
           writeLocalRecords(state.records);
         }
       } catch (err) {
@@ -1769,7 +1906,7 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
 
     /**
      * =====================================================================
-     * 6B. MATRÍCULAS DE ALUNOS, CHECK-IN (10 MIN) & LISTA DE CHAMADA
+     * 6B. MATRÍCULAS DE ALUNOS, LISTA DE CHAMADA & PERÍODOS ARQUIVADOS
      * =====================================================================
      */
     function loadStudentProfile() {
@@ -1797,7 +1934,7 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
         tribe: String(tribe || '').trim()
       };
       try {
-        localStorage.setItem(STORAGE_KEYS.studentProfile, JSON.stringify(state.studentProfile));
+        salvarLocal(STORAGE_KEYS.studentProfile, state.studentProfile);
       } catch (_) {
         // Ignora erro
       }
@@ -1806,23 +1943,22 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
     async function fetchEnrollmentsAndRollCall() {
       try {
         const localEnr = JSON.parse(localStorage.getItem(STORAGE_KEYS.localEnrollments) || '[]');
-        const localSess = JSON.parse(localStorage.getItem(STORAGE_KEYS.localCheckinSessions) || '[]');
+        const localArq = JSON.parse(localStorage.getItem(STORAGE_KEYS.localArchived) || '[]');
         const localRoll = JSON.parse(localStorage.getItem(STORAGE_KEYS.localRollCall) || '[]');
         state.enrollments = Array.isArray(localEnr) ? localEnr : [];
-        state.checkinSessions = Array.isArray(localSess) ? localSess : [];
+        state.archivedRollCalls = Array.isArray(localArq) ? localArq : [];
         state.rollCallRecords = Array.isArray(localRoll) ? localRoll : [];
       } catch (_) {
         state.enrollments = [];
-        state.checkinSessions = [];
+        state.archivedRollCalls = [];
         state.rollCallRecords = [];
       }
 
       if (!state.isSupabaseConnected || !state.supabaseClient) return;
 
       try {
-        const [enrRes, sessRes, rollRes] = await Promise.all([
+        const [enrRes, rollRes] = await Promise.all([
           fetchAllRows('alunos_aulas'),
-          state.supabaseClient.from('checkin_sessoes').select('*'),
           fetchAllRows('chamada_presencas')
         ]);
 
@@ -1835,21 +1971,11 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
             tribe: r.tribe || '',
             createdAt: r.created_at
           }));
-          localStorage.setItem(STORAGE_KEYS.localEnrollments, JSON.stringify(state.enrollments));
-        }
-
-        if (!sessRes.error && Array.isArray(sessRes.data)) {
-          state.checkinSessions = sessRes.data.map(r => ({
-            id: r.id,
-            classId: r.class_id,
-            lessonDate: String(r.lesson_date || '').slice(0, 10),
-            expiresAt: r.expires_at
-          }));
-          localStorage.setItem(STORAGE_KEYS.localCheckinSessions, JSON.stringify(state.checkinSessions));
+          salvarLocal(STORAGE_KEYS.localEnrollments, state.enrollments);
         }
 
         if (!rollRes.error && Array.isArray(rollRes.data)) {
-          state.rollCallRecords = rollRes.data.map(r => ({
+          const todas = rollRes.data.map(r => ({
             id: r.id,
             classId: r.class_id,
             lessonDate: String(r.lesson_date || '').slice(0, 10),
@@ -1857,127 +1983,64 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
             studentName: r.student_name,
             whatsapp: r.whatsapp,
             present: Boolean(r.present),
-            source: r.source || 'professor'
+            source: r.source || 'professor',
+            arquivadoEm: r.arquivado_em || null,
+            arquivoInicio: r.arquivo_inicio || null,
+            arquivoFim: r.arquivo_fim || null
           }));
-          localStorage.setItem(STORAGE_KEYS.localRollCall, JSON.stringify(state.rollCallRecords));
+          state.rollCallRecords = todas.filter(r => !r.arquivadoEm);
+          state.archivedRollCalls = todas.filter(r => r.arquivadoEm);
+          salvarLocal(STORAGE_KEYS.localArchived, state.archivedRollCalls);
+          salvarLocal(STORAGE_KEYS.localRollCall, state.rollCallRecords);
         }
       } catch (err) {
         console.error('Erro ao buscar matrículas/chamada no Supabase:', err);
       }
     }
 
+    /** Cadastra o aluno na aula. Devolve null se o banco recusar. */
     async function enrollStudentInClass(classId, studentName, whatsapp, tribe) {
       const cleanDigits = normalizeWhatsappDigits(whatsapp);
       const existing = state.enrollments.find(
         e => e.classId === classId && normalizeWhatsappDigits(e.whatsapp) === cleanDigits
       );
-      if (existing) {
-        existing.studentName = studentName.trim();
-        existing.whatsapp = formatWhatsappMask(whatsapp);
-        existing.tribe = String(tribe || '').trim();
-        localStorage.setItem(STORAGE_KEYS.localEnrollments, JSON.stringify(state.enrollments));
-        if (state.isSupabaseConnected && state.supabaseClient) {
-          try {
-            await state.supabaseClient.from('alunos_aulas').upsert({
-              id: existing.id,
-              class_id: existing.classId,
-              student_name: existing.studentName,
-              whatsapp: existing.whatsapp,
-              tribe: existing.tribe
-            }, { onConflict: 'id' });
-          } catch (err) {
-            console.error('Erro ao atualizar matrícula no Supabase:', err);
-          }
-        }
-        return existing;
-      }
-
+      const idBase = `enr-${classId}-${cleanDigits || Date.now()}`;
+      // O id guarda o número antigo de quem trocou de WhatsApp: não pode ser reaproveitado por outra pessoa
+      const idLivre = state.enrollments.some(e => e.id === idBase) ? `${idBase}-${Date.now()}` : idBase;
       const enrollment = {
-        id: `enr-${classId}-${cleanDigits || Date.now()}`,
+        id: existing ? existing.id : idLivre,
         classId,
         studentName: studentName.trim(),
         whatsapp: formatWhatsappMask(whatsapp),
         tribe: String(tribe || '').trim(),
-        createdAt: new Date().toISOString()
+        createdAt: existing ? existing.createdAt : new Date().toISOString()
       };
 
-      state.enrollments.push(enrollment);
-      localStorage.setItem(STORAGE_KEYS.localEnrollments, JSON.stringify(state.enrollments));
+      if (temBanco() && !(await gravar(
+        state.supabaseClient.from('alunos_aulas').upsert({
+          id: enrollment.id,
+          class_id: enrollment.classId,
+          student_name: enrollment.studentName,
+          whatsapp: enrollment.whatsapp,
+          tribe: enrollment.tribe
+        }, { onConflict: 'id' }),
+        'O cadastro não foi salvo. Verifique a internet e tente de novo.'
+      ))) return null;
 
-      if (state.isSupabaseConnected && state.supabaseClient) {
-        try {
-          const { error } = await state.supabaseClient.from('alunos_aulas').upsert({
-            id: enrollment.id,
-            class_id: enrollment.classId,
-            student_name: enrollment.studentName,
-            whatsapp: enrollment.whatsapp,
-            tribe: enrollment.tribe
-          }, { onConflict: 'id' });
-          if (error) throw error;
-        } catch (err) {
-          console.error('Erro ao salvar matrícula no Supabase:', err);
-        }
-      }
+      state.enrollments = [...state.enrollments.filter(e => e.id !== enrollment.id), enrollment];
+      salvarLocal(STORAGE_KEYS.localEnrollments, state.enrollments);
       return enrollment;
     }
 
     async function unenrollStudentFromClass(enrollmentId) {
       state.enrollments = state.enrollments.filter(e => e.id !== enrollmentId);
-      localStorage.setItem(STORAGE_KEYS.localEnrollments, JSON.stringify(state.enrollments));
+      salvarLocal(STORAGE_KEYS.localEnrollments, state.enrollments);
 
       if (state.isSupabaseConnected && state.supabaseClient) {
         try {
           await state.supabaseClient.from('alunos_aulas').delete().eq('id', enrollmentId);
         } catch (err) {
           console.error('Erro ao cancelar matrícula no Supabase:', err);
-        }
-      }
-    }
-
-    function getActiveCheckinSession(classId, lessonDate) {
-      const sessionId = `${classId}_${lessonDate}`;
-      const sess = state.checkinSessions.find(s => s.id === sessionId);
-      if (!sess) return null;
-      const expiresMs = new Date(sess.expiresAt).getTime();
-      if (Number.isNaN(expiresMs) || expiresMs <= Date.now()) return null;
-      return sess;
-    }
-
-    async function openCheckinWindowFor10Min(classId, lessonDate) {
-      const sessionId = `${classId}_${lessonDate}`;
-      const expiresAt = new Date(Date.now() + 10 * 60 * 1000).toISOString();
-      const sessionObj = { id: sessionId, classId, lessonDate, expiresAt };
-
-      const idx = state.checkinSessions.findIndex(s => s.id === sessionId);
-      if (idx >= 0) state.checkinSessions[idx] = sessionObj;
-      else state.checkinSessions.push(sessionObj);
-      localStorage.setItem(STORAGE_KEYS.localCheckinSessions, JSON.stringify(state.checkinSessions));
-
-      if (state.isSupabaseConnected && state.supabaseClient) {
-        try {
-          await state.supabaseClient.from('checkin_sessoes').upsert({
-            id: sessionId,
-            class_id: classId,
-            lesson_date: lessonDate,
-            expires_at: expiresAt
-          }, { onConflict: 'id' });
-        } catch (err) {
-          console.error('Erro ao abrir check-in no Supabase:', err);
-        }
-      }
-      return sessionObj;
-    }
-
-    async function closeCheckinWindowNow(classId, lessonDate) {
-      const sessionId = `${classId}_${lessonDate}`;
-      state.checkinSessions = state.checkinSessions.filter(s => s.id !== sessionId);
-      localStorage.setItem(STORAGE_KEYS.localCheckinSessions, JSON.stringify(state.checkinSessions));
-
-      if (state.isSupabaseConnected && state.supabaseClient) {
-        try {
-          await state.supabaseClient.from('checkin_sessoes').delete().eq('id', sessionId);
-        } catch (_) {
-          // Ignora
         }
       }
     }
@@ -1994,29 +2057,30 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
         present: Boolean(present),
         source
       };
+      const estavaArquivada = state.archivedRollCalls.some(r => r.id === recId);
 
-      const idx = state.rollCallRecords.findIndex(r => r.id === recId);
-      if (idx >= 0) state.rollCallRecords[idx] = entry;
-      else state.rollCallRecords.push(entry);
-      localStorage.setItem(STORAGE_KEYS.localRollCall, JSON.stringify(state.rollCallRecords));
+      if (temBanco() && !(await gravar(
+        state.supabaseClient.from('chamada_presencas').upsert({
+          id: entry.id,
+          class_id: entry.classId,
+          lesson_date: entry.lessonDate,
+          enrollment_id: entry.enrollmentId,
+          student_name: entry.studentName,
+          whatsapp: entry.whatsapp,
+          present: entry.present,
+          source: entry.source,
+          updated_at: new Date().toISOString(),
+          // Mesma aula e mesmo dia de um período arquivado: a presença volta para o período atual
+          ...(estavaArquivada ? { arquivado_em: null, arquivo_inicio: null, arquivo_fim: null } : {})
+        }, { onConflict: 'id' }),
+        'A presença não foi salva. Verifique a internet e tente de novo.'
+      ))) return false;
 
-      if (state.isSupabaseConnected && state.supabaseClient) {
-        try {
-          await state.supabaseClient.from('chamada_presencas').upsert({
-            id: entry.id,
-            class_id: entry.classId,
-            lesson_date: entry.lessonDate,
-            enrollment_id: entry.enrollmentId,
-            student_name: entry.studentName,
-            whatsapp: entry.whatsapp,
-            present: entry.present,
-            source: entry.source,
-            updated_at: new Date().toISOString()
-          }, { onConflict: 'id' });
-        } catch (err) {
-          console.error('Erro ao salvar presença na lista de chamada:', err);
-        }
-      }
+      state.rollCallRecords = [...state.rollCallRecords.filter(r => r.id !== recId), entry];
+      state.archivedRollCalls = state.archivedRollCalls.filter(r => r.id !== recId);
+      salvarLocal(STORAGE_KEYS.localRollCall, state.rollCallRecords);
+      salvarLocal(STORAGE_KEYS.localArchived, state.archivedRollCalls);
+      return true;
     }
 
     function loadExportedWeeks() {
@@ -2031,31 +2095,130 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
     function markWeekAsExported(sundayISO) {
       state.exportedWeeks[sundayISO] = new Date().toISOString();
       try {
-        localStorage.setItem(STORAGE_KEYS.exportedWeeks, JSON.stringify(state.exportedWeeks));
+        salvarLocal(STORAGE_KEYS.exportedWeeks, state.exportedWeeks);
       } catch (_) {
         // Ignora erro
       }
     }
 
-    async function resetClassCycle(classId) {
-      // Remove registros de presença desta aula no período atual
-      const toDelete = state.rollCallRecords.filter(r => r.classId === classId);
-      state.rollCallRecords = state.rollCallRecords.filter(r => r.classId !== classId);
-      localStorage.setItem(STORAGE_KEYS.localRollCall, JSON.stringify(state.rollCallRecords));
-
-      if (state.isSupabaseConnected && state.supabaseClient && toDelete.length > 0) {
-        try {
-          await state.supabaseClient
-            .from('chamada_presencas')
-            .delete()
-            .eq('class_id', classId);
-        } catch (err) {
-          console.error('Erro ao limpar presenças da aula no Supabase:', err);
-        }
-      }
-
+    /** Guarda as presenças do período atual e deixa a aula pronta para começar outro. Nada é apagado. */
+    async function archiveClassPeriod(classId) {
       const cls = state.schedule.find(c => c.id === classId);
-      return cls?.periodoInicio ? updateClassPeriod(classId, { periodoInicio: null }) : true;
+      const presencas = state.rollCallRecords.filter(r => r.classId === classId);
+      if (!cls || presencas.length === 0) {
+        showToast('Esta aula ainda não tem presenças para arquivar.', 'info');
+        return false;
+      }
+      const periodo = Conquistas.periodoDaAula(cls);
+      const hoje = getTodayISOInTZ();
+      const arquivo = {
+        arquivadoEm: new Date().toISOString(),
+        arquivoInicio: periodo.inicio,
+        arquivoFim: hoje < periodo.fim ? hoje : periodo.fim
+      };
+
+      if (temBanco() && !(await gravar(
+        state.supabaseClient.from('chamada_presencas')
+          .update({ arquivado_em: arquivo.arquivadoEm, arquivo_inicio: arquivo.arquivoInicio, arquivo_fim: arquivo.arquivoFim })
+          .eq('class_id', classId)
+          .is('arquivado_em', null),
+        'Não foi possível arquivar o período. Nada foi alterado.'
+      ))) return false;
+
+      state.rollCallRecords = state.rollCallRecords.filter(r => r.classId !== classId);
+      state.archivedRollCalls.push(...presencas.map(r => ({ ...r, ...arquivo })));
+      salvarLocal(STORAGE_KEYS.localRollCall, state.rollCallRecords);
+      salvarLocal(STORAGE_KEYS.localArchived, state.archivedRollCalls);
+      return cls.periodoInicio ? updateClass(classId, { periodoInicio: null }) : true;
+    }
+
+    async function restoreArchivedPeriod({ classId, arquivadoEm, inicio }) {
+      const doPeriodo = (r) => r.classId === classId && r.arquivadoEm === arquivadoEm;
+      if (temBanco() && !(await gravar(
+        state.supabaseClient.from('chamada_presencas')
+          .update({ arquivado_em: null, arquivo_inicio: null, arquivo_fim: null })
+          .eq('class_id', classId)
+          .eq('arquivado_em', arquivadoEm),
+        'Não foi possível restaurar o período. Nada foi alterado.'
+      ))) return false;
+
+      state.rollCallRecords.push(...state.archivedRollCalls.filter(doPeriodo)
+        .map(({ arquivadoEm: _a, arquivoInicio: _i, arquivoFim: _f, ...r }) => r));
+      state.archivedRollCalls = state.archivedRollCalls.filter(r => !doPeriodo(r));
+      salvarLocal(STORAGE_KEYS.localRollCall, state.rollCallRecords);
+      salvarLocal(STORAGE_KEYS.localArchived, state.archivedRollCalls);
+      return state.schedule.some(c => c.id === classId) ? updateClass(classId, { periodoInicio: inicio }) : true;
+    }
+
+    function renderArchives() {
+      const lista = document.getElementById('archivesList');
+      const periodos = new Map();
+      state.archivedRollCalls.forEach((r) => {
+        const chave = `${r.classId}|${r.arquivadoEm}`;
+        if (!periodos.has(chave)) {
+          periodos.set(chave, { classId: r.classId, arquivadoEm: r.arquivadoEm, inicio: r.arquivoInicio, fim: r.arquivoFim, presencas: 0, alunos: new Set() });
+        }
+        const p = periodos.get(chave);
+        if (r.present) {
+          p.presencas += 1;
+          p.alunos.add(r.enrollmentId);
+        }
+      });
+
+      lista.innerHTML = periodos.size === 0
+        ? '<p class="p-5 text-sm text-slate-700">Nenhum período arquivado. Ao resetar uma aula, as presenças dela aparecem aqui.</p>'
+        : '';
+      [...periodos.values()].sort((a, b) => b.arquivadoEm.localeCompare(a.arquivadoEm)).forEach((p) => {
+        const cls = state.schedule.find(c => c.id === p.classId);
+        const nome = cls ? cls.name : 'Aula excluída da grade';
+        const dia = cls ? `${(DAYS_META.find(d => d.code === cls.day) || DAYS_META[0]).name}, ${formatClassTime(cls.time)}` : '';
+        const item = document.createElement('div');
+        item.className = 'p-4 flex flex-wrap items-center justify-between gap-3';
+        item.innerHTML = `
+          <div class="min-w-0">
+            <p class="text-sm font-extrabold text-fjuNavy">${escapeHTML(nome)}</p>
+            <p class="text-xs text-slate-600">${escapeHTML(dia)}</p>
+            <p class="text-xs text-slate-700 mt-1">${formatDateBR(p.inicio)} a ${formatDateBR(p.fim)} • ${p.alunos.size} aluno(s) • ${p.presencas} presença(s)</p>
+          </div>
+          <button type="button" class="px-3 py-2 rounded-lg text-xs font-bold bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 cursor-pointer">Restaurar</button>`;
+        item.querySelector('button').addEventListener('click', () => openConfirm({
+          title: 'Restaurar período',
+          message: `As presenças de "${nome}" voltam para o período atual e se somam às que já existem.`,
+          onConfirm: async () => {
+            const ok = await restoreArchivedPeriod(p);
+            renderArchives();
+            renderAll();
+            if (ok) showToast(`Período de "${nome}" restaurado.`, 'success');
+          }
+        }));
+        lista.appendChild(item);
+      });
+    }
+
+    /** Alunos que faltaram às 2 últimas aulas (ou mais). Só conta dia em que houve chamada. */
+    function getStudentsAtRisk() {
+      const hoje = getTodayISOInTZ();
+      const datasPorAula = new Map();
+      const presentes = new Set();
+      state.rollCallRecords.forEach((r) => {
+        if (!r.present || r.lessonDate > hoje) return;
+        presentes.add(`${r.enrollmentId}|${r.lessonDate}`);
+        if (!datasPorAula.has(r.classId)) datasPorAula.set(r.classId, new Set());
+        datasPorAula.get(r.classId).add(r.lessonDate);
+      });
+
+      return state.enrollments.map((enr) => {
+        const cls = state.schedule.find(c => c.id === enr.classId);
+        if (!cls) return null;
+        const desde = [Conquistas.periodoDaAula(cls).inicio, String(enr.createdAt || '').slice(0, 10)].sort().pop();
+        const datas = [...(datasPorAula.get(cls.id) || [])]
+          .filter(d => d >= desde && (d !== hoje || presentes.has(`${enr.id}|${d}`)))
+          .sort()
+          .reverse();
+        const ultima = datas.findIndex(d => presentes.has(`${enr.id}|${d}`));
+        return { enr, cls, faltas: ultima === -1 ? datas.length : ultima, ultimaPresenca: ultima === -1 ? null : datas[ultima] };
+      }).filter(x => x && x.faltas >= 2)
+        .sort((a, b) => b.faltas - a.faltas || a.enr.studentName.localeCompare(b.enr.studentName));
     }
 
     function showToast(message, type = 'info') {
@@ -2397,8 +2560,8 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
               <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 border border-blue-200">
                 ${escapeHTML(formatClassTime(cls.time))}
               </span>
-              <div class="flex items-center gap-1.5">
-                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 border border-blue-200" title="Alunos inscritos na lista de chamada">
+              <div class="flex flex-wrap items-center justify-end gap-1.5">
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap bg-blue-100 text-blue-800 border border-blue-200" title="Alunos inscritos na lista de chamada">
                   👥 ${enrolledForClass}
                 </span>
                 ${
@@ -2408,7 +2571,15 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
                 }
                 ${
                   state.userRole === 'admin'
-                    ? `<button
+                    ? `<span class="inline-flex gap-1.5"><button
+                        type="button"
+                        class="btn-edit-class p-1.5 rounded-lg bg-blue-50 hover:bg-fjuBlue text-blue-700 hover:text-white border border-blue-200 transition cursor-pointer"
+                        title="Editar nome, dia e horário"
+                        aria-label="Editar aula"
+                      >
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m13 7 4 4"/></svg>
+                      </button>
+                      <button
                         type="button"
                         class="btn-delete-class p-1.5 rounded-lg bg-rose-50 hover:bg-fjuRed text-rose-700 hover:text-white border border-rose-200 transition cursor-pointer"
                         title="Excluir esta aula da grade"
@@ -2420,7 +2591,7 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
                           <path d="M14 11v6"></path>
                           <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
                         </svg>
-                      </button>`
+                      </button></span>`
                     : ''
                 }
               </div>
@@ -2437,9 +2608,7 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
                         id="duracao-${escapeHTML(cls.id)}"
                         class="select-duracao rounded-lg bg-white border border-blue-300 px-2.5 py-1.5 text-xs font-bold text-fjuNavy cursor-pointer"
                       >
-                        ${[...new Set([...Conquistas.DURACOES, periodo.duracao])].map(d =>
-                          `<option value="${d}" ${d === periodo.duracao ? 'selected' : ''}>${Conquistas.nomeDuracao(d)}</option>`
-                        ).join('')}
+                        ${opcoesDuracao(periodo.duracao)}
                       </select>
                     </div>
                     <p class="text-xs text-slate-700">
@@ -2453,14 +2622,14 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
                         <button
                           type="button"
                           class="btn-start-cycle px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-emerald-700 hover:bg-emerald-600 text-white transition cursor-pointer"
-                          title="Iniciar o período desta aula hoje"
+                          title="Escolher a data de início desta aula"
                         >
                           ▶ Start
                         </button>
                         <button
                           type="button"
                           class="btn-reset-cycle px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-amber-700 hover:bg-amber-600 text-white transition cursor-pointer"
-                          title="Resetar período e presenças desta aula"
+                          title="Arquivar o período atual e recomeçar"
                         >
                           ↺ Resetar
                         </button>
@@ -2509,15 +2678,7 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
           if (startBtn) {
             startBtn.addEventListener('click', (e) => {
               e.stopPropagation();
-              openConfirm({
-                title: 'Iniciar Período',
-                message: `Iniciar hoje o período de "${cls.name}"? As conquistas dos alunos passam a contar só as aulas a partir de ${formatDateBR(getTodayISOInTZ())}.`,
-                onConfirm: async () => {
-                  const ok = await updateClassPeriod(cls.id, { periodoInicio: getTodayISOInTZ() });
-                  renderAll();
-                  if (ok) showToast(`Período da aula "${cls.name}" iniciado!`, 'success');
-                }
-              });
+              openStartModal(cls);
             });
           }
 
@@ -2525,13 +2686,8 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
           card.querySelector('.area-periodo').addEventListener('click', (e) => e.stopPropagation());
           card.querySelector('.select-duracao').addEventListener('change', async (e) => {
             const duracao = e.target.value;
-            const n = Number(duracao.slice(1));
-            const emSemanas = duracao[0] === 's';
             e.target.disabled = true;
-            const ok = await updateClassPeriod(cls.id, {
-              duracaoSemanas: emSemanas ? n : null,
-              duracaoMeses: emSemanas ? null : n
-            });
+            const ok = await updateClass(cls.id, camposDuracao(duracao));
             renderAll();
             if (ok) showToast(`Duração de "${cls.name}": ${Conquistas.nomeDuracao(duracao)}. Conquistas ajustadas!`, 'success');
           });
@@ -2542,15 +2698,20 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
               e.stopPropagation();
               openConfirm({
                 title: 'Resetar Aula',
-                message: `Tem certeza que deseja realmente resetar a aula "${cls.name}"? Isso irá encerrar o período atual e zerar as presenças registradas dessa aula.`,
+                message: `As presenças de "${cls.name}" vão para Períodos arquivados e a contagem recomeça do zero. Nada é apagado, e dá para restaurar depois.`,
                 onConfirm: async () => {
-                  const ok = await resetClassCycle(cls.id);
+                  const ok = await archiveClassPeriod(cls.id);
                   renderAll();
-                  if (ok) showToast(`Aula "${cls.name}" resetada com sucesso.`, 'info');
+                  if (ok) showToast(`Período de "${cls.name}" arquivado.`, 'success');
                 }
               });
             });
           }
+
+          card.querySelector('.btn-edit-class').addEventListener('click', (e) => {
+            e.stopPropagation();
+            openNewClassModal(cls);
+          });
 
           const delClassBtn = card.querySelector('.btn-delete-class');
           if (delClassBtn) {
@@ -2591,21 +2752,100 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
       }
     }
 
-    function openNewClassModal() {
-      const dayMeta = DAYS_META.find(d => d.code === state.selectedDayCode) || DAYS_META[0];
-      document.getElementById('newClassDayLabel').textContent = `Dia selecionado: ${dayMeta.name}`;
-      document.getElementById('inputNewClassName').value = '';
-      document.getElementById('inputNewClassTime').value = '';
-      const modal = document.getElementById('newClassModal');
+    /** Sem aula: cria. Com aula: edita. */
+    function openNewClassModal(cls = null) {
+      const $ = (id) => document.getElementById(id);
+      const periodo = cls ? Conquistas.periodoDaAula(cls) : { duracao: 'm3', inicio: getTodayISOInTZ() };
+      const minutos = cls ? parseTimeMinutes(cls.time) : null;
+
+      $('newClassDayLabel').textContent = cls ? 'Editar' : 'Nova';
+      $('newClassTitle').textContent = cls ? cls.name : 'Criar Nova Aula';
+      $('btnSaveClass').textContent = cls ? 'Salvar alterações' : 'Criar Aula';
+      $('editClassId').value = cls ? cls.id : '';
+      $('inputNewClassName').value = cls ? cls.name : '';
+      $('inputNewClassDay').innerHTML = DAYS_META.map(d => `<option value="${d.code}">${d.name}</option>`).join('');
+      $('inputNewClassDay').value = cls ? cls.day : state.selectedDayCode;
+      $('inputNewClassTime').value = minutos !== null && minutos < 1440
+        ? `${String(Math.floor(minutos / 60)).padStart(2, '0')}:${String(minutos % 60).padStart(2, '0')}`
+        : '';
+      $('inputNewClassDuration').innerHTML = opcoesDuracao(periodo.duracao);
+      $('inputNewClassStart').value = periodo.inicio;
+
+      const modal = $('newClassModal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
-      setTimeout(() => document.getElementById('inputNewClassName').focus(), 50);
+      setTimeout(() => $('inputNewClassName').focus(), 50);
+    }
+
+    function toggleModal(id, abrir) {
+      const modal = document.getElementById(id);
+      modal.classList.toggle('hidden', !abrir);
+      modal.classList.toggle('flex', abrir);
+    }
+
+    function openStartModal(cls) {
+      document.getElementById('startModalSub').textContent = cls.name;
+      document.getElementById('startClassId').value = cls.id;
+      document.getElementById('inputStartDate').value = getTodayISOInTZ();
+      toggleModal('startModal', true);
     }
 
     function closeNewClassModal() {
       const modal = document.getElementById('newClassModal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
+    }
+
+    /** Oito semanas terminando na semana escolhida no topo. */
+    function renderWeeklyChart() {
+      const semanas = Array.from({ length: 8 }, (_, i) => {
+        const domingo = addDaysISO(state.currentWeekSundayStr, (i - 7) * 7);
+        const recs = getRecordsForWeek(domingo);
+        return {
+          domingo,
+          aulas: recs.length,
+          total: recs.reduce((t, r) => t + r.totalStudents, 0),
+          novos: recs.reduce((t, r) => t + r.firstTimeStudents, 0)
+        };
+      });
+      const maior = Math.max(1, ...semanas.map(w => w.total));
+      document.getElementById('weeklyChart').innerHTML = semanas.map((w) => {
+        const resumo = w.aulas === 0
+          ? 'Nenhuma aula lançada'
+          : `${w.total} presenças, ${w.novos} pela 1ª vez, em ${w.aulas} aula(s)`;
+        return `
+          <li tabindex="0" aria-label="Semana de ${formatDateBR(w.domingo)}: ${resumo}" ${w.domingo === state.currentWeekSundayStr ? 'class="atual"' : ''}>
+            <span class="valor">${w.aulas === 0 ? '—' : w.total}</span>
+            <span class="trilho"><i style="height:${(w.total / maior) * 100}%"></i></span>
+            <span class="data">${formatDateBR(w.domingo).slice(0, 5)}</span>
+            <span class="dica" aria-hidden="true">${resumo}</span>
+          </li>`;
+      }).join('');
+    }
+
+    function renderStudentsAtRisk() {
+      const lista = getStudentsAtRisk();
+      document.getElementById('riskBadge').textContent = lista.length;
+      document.getElementById('riskList').innerHTML = lista.length === 0
+        ? '<li class="px-4 py-4 text-sm text-slate-700">Ninguém em risco, pelas chamadas feitas até agora.</li>'
+        : lista.map(({ enr, cls, faltas, ultimaPresenca }) => {
+          const digits = normalizeWhatsappDigits(enr.whatsapp);
+          const texto = `Oi, ${enr.studentName.split(' ')[0]}! Sentimos sua falta na aula de ${cls.name} da Central FJU. Está tudo bem? Esperamos você na próxima!`;
+          return `
+            <li class="px-4 py-3 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <p class="text-sm font-bold text-fjuNavy">${escapeHTML(enr.studentName)}</p>
+                <p class="text-xs text-slate-600">${escapeHTML(cls.name)} • ${faltas} faltas seguidas • ${ultimaPresenca ? `veio em ${formatDateBR(ultimaPresenca)}` : 'ainda não veio'}</p>
+              </div>
+              <a
+                href="https://wa.me/55${digits}?text=${encodeURIComponent(texto)}"
+                target="_blank"
+                rel="noopener"
+                class="shrink-0 px-3 py-2 rounded-lg text-xs font-extrabold bg-emerald-700 hover:bg-emerald-600 text-white"
+                aria-label="Chamar ${escapeHTML(enr.studentName)} no WhatsApp"
+              >WhatsApp</a>
+            </li>`;
+        }).join('');
     }
 
     function renderDashboardAndRanking() {
@@ -2635,6 +2875,14 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
         ? `${topRec.totalStudents} alunos (${topRec.firstTimeStudents} 1ª vez)`
         : 'Nenhum lançamento ainda';
 
+      const pessoas = new Set(state.enrollments.map(e => normalizeWhatsappDigits(e.whatsapp) || e.studentName.toLowerCase()));
+      const cadastradosPorAula = new Map();
+      state.enrollments.forEach(e => cadastradosPorAula.set(e.classId, (cadastradosPorAula.get(e.classId) || 0) + 1));
+      document.getElementById('kpiEnrolledStudents').textContent = pessoas.size;
+      document.getElementById('kpiEnrollments').textContent = `${state.enrollments.length} matrícula(s) nas aulas`;
+      renderWeeklyChart();
+      renderStudentsAtRisk();
+
       const tbody = document.getElementById('rankingTableBody');
       tbody.innerHTML = '';
 
@@ -2645,6 +2893,7 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
       const rows = [
         ...sortedByStudents.map(rec => ({
           filled: true,
+          classId: rec.classId,
           className: rec.className,
           dayCode: rec.dayCode,
           time: rec.scheduledTime,
@@ -2654,6 +2903,7 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
         })),
         ...pendingClasses.map(cls => ({
           filled: false,
+          classId: cls.id,
           className: cls.name,
           dayCode: cls.day,
           time: cls.time,
@@ -2677,6 +2927,7 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
           <td class="py-3 px-4 font-bold text-fjuNavy">${escapeHTML(row.className)}</td>
           <td class="py-3 px-4 text-xs text-slate-600 whitespace-nowrap">${dayLabel} • ${escapeHTML(formatClassTime(row.time))}</td>
           <td class="py-3 px-4 text-xs text-slate-600">${escapeHTML(row.teacher)}</td>
+          <td class="py-3 px-4 text-right font-bold text-slate-700">${cadastradosPorAula.get(row.classId) || 0}</td>
           <td class="py-3 px-4 text-right font-black text-fjuNavy">${row.filled ? row.totalStudents : '—'}</td>
           <td class="py-3 px-4 text-right font-bold text-blue-700">${row.filled ? row.firstTimeStudents : '—'}</td>
           <td class="py-3 px-4 whitespace-nowrap">
@@ -2699,28 +2950,28 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
           'Rúben', 'Simeão', 'Levi', 'Benjamim', 'Efraim', 'Manassés'
         ];
         const tribeCounts = new Map();
-        ALL_TRIBES.forEach(t => tribeCounts.set(t, 0));
+        const SEM_TRIBO = 'Sem tribo';
+        [...ALL_TRIBES, SEM_TRIBO].forEach(t => tribeCounts.set(t, 0));
 
         let totalEnrolledWithTribe = 0;
         state.enrollments.forEach((enr) => {
-          const tName = (enr.tribe || '').trim();
-          if (!tName) return;
+          const tName = (enr.tribe || '').trim() || SEM_TRIBO;
           tribeCounts.set(tName, (tribeCounts.get(tName) || 0) + 1);
           totalEnrolledWithTribe += 1;
         });
 
-        tribesBadge.textContent = `${totalEnrolledWithTribe} aluno(s) vinculados`;
+        tribesBadge.textContent = `${totalEnrolledWithTribe} matrícula(s)`;
 
         const sortedTribes = Array.from(tribeCounts.entries())
           .map(([tribe, count]) => ({ tribe, count }))
-          .sort((a, b) => b.count - a.count || a.tribe.localeCompare(b.tribe));
+          .sort((a, b) => (a.tribe === SEM_TRIBO) - (b.tribe === SEM_TRIBO) || b.count - a.count || a.tribe.localeCompare(b.tribe));
 
         tribesTbody.innerHTML = '';
         sortedTribes.forEach((item, index) => {
           const pct = totalEnrolledWithTribe > 0
             ? Math.round((item.count / totalEnrolledWithTribe) * 100)
             : 0;
-          const posBadge = item.count > 0
+          const posBadge = item.count > 0 && item.tribe !== SEM_TRIBO
             ? (index === 0 ? '🥇 1º' : index === 1 ? '🥈 2º' : index === 2 ? '🥉 3º' : `${index + 1}º`)
             : '—';
 
@@ -2774,6 +3025,7 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
         delBtn.classList.add('hidden');
       }
 
+      document.getElementById('addStudentBox').open = false;
       renderRollCallInModal(cls.id, lessonDate, Boolean(existingRecord));
       validateStudentCounts();
       renderModalPhotos(lessonDate);
@@ -2783,11 +3035,48 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
       modal.classList.add('flex');
     }
 
+    function atualizarTotalPelaChamada(classId, lessonDate) {
+      document.getElementById('inputTotalStudents').value = state.rollCallRecords.filter(
+        r => r.classId === classId && r.lessonDate === lessonDate && r.present
+      ).length;
+      validateStudentCounts();
+    }
+
+    /** Professor cadastra na hora quem não usa o QR Code, já com a presença do dia. */
+    async function addStudentFromRollCall() {
+      const classId = document.getElementById('formClassId').value;
+      const lessonDate = document.getElementById('inputLessonDate').value;
+      const campos = ['addStudentName', 'addStudentWhatsapp', 'addStudentTribe'].map(id => document.getElementById(id));
+      const [name, whatsapp, tribe] = campos.map(c => c.value.trim());
+      const digits = normalizeWhatsappDigits(whatsapp);
+
+      if (!name || digits.length < 10 || !tribe || !lessonDate) {
+        showToast('Informe o nome, um WhatsApp com DDD e a tribo.', 'error');
+        return;
+      }
+      if (state.enrollments.some(e => e.classId === classId && normalizeWhatsappDigits(e.whatsapp) === digits)) {
+        showToast('Este WhatsApp já está na lista desta aula.', 'error');
+        return;
+      }
+
+      const botao = document.getElementById('btnAddStudentToClass');
+      botao.disabled = true;
+      const enrollment = await enrollStudentInClass(classId, name, whatsapp, tribe);
+      const ok = enrollment && await setStudentPresence({ classId, lessonDate, enrollment, present: true });
+      botao.disabled = false;
+      if (!enrollment) return;
+
+      campos.forEach(c => { c.value = ''; });
+      renderRollCallInModal(classId, lessonDate, true);
+      atualizarTotalPelaChamada(classId, lessonDate);
+      renderAll();
+      if (ok) showToast(`${name} entrou na aula com presença marcada.`, 'success');
+      document.getElementById('addStudentName').focus();
+    }
+
     function renderRollCallInModal(classId, lessonDate, hasExistingRecord) {
       const listContainer = document.getElementById('rollCallListContainer');
       const countLabel = document.getElementById('rollCallCountLabel');
-      const statusText = document.getElementById('checkinWindowStatusText');
-      const toggleBtn = document.getElementById('btnToggleCheckinWindow');
 
       const enrolledList = state.enrollments
         .filter(e => e.classId === classId)
@@ -2795,23 +3084,8 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
 
       countLabel.textContent = enrolledList.length;
 
-      // Atualiza estado visual do botão de 10 minutos
-      const activeSess = getActiveCheckinSession(classId, lessonDate);
-      if (activeSess) {
-        const remainingSec = Math.max(0, Math.floor((new Date(activeSess.expiresAt).getTime() - Date.now()) / 1000));
-        const mins = String(Math.floor(remainingSec / 60)).padStart(2, '0');
-        const secs = String(remainingSec % 60).padStart(2, '0');
-        statusText.innerHTML = `<span class="text-emerald-700 font-bold">🟢 Check-in aberto via QR Code! Fecha em ${mins}:${secs}</span>`;
-        toggleBtn.textContent = '⏹️ Encerrar Check-in Agora';
-        toggleBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold bg-fjuRed hover:bg-red-600 text-white shadow transition shrink-0 cursor-pointer';
-      } else {
-        statusText.textContent = 'Check-in via QR Code fechado. Marque manualmente ou libere por 10 min.';
-        toggleBtn.textContent = '⏱️ Liberar Check-in (10 min)';
-        toggleBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white shadow transition shrink-0 cursor-pointer';
-      }
-
       if (enrolledList.length === 0) {
-        listContainer.innerHTML = '<p class="p-3 text-xs text-slate-600">Nenhum aluno cadastrado nesta aula pelo QR Code ainda.</p>';
+        listContainer.innerHTML = '<p class="p-3 text-xs text-slate-600">Nenhum aluno cadastrado nesta aula ainda.</p>';
         return;
       }
 
@@ -2872,11 +3146,7 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
             source: 'professor'
           });
           renderRollCallInModal(classId, lessonDate, true);
-          const currentPresents = state.rollCallRecords.filter(
-            r => r.classId === classId && r.lessonDate === lessonDate && r.present
-          ).length;
-          document.getElementById('inputTotalStudents').value = currentPresents;
-          validateStudentCounts();
+          atualizarTotalPelaChamada(classId, lessonDate);
         });
 
         if (state.userRole === 'admin') {
@@ -3306,6 +3576,7 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
     function applyAccessRole(role) {
       state.userRole = role;
       state.studentView = null;
+      document.getElementById('btnOpenArchives').classList.toggle('hidden', role !== 'admin');
       document.getElementById('scheduleSection').classList.remove('hidden');
       const mainContent = document.getElementById('appMainContent');
       const weekSection = document.getElementById('adminWeekSection');
@@ -3375,6 +3646,14 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
       document.getElementById('inputStudentWhatsapp').value = state.studentProfile.whatsapp || '';
       document.getElementById('inputStudentTribe').value = state.studentProfile.tribe || '';
 
+      // Ao entrar numa aula, quem já se identificou não troca de pessoa por engano: isso é em Meus dados
+      const travar = Boolean(cls && state.studentProfile.whatsapp);
+      ['inputStudentName', 'inputStudentWhatsapp'].forEach((id) => {
+        const campo = document.getElementById(id);
+        campo.readOnly = travar;
+        campo.classList.toggle('bg-slate-100', travar);
+      });
+
       const modal = document.getElementById('studentEnrollModal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
@@ -3402,28 +3681,11 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
       modal.classList.remove('flex');
     }
 
-    /** Atualiza só o contador; repinta os cards apenas quando um check-in expira. */
-    function tickStudentCheckin() {
-      let expired = false;
-      document.querySelectorAll('[data-checkin-countdown]').forEach((el) => {
-        const sec = Math.floor((new Date(el.dataset.checkinCountdown).getTime() - Date.now()) / 1000);
-        if (sec <= 0) expired = true;
-        const safe = Math.max(0, sec);
-        el.textContent = `${String(Math.floor(safe / 60)).padStart(2, '0')}:${String(safe % 60).padStart(2, '0')}`;
-      });
-      if (expired) renderStudentPortal();
-    }
-
     /** Mostra os três cards do aluno e só o conteúdo do card escolhido. Devolve a área aberta. */
     function renderStudentCards(isIdentified, enrollments) {
       const view = !isIdentified
         ? 'disponiveis'
         : state.studentView || (enrollments.length > 0 ? 'aulas' : 'disponiveis');
-      const todayISO = getTodayISOInTZ();
-      const checkinOpen = enrollments.some(e =>
-        getActiveCheckinSession(e.classId, todayISO) &&
-        !state.rollCallRecords.some(r => r.enrollmentId === e.id && r.lessonDate === todayISO && r.present)
-      );
       const ganhas = Conquistas.contar(enrollments);
       const n = enrollments.length;
 
@@ -3432,16 +3694,13 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
       document.getElementById('studentAchievementsSection').classList.toggle('hidden', !isIdentified || view !== 'conquistas');
       document.getElementById('scheduleSection').classList.toggle('hidden', view !== 'disponiveis');
 
-      document.getElementById('cardAulasInfo').textContent = checkinOpen
-        ? 'Check-in aberto!'
-        : n === 0 ? 'Nenhuma ainda' : `${n} ${n === 1 ? 'aula' : 'aulas'}`;
+      document.getElementById('cardAulasInfo').textContent = n === 0 ? 'Nenhuma ainda' : `${n} ${n === 1 ? 'aula' : 'aulas'}`;
       document.getElementById('cardConquistasInfo').textContent =
         ganhas === 0 ? 'Ganhe a primeira' : `${ganhas} ${ganhas === 1 ? 'ganha' : 'ganhas'}`;
       document.getElementById('cardDisponiveisInfo').textContent = `${state.schedule.length} na semana`;
 
       document.querySelectorAll('[data-student-view]').forEach((btn) => {
         btn.setAttribute('aria-pressed', String(btn.dataset.studentView === view));
-        btn.classList.toggle('com-aviso', btn.dataset.studentView === 'aulas' && checkinOpen);
       });
       return view;
     }
@@ -3458,7 +3717,7 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
 
       if (name && digits) {
         greetingTitle.textContent = `Olá, ${name}!`;
-        greetingSub.textContent = `WhatsApp vinculado: ${whatsapp}${tribe ? ` • Tribo: ${tribe}` : ''}`;
+        greetingSub.textContent = `WhatsApp vinculado: ${whatsapp}${tribe && tribe !== 'Sem tribo' ? ` • Tribo: ${tribe}` : ''}`;
       } else {
         greetingTitle.textContent = 'Bem-vindo(a) à Central FJU!';
         greetingSub.textContent = 'Cadastre-se nas aulas abaixo ou informe seu Nome, WhatsApp e Tribo para ver suas aulas.';
@@ -3467,6 +3726,7 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
       const isIdentified = Boolean(name && digits);
       document.getElementById('btnStudentRegister').textContent = isIdentified ? '✏️ Meus dados' : '📝 Cadastrar';
       document.getElementById('btnStudentLogin').classList.toggle('hidden', isIdentified);
+      document.getElementById('btnStudentLogout').classList.toggle('hidden', !isIdentified);
 
       const myEnrollments = digits
         ? state.enrollments
@@ -3494,21 +3754,12 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
 
       myEnrollments.forEach(({ enrollment, cls }) => {
         const dayMeta = DAYS_META.find(d => d.code === cls.day) || DAYS_META[0];
-        const activeSess = getActiveCheckinSession(cls.id, todayISO);
         const alreadyCheckedIn = state.rollCallRecords.some(
           r => r.classId === cls.id && r.lessonDate === todayISO && r.enrollmentId === enrollment.id && r.present
         );
         const attendedCount = state.rollCallRecords.filter(
           r => r.classId === cls.id && r.enrollmentId === enrollment.id && r.present
         ).length;
-
-        let remainingLabel = '';
-        if (activeSess) {
-          const remSec = Math.max(0, Math.floor((new Date(activeSess.expiresAt).getTime() - Date.now()) / 1000));
-          const m = String(Math.floor(remSec / 60)).padStart(2, '0');
-          const s = String(remSec % 60).padStart(2, '0');
-          remainingLabel = `${m}:${s}`;
-        }
 
         const card = document.createElement('div');
         card.className = 'rounded-xl bg-white border border-emerald-300 p-4 flex flex-col justify-between gap-3';
@@ -3537,20 +3788,9 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
             ${
               alreadyCheckedIn
                 ? `<div class="w-full py-2 px-3 rounded-lg bg-emerald-100 border border-emerald-300 text-emerald-700 text-xs font-extrabold text-center">
-                    ✅ Presença Confirmada Hoje!
+                    ✅ Presença de hoje marcada
                   </div>`
-                : activeSess
-                  ? `<button
-                      type="button"
-                      data-checkin-class-id="${cls.id}"
-                      data-checkin-enr-id="${enrollment.id}"
-                      class="btn-student-checkin w-full py-2.5 px-3 rounded-lg bg-gradient-to-r from-emerald-400 to-teal-400 text-fjuDark text-xs font-black hover:brightness-110 shadow transition cursor-pointer"
-                    >
-                      📲 Confirmar Presença Agora (<span data-checkin-countdown="${escapeHTML(activeSess.expiresAt)}">${remainingLabel}</span>)
-                    </button>`
-                  : `<div class="w-full py-2 px-3 rounded-lg bg-slate-100 border border-slate-200 text-slate-600 text-[11px] font-semibold text-center">
-                      ⏳ Aguardando professor liberar check-in
-                    </div>`
+                : '<p class="text-xs text-slate-600">O professor marca sua presença durante a aula.</p>'
             }
           </div>
         `;
@@ -3567,21 +3807,6 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
             }
           });
         });
-
-        const checkinBtn = card.querySelector('.btn-student-checkin');
-        if (checkinBtn) {
-          checkinBtn.addEventListener('click', async () => {
-            await setStudentPresence({
-              classId: cls.id,
-              lessonDate: todayISO,
-              enrollment,
-              present: true,
-              source: 'qrcode'
-            });
-            renderAll();
-            showToast(`Presença confirmada na aula ${cls.name}!`, 'success');
-          });
-        }
 
         container.appendChild(card);
       });
@@ -3739,7 +3964,7 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
       document.getElementById('editStudentOriginalKey').value = student.key;
       document.getElementById('editStudentName').value = student.name || '';
       document.getElementById('editStudentWhatsapp').value = student.whatsapp || '';
-      document.getElementById('editStudentTribe').value = student.tribe || '';
+      document.getElementById('editStudentTribe').value = student.tribe || 'Sem tribo';
       const modal = document.getElementById('editStudentAdminModal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
@@ -3752,62 +3977,31 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
       modal.classList.remove('flex');
     }
 
-    async function updateStudentByAdmin(originalKey, newName, newWhatsapp, newTribe) {
+    /** Atualiza nome, WhatsApp e tribo em todas as aulas da pessoa. Usado pelo ADM e pelo próprio aluno. */
+    async function updateStudentData(originalKey, newName, newWhatsapp, newTribe) {
       const formattedWa = formatWhatsappMask(newWhatsapp);
-      const updatedEnrollments = [];
-      const updatedRollCalls = [];
+      const ehDaPessoa = (r) => (normalizeWhatsappDigits(r.whatsapp) || r.studentName.toLowerCase()) === originalKey;
+      const matriculas = state.enrollments.filter(ehDaPessoa).map(e => e.id);
+      const chamadas = [...state.rollCallRecords, ...state.archivedRollCalls].filter(ehDaPessoa);
 
-      state.enrollments.forEach((enr) => {
-        const key = normalizeWhatsappDigits(enr.whatsapp) || enr.studentName.toLowerCase();
-        if (key === originalKey) {
-          enr.studentName = newName;
-          enr.whatsapp = formattedWa;
-          enr.tribe = newTribe;
-          updatedEnrollments.push(enr);
-        }
-      });
-
-      state.rollCallRecords.forEach((rc) => {
-        const key = normalizeWhatsappDigits(rc.whatsapp) || rc.studentName.toLowerCase();
-        if (key === originalKey) {
-          rc.studentName = newName;
-          rc.whatsapp = formattedWa;
-          updatedRollCalls.push(rc);
-        }
-      });
-
-      localStorage.setItem(STORAGE_KEYS.localEnrollments, JSON.stringify(state.enrollments));
-      localStorage.setItem(STORAGE_KEYS.localRollCall, JSON.stringify(state.rollCallRecords));
-
-      if (state.isSupabaseConnected && state.supabaseClient) {
-        try {
-          for (const enr of updatedEnrollments) {
-            await state.supabaseClient.from('alunos_aulas').upsert({
-              id: enr.id,
-              class_id: enr.classId,
-              student_name: enr.studentName,
-              whatsapp: enr.whatsapp,
-              tribe: enr.tribe
-            }, { onConflict: 'id' });
-          }
-          for (const rc of updatedRollCalls) {
-            await state.supabaseClient.from('chamada_presencas').upsert({
-              id: rc.id,
-              class_id: rc.classId,
-              lesson_date: rc.lessonDate,
-              enrollment_id: rc.enrollmentId,
-              student_name: rc.studentName,
-              whatsapp: rc.whatsapp,
-              present: rc.present,
-              source: rc.source,
-              updated_at: new Date().toISOString()
-            }, { onConflict: 'id' });
-          }
-        } catch (err) {
-          console.error('Erro ao atualizar aluno no Supabase:', err);
-          showToast('Alterado localmente; verifique a sincronização no Supabase.', 'error');
-        }
+      if (temBanco()) {
+        const aviso = 'Os dados não foram salvos. Verifique a internet e tente de novo.';
+        const db = state.supabaseClient;
+        const nasChamadas = [...new Set(chamadas.map(r => r.enrollmentId))];
+        if (matriculas.length > 0 && !(await gravar(
+          db.from('alunos_aulas').update({ student_name: newName, whatsapp: formattedWa, tribe: newTribe }).in('id', matriculas), aviso
+        ))) return false;
+        if (nasChamadas.length > 0 && !(await gravar(
+          db.from('chamada_presencas').update({ student_name: newName, whatsapp: formattedWa }).in('enrollment_id', nasChamadas), aviso
+        ))) return false;
       }
+
+      state.enrollments.filter(ehDaPessoa).forEach(e => Object.assign(e, { studentName: newName, whatsapp: formattedWa, tribe: newTribe }));
+      chamadas.forEach(r => Object.assign(r, { studentName: newName, whatsapp: formattedWa }));
+      salvarLocal(STORAGE_KEYS.localEnrollments, state.enrollments);
+      salvarLocal(STORAGE_KEYS.localRollCall, state.rollCallRecords);
+      salvarLocal(STORAGE_KEYS.localArchived, state.archivedRollCalls);
+      return true;
     }
 
     async function deleteStudentByAdmin(studentKey) {
@@ -3815,7 +4009,7 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
         const key = normalizeWhatsappDigits(enr.whatsapp) || enr.studentName.toLowerCase();
         return key === studentKey;
       });
-      const rollCallsToDelete = state.rollCallRecords.filter((rc) => {
+      const rollCallsToDelete = [...state.rollCallRecords, ...state.archivedRollCalls].filter((rc) => {
         const key = normalizeWhatsappDigits(rc.whatsapp) || rc.studentName.toLowerCase();
         return key === studentKey;
       });
@@ -3825,9 +4019,11 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
 
       state.enrollments = state.enrollments.filter(e => !enrIds.has(e.id));
       state.rollCallRecords = state.rollCallRecords.filter(r => !rcIds.has(r.id));
+      state.archivedRollCalls = state.archivedRollCalls.filter(r => !rcIds.has(r.id));
+      salvarLocal(STORAGE_KEYS.localArchived, state.archivedRollCalls);
 
-      localStorage.setItem(STORAGE_KEYS.localEnrollments, JSON.stringify(state.enrollments));
-      localStorage.setItem(STORAGE_KEYS.localRollCall, JSON.stringify(state.rollCallRecords));
+      salvarLocal(STORAGE_KEYS.localEnrollments, state.enrollments);
+      salvarLocal(STORAGE_KEYS.localRollCall, state.rollCallRecords);
 
       if (state.isSupabaseConnected && state.supabaseClient) {
         try {
@@ -3875,7 +4071,7 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
           return;
         }
 
-        await updateStudentByAdmin(originalKey, name, whatsapp, tribe);
+        if (!(await updateStudentData(originalKey, name, whatsapp, tribe))) return;
         closeEditStudentAdminModal();
         const currentFilter = document.getElementById('filterStatsClassSelect').value || 'ALL';
         renderStudentsStatsTable(currentFilter);
@@ -3973,10 +4169,18 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
           return;
         }
 
+        const antigo = normalizeWhatsappDigits(state.studentProfile.whatsapp);
+        const novo = normalizeWhatsappDigits(whatsapp);
+        if (antigo && antigo !== novo && state.enrollments.some(e => normalizeWhatsappDigits(e.whatsapp) === novo)) {
+          showToast('Este WhatsApp já é de outro aluno. Confira o número.', 'error');
+          return;
+        }
+        // Quem já entrou muda os dados em todas as aulas, para o professor ver o mesmo que o aluno
+        if (antigo && !(await updateStudentData(antigo, name, whatsapp, tribe))) return;
+        if (classId && !(await enrollStudentInClass(classId, name, whatsapp, tribe))) return;
         saveStudentProfile(name, formatWhatsappMask(whatsapp), tribe);
 
         if (classId) {
-          await enrollStudentInClass(classId, name, whatsapp, tribe);
           showToast('Cadastro na aula realizado com sucesso!', 'success');
         } else {
           showToast('Seus dados foram atualizados!', 'success');
@@ -3986,22 +4190,48 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
         renderAll();
       });
 
-      // Botão do Professor para liberar/encerrar check-in de 10 minutos
-      document.getElementById('btnToggleCheckinWindow').addEventListener('click', async () => {
-        const classId = document.getElementById('formClassId').value;
-        const lessonDate = document.getElementById('inputLessonDate').value || getTodayISOInTZ();
-        if (!classId) return;
+      // Cadastro de aluno pelo professor, dentro da lista de chamada
+      document.getElementById('addStudentTribe').innerHTML = document.getElementById('inputStudentTribe').innerHTML;
+      document.getElementById('btnAddStudentToClass').addEventListener('click', addStudentFromRollCall);
+      document.getElementById('addStudentWhatsapp').addEventListener('input', (e) => {
+        e.target.value = formatWhatsappMask(e.target.value);
+      });
+      document.getElementById('addStudentBox').addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter' || e.target.tagName !== 'INPUT') return;
+        e.preventDefault(); // Enter aqui cadastra o aluno, não envia a frequência
+        addStudentFromRollCall();
+      });
+      document.getElementById('inputLessonDate').addEventListener('change', (e) => {
+        if (e.target.value) renderRollCallInModal(document.getElementById('formClassId').value, e.target.value, true);
+      });
 
-        const existingSess = getActiveCheckinSession(classId, lessonDate);
-        if (existingSess) {
-          await closeCheckinWindowNow(classId, lessonDate);
-          showToast('Check-in via QR Code encerrado.', 'info');
-        } else {
-          await openCheckinWindowFor10Min(classId, lessonDate);
-          showToast('Check-in liberado por 10 minutos para os alunos desta aula!', 'success');
-        }
+      // Início do período com data escolhida
+      const fecharStart = () => toggleModal('startModal', false);
+      document.getElementById('btnCloseStartModal').addEventListener('click', fecharStart);
+      document.getElementById('btnCancelStart').addEventListener('click', fecharStart);
+      document.getElementById('startForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const inicio = document.getElementById('inputStartDate').value;
+        const cls = state.schedule.find(c => c.id === document.getElementById('startClassId').value);
+        if (!cls || !inicio || !(await updateClass(cls.id, { periodoInicio: inicio }))) return;
+        fecharStart();
+        renderAll();
+        showToast(`Período de "${cls.name}" começa em ${formatDateBR(inicio)}.`, 'success');
+      });
 
-        renderRollCallInModal(classId, lessonDate, Boolean(document.getElementById('formRecordId').value));
+      // Períodos arquivados
+      document.getElementById('btnOpenArchives').addEventListener('click', () => {
+        renderArchives();
+        toggleModal('archivesModal', true);
+      });
+      document.getElementById('btnCloseArchivesModal').addEventListener('click', () => toggleModal('archivesModal', false));
+
+      // Sair do perfil de aluno neste aparelho
+      document.getElementById('btnStudentLogout').addEventListener('click', () => {
+        saveStudentProfile('', '', '');
+        state.studentView = null;
+        renderAll();
+        showToast('Você saiu. Até a próxima aula!', 'info');
       });
 
       // Autenticação por senha ao abrir o sistema
@@ -4033,18 +4263,22 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
       document.getElementById('btnCancelNewClass').addEventListener('click', closeNewClassModal);
       document.getElementById('newClassForm').addEventListener('submit', async (e) => {
         e.preventDefault();
-        const name = document.getElementById('inputNewClassName').value.trim();
-        const time = document.getElementById('inputNewClassTime').value.trim();
-        if (!name || !time) return;
+        const classId = document.getElementById('editClassId').value;
+        const dados = {
+          name: document.getElementById('inputNewClassName').value.trim(),
+          day: document.getElementById('inputNewClassDay').value,
+          time: document.getElementById('inputNewClassTime').value.replace(':', 'h'),
+          ...camposDuracao(document.getElementById('inputNewClassDuration').value),
+          periodoInicio: document.getElementById('inputNewClassStart').value
+        };
+        if (!dados.name || !dados.time || !dados.periodoInicio) return;
 
-        const created = await addClassToSchedule({
-          day: state.selectedDayCode,
-          name,
-          time
-        });
+        const ok = classId ? await updateClass(classId, dados) : await addClassToSchedule(dados);
+        if (!ok) return;
         closeNewClassModal();
+        state.selectedDayCode = dados.day;
         renderAll();
-        showToast(`Aula "${created.name}" (${created.time}) adicionada!`, 'success');
+        showToast(classId ? `Aula "${dados.name}" atualizada!` : `Aula "${dados.name}" (${dados.time}) adicionada!`, 'success');
       });
 
       // Navegação entre semanas (Domingo a Sábado)
@@ -4208,12 +4442,16 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
 
       document.getElementById('supabaseConfigForm').addEventListener('submit', async (e) => {
         e.preventDefault();
+        if (state.isDemoMode) {
+          showToast('Limpe os dados de teste antes de mudar a conexão.', 'error');
+          return;
+        }
         const url = sanitizeSupabaseUrl(document.getElementById('inputSupabaseUrl').value);
         const anonKey = document.getElementById('inputSupabaseKey').value.trim();
         const bucket = document.getElementById('inputSupabaseBucket').value.trim() || 'aula-fotos';
 
         state.supabaseConfig = { url, anonKey, bucket };
-        localStorage.setItem(STORAGE_KEYS.supabaseCfg, JSON.stringify(state.supabaseConfig));
+        salvarLocal(STORAGE_KEYS.supabaseCfg, state.supabaseConfig);
         initSupabaseClient();
         await fetchScheduleFromSupabase();
         await fetchAllRecords();
@@ -4227,8 +4465,12 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
       });
 
       document.getElementById('btnDisconnectSupabase').addEventListener('click', () => {
+        if (state.isDemoMode) {
+          showToast('Limpe os dados de teste antes de mudar a conexão.', 'error');
+          return;
+        }
         state.supabaseConfig = { url: '', anonKey: '', bucket: 'aula-fotos' };
-        localStorage.setItem(STORAGE_KEYS.supabaseCfg, JSON.stringify(state.supabaseConfig));
+        salvarLocal(STORAGE_KEYS.supabaseCfg, state.supabaseConfig);
         initSupabaseClient();
         const modal = document.getElementById('supabaseModal');
         modal.classList.add('hidden');
@@ -4296,21 +4538,6 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
       await fetchAllRecords();
       await fetchEnrollmentsAndRollCall();
       await purgeExpiredPhotos();
-
-      // Atualiza contadores regressivos de check-in (10 min) a cada segundo
-      state.checkinTimerInterval = setInterval(() => {
-        if (state.userRole === 'aluno') {
-          tickStudentCheckin();
-        }
-        const attModal = document.getElementById('attendanceModal');
-        if (attModal && !attModal.classList.contains('hidden')) {
-          const classId = document.getElementById('formClassId').value;
-          const lessonDate = document.getElementById('inputLessonDate').value;
-          if (classId && lessonDate) {
-            renderRollCallInModal(classId, lessonDate, Boolean(document.getElementById('formRecordId').value));
-          }
-        }
-      }, 1000);
 
       // Se o link aberto vier com ?aluno=1 (QR Code da sala), entra direto no modo Aluno
       const params = new URLSearchParams(window.location.search);

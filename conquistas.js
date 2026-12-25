@@ -187,6 +187,9 @@ const Conquistas = (() => {
     </span>`;
   }
 
+  const botaoCompartilhar = (item) =>
+    `<button type="button" data-compartilhar="${item.id}" class="btn-compartilhar">Compartilhar conquista</button>`;
+
   function htmlSeletor(cursos, aberto) {
     if (cursos.length < 2) return '';
     return `<div class="flex flex-wrap gap-2" role="group" aria-label="Escolha a aula">
@@ -247,6 +250,7 @@ const Conquistas = (() => {
             </div>
             <p class="text-sm text-slate-600">${comoGanhar(aberta, curso)}</p>
             <div class="barra" aria-hidden="true"><span style="--parte:${contagem / aberta.meta}"></span></div>
+            ${aberta.ganha ? botaoCompartilhar(aberta) : ganhas > 0 ? '<p class="text-xs text-slate-600">Toque em uma medalha azul para compartilhar.</p>' : ''}
           </div>
         </div>
 
@@ -270,6 +274,7 @@ const Conquistas = (() => {
                   <span class="block text-sm font-extrabold ${e.ganha ? 'text-fjuNavy' : 'text-fjuNavy'}">${e.nome}</span>
                   <span class="block text-xs text-slate-600">${e.texto}</span>
                   ${leitor(e)}
+                  ${e.ganha ? botaoCompartilhar(e) : ''}
                 </span>
               </li>`).join('')}
           </ul>
@@ -287,6 +292,7 @@ const Conquistas = (() => {
 
   /** Devolve só as conquistas que o aluno ainda não tinha visto neste aparelho. */
   function registrarNovas(aluno, ids) {
+    if (state.isDemoMode) return new Set();
     const vistas = lerVistas();
     const antes = new Set(vistas[aluno] || []);
     const novas = ids.filter((id) => !antes.has(id));
@@ -333,14 +339,17 @@ const Conquistas = (() => {
     }
 
     const curso = cursos.find((c) => c.chave === cursoAberto) || cursos[0];
+    const ganhas = listarGanhas(cursos);
+    const vistasAgora = registrarNovas(aluno, ganhas.map((g) => g.vista));
+    const novas = ganhas.filter((g) => vistasAgora.has(g.vista));
+    const novaAqui = curso.trilha.filter((t) => novas.some((g) => g.id === `${curso.chave}:${t.id}`)).pop();
+    if (novaAqui) medalhaAberta[curso.chave] = novaAqui.id; // abre a que acabou de ganhar, pronta para compartilhar
+
     const montar = (novas) => htmlSeletor(cursos, curso) + htmlCurso(curso, novas);
     const base = aluno + montar(new Set());
     if (base === ultimoHtml) return; // nada mudou: não repinta nem repete a animação
     ultimoHtml = base;
 
-    const ganhas = listarGanhas(cursos);
-    const vistasAgora = registrarNovas(aluno, ganhas.map((g) => g.vista));
-    const novas = ganhas.filter((g) => vistasAgora.has(g.vista));
     const foco = lista.contains(document.activeElement) ? { ...document.activeElement.dataset } : null;
     lista.innerHTML = montar(new Set(novas.map((g) => g.id)));
 
@@ -351,6 +360,17 @@ const Conquistas = (() => {
     lista.querySelectorAll('[data-medalha]').forEach((b) => b.addEventListener('click', () => {
       medalhaAberta[curso.chave] = b.dataset.medalha;
       render(matriculas, aluno);
+    }));
+    lista.querySelectorAll('[data-compartilhar]').forEach((b) => b.addEventListener('click', () => {
+      const item = [...curso.trilha, ...curso.especiais].find((i) => i.id === b.dataset.compartilhar);
+      Compartilhar.abrir({
+        nome: item.nome,
+        icone: ICONES[item.icone],
+        ouro: Boolean(item.ouro),
+        curso: curso.nome,
+        presencas: curso.presencas,
+        aluno: state.studentProfile.name
+      });
     }));
     if (foco) {
       [...lista.querySelectorAll('button')]
