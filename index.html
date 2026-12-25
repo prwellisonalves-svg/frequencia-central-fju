@@ -226,7 +226,7 @@
             Bem-vindo(a) à Central FJU!
           </h2>
           <p id="studentGreetingSub" class="text-xs text-blue-100 mt-0.5">
-            Cadastre-se nas aulas abaixo ou informe seu Nome, WhatsApp e Tribo para ver suas aulas.
+            Entre com seu WhatsApp e PIN, ou cadastre-se para participar das aulas.
           </p>
         </div>
 
@@ -311,6 +311,13 @@
             class="hidden px-4 py-2 rounded-xl text-xs font-extrabold bg-white hover:bg-blue-50 text-blue-800 border border-blue-300 transition cursor-pointer"
           >
             Períodos arquivados
+          </button>
+          <button
+            id="btnOpenTeam"
+            type="button"
+            class="hidden px-4 py-2 rounded-xl text-xs font-extrabold bg-white hover:bg-blue-50 text-blue-800 border border-blue-300 transition cursor-pointer"
+          >
+            Equipe
           </button>
         </div>
       </div>
@@ -464,38 +471,36 @@
         type="button"
         class="w-full py-3 px-4 rounded-xl bg-fjuBlue hover:bg-blue-700 text-white font-black text-sm shadow-lg transition cursor-pointer"
       >
-        🎓 Sou Aluno (Acesso Livre)
+        🎓 Sou Aluno
       </button>
 
       <div class="relative flex items-center justify-center">
         <div class="border-t border-blue-200 w-full"></div>
         <span class="bg-white px-3 text-[11px] font-bold uppercase tracking-wider text-slate-600 shrink-0">
-          ou acesso restrito
+          ou equipe
         </span>
         <div class="border-t border-blue-200 w-full"></div>
       </div>
 
       <form id="authForm" class="space-y-3">
         <div>
-          <label for="inputAccessPassword" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
-            Senha (Professor ou Administrador)
-          </label>
-          <input
-            id="inputAccessPassword"
-            type="password"
-            placeholder="Digite sua senha de acesso"
-            class="w-full rounded-xl bg-white border border-blue-300 focus:border-blue-600 focus:outline-none px-4 py-2.5 text-fjuNavy text-sm"
-          />
+          <label for="inputAccessEmail" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">E-mail</label>
+          <input id="inputAccessEmail" type="email" required autocomplete="username" class="w-full rounded-xl bg-white border border-blue-300 focus:border-blue-600 focus:outline-none px-4 py-2.5 text-fjuNavy text-sm" />
+        </div>
+        <div>
+          <label for="inputAccessPassword" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Senha</label>
+          <input id="inputAccessPassword" type="password" required autocomplete="current-password" class="w-full rounded-xl bg-white border border-blue-300 focus:border-blue-600 focus:outline-none px-4 py-2.5 text-fjuNavy text-sm" />
         </div>
         <p id="authErrorMsg" class="hidden text-xs font-bold text-rose-700">
-          Senha incorreta. Tente novamente.
         </p>
         <button
+          id="btnTeamLogin"
           type="submit"
-          class="w-full py-2.5 rounded-xl bg-fjuBlue hover:bg-blue-600 text-white font-extrabold text-sm shadow transition cursor-pointer"
+          class="w-full py-2.5 rounded-xl bg-white hover:bg-blue-50 text-blue-800 border border-blue-300 font-extrabold text-sm transition cursor-pointer disabled:opacity-60"
         >
-          Entrar com Senha
+          Entrar
         </button>
+        <p class="text-xs text-center text-slate-600">Esqueceu a senha? Peça uma nova a um ADM.</p>
       </form>
     </div>
   </div>
@@ -570,6 +575,12 @@
           </select>
         </div>
 
+        <div id="newPinBox">
+          <label for="inputStudentPin" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Crie um PIN de 4 números</label>
+          <input id="inputStudentPin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" placeholder="4 números" class="campo-pin w-full rounded-xl bg-white border border-blue-300 focus:border-blue-600 focus:outline-none px-4 py-2.5 text-fjuNavy text-sm" />
+          <p class="text-xs text-slate-600 mt-1.5">Você vai usar este PIN para entrar. Não conte para ninguém.</p>
+        </div>
+
         <div class="flex items-center justify-end gap-2.5 pt-2">
           <button id="btnCancelEnroll" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-300 cursor-pointer">
             Cancelar
@@ -599,7 +610,7 @@
 
       <form id="studentLoginForm" class="p-5 space-y-4">
         <p class="text-xs text-slate-700">
-          Já possui cadastro? Digite apenas o seu número de WhatsApp para carregar suas aulas.
+          Digite seu WhatsApp e seu PIN. No primeiro acesso, o PIN que você digitar passa a ser o seu.
         </p>
 
         <div>
@@ -615,15 +626,23 @@
           />
         </div>
 
+        <div>
+          <label for="inputLoginStudentPin" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">PIN</label>
+          <input id="inputLoginStudentPin" required type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" placeholder="4 números" class="campo-pin w-full rounded-xl bg-white border border-blue-300 focus:border-blue-600 focus:outline-none px-4 py-2.5 text-fjuNavy text-sm" />
+        </div>
+        <div id="confirmPinBox" class="hidden">
+          <label for="inputLoginStudentPinConfirm" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Repita o PIN para criar</label>
+          <input id="inputLoginStudentPinConfirm" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" placeholder="4 números" class="campo-pin w-full rounded-xl bg-white border border-blue-300 focus:border-blue-600 focus:outline-none px-4 py-2.5 text-fjuNavy text-sm" />
+        </div>
+
         <p id="studentLoginErrorMsg" class="hidden text-xs font-bold text-rose-700">
-          WhatsApp não encontrado. Clique em "Cadastrar" para criar seu cadastro.
         </p>
 
         <div class="flex items-center justify-end gap-2.5 pt-2">
           <button id="btnCancelStudentLogin" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-300 cursor-pointer">
             Cancelar
           </button>
-          <button type="submit" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-fjuBlue hover:bg-blue-600 text-white shadow cursor-pointer">
+          <button id="btnSubmitStudentLogin" type="submit" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-fjuBlue hover:bg-blue-600 text-white shadow cursor-pointer">
             Entrar
           </button>
         </div>
@@ -903,32 +922,13 @@
             />
           </div>
 
-          <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
-            <button id="btnDisconnectSupabase" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 cursor-pointer">
-              Usar Modo Local
-            </button>
+          <div class="flex justify-end pt-2">
             <button type="submit" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white shadow cursor-pointer">
               Salvar e Reconectar
             </button>
           </div>
         </form>
 
-        <div class="pt-3 border-t border-blue-100 space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold uppercase tracking-wider text-blue-700">Script SQL de Estrutura</span>
-            <button id="btnCopySql" type="button" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 cursor-pointer">
-              Copiar SQL
-            </button>
-          </div>
-          <pre id="supabaseSqlSnippet" class="text-[10px] leading-relaxed bg-blue-50 text-slate-800 p-3 rounded-xl border border-blue-200 overflow-x-auto max-h-40">grant usage on schema public to anon, authenticated;
-alter table public.grade_aulas add column if not exists duracao_meses int check (duracao_meses between 1 and 12);
-alter table public.grade_aulas add column if not exists duracao_semanas int check (duracao_semanas between 1 and 20);
-alter table public.grade_aulas add column if not exists periodo_inicio date;
-alter table public.chamada_presencas add column if not exists arquivado_em timestamptz;
-alter table public.chamada_presencas add column if not exists arquivo_inicio date;
-alter table public.chamada_presencas add column if not exists arquivo_fim date;
-grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_aulas, public.checkin_sessoes, public.chamada_presencas to anon, authenticated;</pre>
-        </div>
       </div>
     </div>
   </div>
@@ -1122,10 +1122,78 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
     </div>
   </div>
 
+  <div id="teamModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#0A1638]/70 backdrop-blur-sm">
+    <div class="w-full max-w-2xl max-h-[92vh] flex flex-col rounded-2xl bg-white border border-blue-200 shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 bg-gradient-to-r from-[#1D4ED8] to-[#1E3A9A] border-b border-blue-200 flex items-center justify-between gap-3">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-sky-200">Administração</p>
+          <h3 class="text-base font-extrabold text-white">Equipe</h3>
+        </div>
+        <button id="btnCloseTeamModal" type="button" class="text-blue-100 hover:text-white p-2 rounded-xl hover:bg-white/10 transition cursor-pointer">✕</button>
+      </div>
+      <div class="overflow-y-auto">
+        <div id="teamPassword" class="hidden m-5 mb-0 rounded-xl bg-emerald-50 border border-emerald-300 p-4 space-y-3" role="status">
+          <p class="text-sm text-emerald-900"><strong id="teamPasswordName"></strong>, senha provisória:</p>
+          <p id="teamPasswordValue" class="text-xl font-black tracking-wider text-fjuNavy select-all"></p>
+          <p class="text-xs text-emerald-900">Ela aparece só agora. No primeiro acesso, a pessoa cria a própria senha.</p>
+          <div class="flex flex-wrap gap-2.5">
+            <a id="teamPasswordWhats" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-emerald-700 hover:bg-emerald-600 text-white">Enviar pelo WhatsApp</a>
+            <button id="btnCopyTeamPassword" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-300 cursor-pointer">Copiar mensagem</button>
+          </div>
+        </div>
+        <form id="teamForm" class="p-5 grid grid-cols-1 sm:grid-cols-2 gap-3.5 border-b border-blue-100">
+          <div>
+            <label for="inputTeamName" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Nome</label>
+            <input id="inputTeamName" type="text" required autocomplete="off" class="w-full rounded-xl bg-white border border-blue-300 focus:border-blue-600 focus:outline-none px-4 py-2.5 text-fjuNavy text-sm" />
+          </div>
+          <div>
+            <label for="inputTeamEmail" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">E-mail</label>
+            <input id="inputTeamEmail" type="email" required autocomplete="off" class="w-full rounded-xl bg-white border border-blue-300 focus:border-blue-600 focus:outline-none px-4 py-2.5 text-fjuNavy text-sm" />
+          </div>
+          <div>
+            <label for="inputTeamType" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Tipo de acesso</label>
+            <select id="inputTeamType" class="w-full rounded-xl bg-white border border-blue-300 focus:border-blue-600 focus:outline-none px-4 py-2.5 text-fjuNavy text-sm"><option value="professor">Professor</option><option value="admin">ADM</option></select>
+          </div>
+          <div class="flex items-end">
+            <button id="btnCreateMember" type="submit" class="w-full py-3 rounded-xl text-xs font-extrabold bg-fjuBlue hover:bg-blue-700 text-white cursor-pointer disabled:opacity-60">Criar acesso</button>
+          </div>
+        </form>
+        <ul id="teamList" class="divide-y divide-blue-100"></ul>
+      </div>
+    </div>
+  </div>
+
+  <div id="newPasswordModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#0A1638]/70 backdrop-blur-sm">
+    <div class="w-full max-w-md max-h-[92vh] flex flex-col rounded-2xl bg-white border border-blue-200 shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 bg-gradient-to-r from-[#1D4ED8] to-[#1E3A9A] border-b border-blue-200 flex items-center justify-between gap-3">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-sky-200">Primeiro acesso</p>
+          <h3 class="text-base font-extrabold text-white">Crie sua senha</h3>
+        </div>
+      </div>
+      <form id="newPasswordForm" class="p-5 space-y-4">
+        <p class="text-sm text-slate-700">A senha que você recebeu é provisória. Escolha uma nova, com pelo menos 8 caracteres.</p>
+        <div>
+          <label for="inputNewPassword" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Nova senha</label>
+          <input id="inputNewPassword" type="password" minlength="8" required autocomplete="new-password" class="w-full rounded-xl bg-white border border-blue-300 focus:border-blue-600 focus:outline-none px-4 py-2.5 text-fjuNavy text-sm" />
+        </div>
+        <div>
+          <label for="inputNewPasswordConfirm" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Repita a nova senha</label>
+          <input id="inputNewPasswordConfirm" type="password" minlength="8" required autocomplete="new-password" class="w-full rounded-xl bg-white border border-blue-300 focus:border-blue-600 focus:outline-none px-4 py-2.5 text-fjuNavy text-sm" />
+        </div>
+        <p id="newPasswordError" class="hidden text-xs font-bold text-rose-700" role="alert"></p>
+        <div class="flex items-center justify-end gap-2.5">
+          <button id="btnCancelNewPassword" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-300 cursor-pointer">Sair</button>
+          <button id="btnSaveNewPassword" type="submit" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white shadow cursor-pointer disabled:opacity-60">Salvar e entrar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- ===================================================================== -->
   <!-- MODAL DE CONFIRMAÇÃO CUSTOMIZADO (SUBSTITUI confirm())                -->
   <!-- ===================================================================== -->
-  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#0A1638]/70 backdrop-blur-sm">
+  <div id="confirmModal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-[#0A1638]/70 backdrop-blur-sm">
     <div class="w-full max-w-md rounded-2xl bg-white border border-blue-700/80 p-5 shadow-2xl space-y-4">
       <h4 id="confirmTitle" class="text-base font-extrabold text-fjuNavy">Confirmar ação</h4>
       <p id="confirmMessage" class="text-sm text-slate-700 leading-relaxed"></p>
@@ -1150,6 +1218,7 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
   <!-- ===================================================================== -->
   <script src="conquistas.js"></script>
   <script src="compartilhar.js"></script>
+  <script src="acesso.js"></script>
   <script>
     /**
      * =====================================================================
@@ -1165,22 +1234,22 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
     const APP_TIMEZONE = 'America/Sao_Paulo';
     const MAX_PHOTOS_PER_CLASS = 6;
 
-    const ACCESS_PASSWORDS = {
-      professor: 'professor123',
-      admin: 'adm123'
-    };
-
     const STORAGE_KEYS = {
+      alunoSessao: 'central_fju_aluno_sessao_v1',
       supabaseCfg: 'central_fju_supabase_cfg_v1',
-      localRecords: 'central_fju_records_v1',
       exportedWeeks: 'central_fju_exported_weeks_v1',
       selectedDay: 'central_fju_selected_day_v1',
       customSchedule: 'central_fju_schedule_v1',
-      studentProfile: 'central_fju_student_profile_v1',
-      localEnrollments: 'central_fju_enrollments_v1',
-      localRollCall: 'central_fju_rollcall_v1',
-      localArchived: 'central_fju_archived_v1'
     };
+
+    // Versões antigas guardavam nome e WhatsApp dos alunos em todo aparelho: apaga
+    ['records', 'enrollments', 'rollcall', 'archived', 'student_profile', 'checkin_sessions'].forEach((nome) => {
+      try {
+        localStorage.removeItem(`central_fju_${nome}_v1`);
+      } catch (_) {
+        // Sem armazenamento, não há o que apagar
+      }
+    });
 
     const DAYS_META = [
       { code: 'DOM', name: 'Domingo', short: 'DOM', offset: 0 },
@@ -1244,6 +1313,9 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
       enrollments: [],
       rollCallRecords: [], // presenças do período atual
       archivedRollCalls: [], // presenças de períodos arquivados
+      resumoAulas: new Map(), // aula -> quantos alunos (visão do aluno, sem nomes)
+      alunoToken: null,
+      equipeUsuario: null, // { id, nome, tipo }
       studentProfile: { name: '', whatsapp: '', tribe: '' },
       exportedWeeks: {},
       studentView: null, // 'aulas' | 'conquistas' | 'disponiveis' (null = escolhe pelo contexto)
@@ -1270,7 +1342,7 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
       if (!error) return true;
       console.error(aviso, error);
       const semColuna = error.code === 'PGRST204' || error.code === '42703';
-      showToast(semColuna ? 'Falta atualizar o banco: rode o Script SQL da Configuração do Supabase.' : aviso, 'error');
+      showToast(semColuna ? 'Falta atualizar o banco: avise quem cuida do Supabase.' : aviso, 'error');
       return false;
     }
 
@@ -1391,8 +1463,7 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
       document.getElementById('btnLoadDemoData')?.classList.remove('hidden');
 
       await fetchScheduleFromSupabase();
-      await fetchAllRecords();
-      await fetchEnrollmentsAndRollCall();
+      await carregarDadosDaEquipe();
       renderAll();
       showToast('Dados de teste removidos! Voltando aos dados reais do sistema.', 'info');
     }
@@ -1579,11 +1650,6 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
             periodoInicio: item.periodo_inicio ? String(item.periodo_inicio).slice(0, 10) : null
           }));
           writeLocalSchedule(state.schedule);
-        } else {
-          // Primeira execução: popula a tabela grade_aulas no Supabase com a grade oficial
-          await state.supabaseClient
-            .from('grade_aulas')
-            .upsert(state.schedule.map(({ id, day, time, name }) => ({ id, day, time, name })), { onConflict: 'id' });
         }
       } catch (err) {
         console.error('Erro ao sincronizar grade_aulas no Supabase:', err);
@@ -1649,20 +1715,13 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
     }
 
     async function removeClassFromSchedule(classId) {
+      if (temBanco() && !(await gravar(
+        state.supabaseClient.from('grade_aulas').delete().eq('id', classId),
+        'A aula não foi excluída. Tente de novo.'
+      ))) return false;
       state.schedule = state.schedule.filter(c => c.id !== classId);
       writeLocalSchedule(state.schedule);
-
-      if (state.isSupabaseConnected && state.supabaseClient) {
-        try {
-          const { error } = await state.supabaseClient
-            .from('grade_aulas')
-            .delete()
-            .eq('id', classId);
-          if (error) throw error;
-        } catch (err) {
-          console.error('Erro ao excluir aula no Supabase:', err);
-        }
-      }
+      return true;
     }
 
     /**
@@ -1717,6 +1776,12 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
 
     function initSupabaseClient() {
       const { url, anonKey } = state.supabaseConfig;
+      if (state.supabaseClient && state.clienteUrl === url + anonKey) {
+        state.isSupabaseConnected = true;
+        updateConnectionBadge();
+        return;
+      }
+      state.clienteUrl = url + anonKey;
       if (url && anonKey && window.supabase && typeof window.supabase.createClient === 'function') {
         try {
           state.supabaseClient = window.supabase.createClient(url, anonKey);
@@ -1733,23 +1798,7 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
       updateConnectionBadge();
     }
 
-    function readLocalRecords() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEYS.localRecords);
-        const parsed = raw ? JSON.parse(raw) : [];
-        return Array.isArray(parsed) ? parsed : [];
-      } catch (_) {
-        return [];
-      }
-    }
 
-    function writeLocalRecords(list) {
-      try {
-        salvarLocal(STORAGE_KEYS.localRecords, list);
-      } catch (_) {
-        // Ignora erro de quota
-      }
-    }
 
     function mapDbRowToRecord(row) {
       return {
@@ -1786,7 +1835,6 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
     }
 
     async function fetchAllRecords() {
-      state.records = readLocalRecords();
       if (!state.isSupabaseConnected || !state.supabaseClient) return;
 
       try {
@@ -1795,11 +1843,10 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
 
         if (Array.isArray(data)) {
           state.records = data.map(mapDbRowToRecord).sort((a, b) => b.lessonDate.localeCompare(a.lessonDate));
-          writeLocalRecords(state.records);
         }
       } catch (err) {
         console.error('Erro ao buscar registros no Supabase:', err);
-        showToast('Não foi possível sincronizar com o Supabase; exibindo dados locais.', 'error');
+        showToast('Não foi possível sincronizar com o Supabase; atualize a página.', 'error');
       }
     }
 
@@ -1814,12 +1861,11 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
       });
     }
 
+    /** Salva o lançamento da aula. Devolve null se o banco recusar. */
     async function saveOrUpdateRecord(payload) {
       const nowISO = new Date().toISOString();
-      const recordId = payload.id || generateUUID();
-
-      const normalizedRecord = {
-        id: recordId,
+      const record = {
+        id: payload.id || generateUUID(),
         classId: payload.classId,
         className: payload.className,
         dayCode: payload.dayCode,
@@ -1834,74 +1880,39 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
         updatedAt: nowISO
       };
 
-      const existingIdx = state.records.findIndex(r => r.id === recordId);
-      if (existingIdx >= 0) {
-        state.records[existingIdx] = normalizedRecord;
-      } else {
-        state.records.push(normalizedRecord);
-      }
-      writeLocalRecords(state.records);
+      if (temBanco() && !(await gravar(
+        state.supabaseClient.from('frequencia_aulas').upsert({
+          id: record.id,
+          class_id: record.classId,
+          class_name: record.className,
+          day_code: record.dayCode,
+          scheduled_time: record.scheduledTime,
+          lesson_date: record.lessonDate,
+          total_students: record.totalStudents,
+          first_time_students: record.firstTimeStudents,
+          theme: record.theme,
+          teacher: record.teacher,
+          photos: record.photos,
+          updated_at: nowISO
+        }, { onConflict: 'id' }),
+        'O lançamento não foi salvo. Verifique a internet e tente de novo.'
+      ))) return null;
 
-      if (state.isSupabaseConnected && state.supabaseClient) {
-        try {
-          const dbPayload = {
-            id: normalizedRecord.id,
-            class_id: normalizedRecord.classId,
-            class_name: normalizedRecord.className,
-            day_code: normalizedRecord.dayCode,
-            scheduled_time: normalizedRecord.scheduledTime,
-            lesson_date: normalizedRecord.lessonDate,
-            total_students: normalizedRecord.totalStudents,
-            first_time_students: normalizedRecord.firstTimeStudents,
-            theme: normalizedRecord.theme,
-            teacher: normalizedRecord.teacher,
-            photos: normalizedRecord.photos,
-            updated_at: nowISO
-          };
-
-          const { data, error } = await state.supabaseClient
-            .from('frequencia_aulas')
-            .upsert(dbPayload, { onConflict: 'id' })
-            .select()
-            .single();
-
-          if (error) throw error;
-          if (data) {
-            const synced = mapDbRowToRecord(data);
-            const idx = state.records.findIndex(r => r.id === synced.id);
-            if (idx >= 0) state.records[idx] = synced;
-            writeLocalRecords(state.records);
-          }
-        } catch (err) {
-          console.error('Erro ao salvar frequência no Supabase:', err);
-          showToast('Salvo localmente; verifique as permissões (GRANT/RLS) no Supabase.', 'error');
-        }
-      }
-
-      return normalizedRecord;
+      state.records = [...state.records.filter(r => r.id !== record.id), record];
+      return record;
     }
 
     async function deleteRecordById(recordId) {
+      if (temBanco() && !(await gravar(
+        state.supabaseClient.from('frequencia_aulas').delete().eq('id', recordId),
+        'O lançamento não foi excluído. Tente de novo.'
+      ))) return false;
       const target = state.records.find(r => r.id === recordId);
+      state.records = state.records.filter(r => r.id !== recordId);
       if (target && Array.isArray(target.photos) && target.photos.length > 0) {
         await removePhotosFromStorage(target.photos);
       }
-
-      state.records = state.records.filter(r => r.id !== recordId);
-      writeLocalRecords(state.records);
-
-      if (state.isSupabaseConnected && state.supabaseClient) {
-        try {
-          const { error } = await state.supabaseClient
-            .from('frequencia_aulas')
-            .delete()
-            .eq('id', recordId);
-          if (error) throw error;
-        } catch (err) {
-          console.error('Erro ao excluir no Supabase:', err);
-          showToast('Excluído localmente; verifique a exclusão no Supabase.', 'error');
-        }
-      }
+      return true;
     }
 
     /**
@@ -1909,51 +1920,16 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
      * 6B. MATRÍCULAS DE ALUNOS, LISTA DE CHAMADA & PERÍODOS ARQUIVADOS
      * =====================================================================
      */
-    function loadStudentProfile() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEYS.studentProfile);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && typeof parsed === 'object') {
-            state.studentProfile = {
-              name: String(parsed.name || ''),
-              whatsapp: String(parsed.whatsapp || ''),
-              tribe: String(parsed.tribe || '')
-            };
-          }
-        }
-      } catch (_) {
-        // Ignora erro
-      }
+
+    function setStudentProfile(name = '', whatsapp = '', tribe = '') {
+      state.studentProfile = { name, whatsapp, tribe };
     }
 
-    function saveStudentProfile(name, whatsapp, tribe) {
-      state.studentProfile = {
-        name: name.trim(),
-        whatsapp: whatsapp.trim(),
-        tribe: String(tribe || '').trim()
-      };
-      try {
-        salvarLocal(STORAGE_KEYS.studentProfile, state.studentProfile);
-      } catch (_) {
-        // Ignora erro
-      }
+    async function carregarDadosDaEquipe() {
+      await Promise.all([fetchAllRecords(), fetchEnrollmentsAndRollCall()]);
     }
 
     async function fetchEnrollmentsAndRollCall() {
-      try {
-        const localEnr = JSON.parse(localStorage.getItem(STORAGE_KEYS.localEnrollments) || '[]');
-        const localArq = JSON.parse(localStorage.getItem(STORAGE_KEYS.localArchived) || '[]');
-        const localRoll = JSON.parse(localStorage.getItem(STORAGE_KEYS.localRollCall) || '[]');
-        state.enrollments = Array.isArray(localEnr) ? localEnr : [];
-        state.archivedRollCalls = Array.isArray(localArq) ? localArq : [];
-        state.rollCallRecords = Array.isArray(localRoll) ? localRoll : [];
-      } catch (_) {
-        state.enrollments = [];
-        state.archivedRollCalls = [];
-        state.rollCallRecords = [];
-      }
-
       if (!state.isSupabaseConnected || !state.supabaseClient) return;
 
       try {
@@ -1962,7 +1938,8 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
           fetchAllRows('chamada_presencas')
         ]);
 
-        if (!enrRes.error && Array.isArray(enrRes.data)) {
+        if (enrRes.error || rollRes.error) throw enrRes.error || rollRes.error;
+        if (Array.isArray(enrRes.data)) {
           state.enrollments = enrRes.data.map(r => ({
             id: r.id,
             classId: r.class_id,
@@ -1971,10 +1948,9 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
             tribe: r.tribe || '',
             createdAt: r.created_at
           }));
-          salvarLocal(STORAGE_KEYS.localEnrollments, state.enrollments);
         }
 
-        if (!rollRes.error && Array.isArray(rollRes.data)) {
+        if (Array.isArray(rollRes.data)) {
           const todas = rollRes.data.map(r => ({
             id: r.id,
             classId: r.class_id,
@@ -1990,11 +1966,10 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
           }));
           state.rollCallRecords = todas.filter(r => !r.arquivadoEm);
           state.archivedRollCalls = todas.filter(r => r.arquivadoEm);
-          salvarLocal(STORAGE_KEYS.localArchived, state.archivedRollCalls);
-          salvarLocal(STORAGE_KEYS.localRollCall, state.rollCallRecords);
         }
       } catch (err) {
         console.error('Erro ao buscar matrículas/chamada no Supabase:', err);
+        showToast('Não foi possível carregar os alunos. Atualize a página.', 'error');
       }
     }
 
@@ -2028,21 +2003,16 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
       ))) return null;
 
       state.enrollments = [...state.enrollments.filter(e => e.id !== enrollment.id), enrollment];
-      salvarLocal(STORAGE_KEYS.localEnrollments, state.enrollments);
       return enrollment;
     }
 
     async function unenrollStudentFromClass(enrollmentId) {
+      if (temBanco() && !(await gravar(
+        state.supabaseClient.from('alunos_aulas').delete().eq('id', enrollmentId),
+        'O aluno não foi removido da aula. Tente de novo.'
+      ))) return false;
       state.enrollments = state.enrollments.filter(e => e.id !== enrollmentId);
-      salvarLocal(STORAGE_KEYS.localEnrollments, state.enrollments);
-
-      if (state.isSupabaseConnected && state.supabaseClient) {
-        try {
-          await state.supabaseClient.from('alunos_aulas').delete().eq('id', enrollmentId);
-        } catch (err) {
-          console.error('Erro ao cancelar matrícula no Supabase:', err);
-        }
-      }
+      return true;
     }
 
     async function setStudentPresence({ classId, lessonDate, enrollment, present, source = 'professor' }) {
@@ -2078,8 +2048,6 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
 
       state.rollCallRecords = [...state.rollCallRecords.filter(r => r.id !== recId), entry];
       state.archivedRollCalls = state.archivedRollCalls.filter(r => r.id !== recId);
-      salvarLocal(STORAGE_KEYS.localRollCall, state.rollCallRecords);
-      salvarLocal(STORAGE_KEYS.localArchived, state.archivedRollCalls);
       return true;
     }
 
@@ -2127,8 +2095,6 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
 
       state.rollCallRecords = state.rollCallRecords.filter(r => r.classId !== classId);
       state.archivedRollCalls.push(...presencas.map(r => ({ ...r, ...arquivo })));
-      salvarLocal(STORAGE_KEYS.localRollCall, state.rollCallRecords);
-      salvarLocal(STORAGE_KEYS.localArchived, state.archivedRollCalls);
       return cls.periodoInicio ? updateClass(classId, { periodoInicio: null }) : true;
     }
 
@@ -2145,8 +2111,6 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
       state.rollCallRecords.push(...state.archivedRollCalls.filter(doPeriodo)
         .map(({ arquivadoEm: _a, arquivoInicio: _i, arquivoFim: _f, ...r }) => r));
       state.archivedRollCalls = state.archivedRollCalls.filter(r => !doPeriodo(r));
-      salvarLocal(STORAGE_KEYS.localRollCall, state.rollCallRecords);
-      salvarLocal(STORAGE_KEYS.localArchived, state.archivedRollCalls);
       return state.schedule.some(c => c.id === classId) ? updateClass(classId, { periodoInicio: inicio }) : true;
     }
 
@@ -2502,7 +2466,7 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
           const enrolledItem = studentDigits
             ? state.enrollments.find(e => e.classId === cls.id && normalizeWhatsappDigits(e.whatsapp) === studentDigits)
             : null;
-          const totalEnrolled = state.enrollments.filter(e => e.classId === cls.id).length;
+          const totalEnrolled = state.resumoAulas.get(cls.id) || 0;
 
           const card = document.createElement('div');
           card.className = enrolledItem
@@ -2523,7 +2487,7 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
               </div>
               <h3 class="text-base font-extrabold text-fjuNavy mt-3">${escapeHTML(cls.name)}</h3>
               <p class="text-xs text-slate-600 mt-1">
-                ${enrolledItem ? 'Acompanhe esta aula em Minhas aulas.' : 'Toque para se cadastrar nesta aula com seu Nome e WhatsApp.'}
+                ${enrolledItem ? 'Acompanhe esta aula em Minhas aulas.' : 'Toque para entrar nesta aula.'}
               </p>
             </div>
 
@@ -2537,7 +2501,7 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
           `;
 
           if (!enrolledItem) {
-            card.addEventListener('click', () => openStudentEnrollModal(cls));
+            card.addEventListener('click', () => Acesso.escolherAula(cls));
             makeCardKeyboardAccessible(card);
           }
           classesContainer.appendChild(card);
@@ -2721,7 +2685,7 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
                 title: 'Excluir Aula da Grade',
                 message: `Tem certeza que deseja excluir a aula "${cls.name}" (${activeDayMeta.name} - ${formatClassTime(cls.time)})? Esta ação removerá o card da grade para professores e alunos.`,
                 onConfirm: async () => {
-                  await removeClassFromSchedule(cls.id);
+                  if (!(await removeClassFromSchedule(cls.id))) return;
                   renderAll();
                   showToast(`Aula "${cls.name}" excluída com sucesso.`, 'info');
                 }
@@ -3159,7 +3123,7 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
                 title: 'Excluir Aluno da Aula',
                 message: `Tem certeza que deseja remover "${enr.studentName}" desta aula?`,
                 onConfirm: async () => {
-                  await unenrollStudentFromClass(enr.id);
+                  if (!(await unenrollStudentFromClass(enr.id))) return;
                   renderRollCallInModal(classId, lessonDate, hasExistingRecord);
                   renderAll();
                   showToast(`"${enr.studentName}" removido desta aula.`, 'info');
@@ -3577,6 +3541,8 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
       state.userRole = role;
       state.studentView = null;
       document.getElementById('btnOpenArchives').classList.toggle('hidden', role !== 'admin');
+      document.getElementById('btnOpenTeam').classList.toggle('hidden', role !== 'admin');
+      document.getElementById('btnSwitchRole').textContent = role === 'aluno' ? 'Acesso da equipe' : 'Sair';
       document.getElementById('scheduleSection').classList.remove('hidden');
       const mainContent = document.getElementById('appMainContent');
       const weekSection = document.getElementById('adminWeekSection');
@@ -3640,19 +3606,16 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
         : 'Identificação do Aluno';
       document.getElementById('enrollClassTitle').textContent = cls
         ? `Cadastrar em: ${cls.name}`
-        : 'Meus Dados de Aluno';
+        : state.alunoToken ? 'Meus Dados' : 'Criar meu cadastro';
       document.getElementById('enrollTargetClassId').value = cls ? cls.id : '';
       document.getElementById('inputStudentName').value = state.studentProfile.name || '';
       document.getElementById('inputStudentWhatsapp').value = state.studentProfile.whatsapp || '';
       document.getElementById('inputStudentTribe').value = state.studentProfile.tribe || '';
 
-      // Ao entrar numa aula, quem já se identificou não troca de pessoa por engano: isso é em Meus dados
-      const travar = Boolean(cls && state.studentProfile.whatsapp);
-      ['inputStudentName', 'inputStudentWhatsapp'].forEach((id) => {
-        const campo = document.getElementById(id);
-        campo.readOnly = travar;
-        campo.classList.toggle('bg-slate-100', travar);
-      });
+      const novo = !state.alunoToken;
+      document.getElementById('newPinBox').classList.toggle('hidden', !novo);
+      document.getElementById('inputStudentPin').required = novo;
+      document.getElementById('inputStudentPin').value = '';
 
       const modal = document.getElementById('studentEnrollModal');
       modal.classList.remove('hidden');
@@ -3667,11 +3630,13 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
     }
 
     function openStudentLoginModal() {
-      document.getElementById('inputLoginStudentWhatsapp').value = state.studentProfile.whatsapp || '';
+      ['inputLoginStudentWhatsapp', 'inputLoginStudentPin', 'inputLoginStudentPinConfirm'].forEach((id) => {
+        document.getElementById(id).value = '';
+      });
+      document.getElementById('confirmPinBox').classList.add('hidden');
+      document.getElementById('btnSubmitStudentLogin').textContent = 'Entrar';
       document.getElementById('studentLoginErrorMsg').classList.add('hidden');
-      const modal = document.getElementById('studentLoginModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+      toggleModal('studentLoginModal', true);
       setTimeout(() => document.getElementById('inputLoginStudentWhatsapp').focus(), 50);
     }
 
@@ -3720,7 +3685,7 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
         greetingSub.textContent = `WhatsApp vinculado: ${whatsapp}${tribe && tribe !== 'Sem tribo' ? ` • Tribo: ${tribe}` : ''}`;
       } else {
         greetingTitle.textContent = 'Bem-vindo(a) à Central FJU!';
-        greetingSub.textContent = 'Cadastre-se nas aulas abaixo ou informe seu Nome, WhatsApp e Tribo para ver suas aulas.';
+        greetingSub.textContent = 'Entre com seu WhatsApp e PIN, ou cadastre-se para participar das aulas.';
       }
 
       const isIdentified = Boolean(name && digits);
@@ -3801,8 +3766,7 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
             title: 'Sair da Aula',
             message: `Deseja remover seu cadastro da aula "${cls.name}" (${dayMeta.name} - ${formatClassTime(cls.time)})?`,
             onConfirm: async () => {
-              await unenrollStudentFromClass(enrollment.id);
-              renderAll();
+              if (!(await Acesso.sairDaAula(enrollment.id))) return;
               showToast('Cadastro removido da aula.', 'info');
             }
           });
@@ -3847,10 +3811,7 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
       const actionsHeader = document.getElementById('studentsStatsActionsHeader');
       const isAdmin = state.userRole === 'admin';
 
-      if (actionsHeader) {
-        if (isAdmin) actionsHeader.classList.remove('hidden');
-        else actionsHeader.classList.add('hidden');
-      }
+      actionsHeader.classList.remove('hidden');
 
       tbody.innerHTML = '';
 
@@ -3895,8 +3856,7 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
       badge.textContent = `${list.length} aluno(s)`;
 
       if (list.length === 0) {
-        const colSpan = isAdmin ? 5 : 4;
-        tbody.innerHTML = `<tr><td colspan="${colSpan}" class="py-6 px-4 text-center text-xs text-slate-600">Nenhum aluno cadastrado ainda para este filtro.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="5" class="py-6 px-4 text-center text-xs text-slate-600">Nenhum aluno cadastrado ainda para este filtro.</td></tr>`;
         return;
       }
 
@@ -3908,10 +3868,16 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
           <td class="py-3 px-4 text-xs text-slate-700">${escapeHTML(student.whatsapp)}</td>
           <td class="py-3 px-4 text-xs text-slate-700">${escapeHTML(student.tribe || '—')}</td>
           <td class="py-3 px-4 text-right font-black text-blue-700">${student.attendedCount}</td>
-          ${
-            isAdmin
-              ? `<td class="py-3 px-4 text-right whitespace-nowrap">
-                  <div class="inline-flex items-center gap-1.5">
+          <td class="py-3 px-4 text-right whitespace-nowrap">
+            <div class="inline-flex items-center gap-1.5">
+              <button
+                type="button"
+                class="btn-reset-pin px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white hover:bg-blue-50 text-blue-800 border border-blue-300 transition cursor-pointer"
+                title="Para quem esqueceu o PIN"
+              >
+                Liberar PIN
+              </button>
+              ${isAdmin ? `
                     <button
                       type="button"
                       class="btn-admin-edit-student px-2.5 py-1 rounded-lg text-[11px] font-bold bg-blue-50 hover:bg-fjuBlue text-blue-700 hover:text-white border border-blue-200 transition cursor-pointer"
@@ -3926,11 +3892,12 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
                     >
                       🗑️ Remover
                     </button>
-                  </div>
-                </td>`
-              : ''
-          }
+              ` : ''}
+            </div>
+          </td>
         `;
+
+        tr.querySelector('.btn-reset-pin').addEventListener('click', () => Acesso.liberarPin(student));
 
         if (isAdmin) {
           const editBtn = tr.querySelector('.btn-admin-edit-student');
@@ -3945,7 +3912,7 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
                 title: 'Remover Aluno',
                 message: `Tem certeza que deseja realmente remover o aluno "${student.name}"? Todas as matrículas e presenças registradas para este aluno serão excluídas.`,
                 onConfirm: async () => {
-                  await deleteStudentByAdmin(student.key);
+                  if (!(await deleteStudentByAdmin(student.key))) return;
                   const currentFilter = document.getElementById('filterStatsClassSelect').value || 'ALL';
                   renderStudentsStatsTable(currentFilter);
                   renderAll();
@@ -3998,46 +3965,19 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
 
       state.enrollments.filter(ehDaPessoa).forEach(e => Object.assign(e, { studentName: newName, whatsapp: formattedWa, tribe: newTribe }));
       chamadas.forEach(r => Object.assign(r, { studentName: newName, whatsapp: formattedWa }));
-      salvarLocal(STORAGE_KEYS.localEnrollments, state.enrollments);
-      salvarLocal(STORAGE_KEYS.localRollCall, state.rollCallRecords);
-      salvarLocal(STORAGE_KEYS.localArchived, state.archivedRollCalls);
       return true;
     }
 
     async function deleteStudentByAdmin(studentKey) {
-      const enrollmentsToDelete = state.enrollments.filter((enr) => {
-        const key = normalizeWhatsappDigits(enr.whatsapp) || enr.studentName.toLowerCase();
-        return key === studentKey;
-      });
-      const rollCallsToDelete = [...state.rollCallRecords, ...state.archivedRollCalls].filter((rc) => {
-        const key = normalizeWhatsappDigits(rc.whatsapp) || rc.studentName.toLowerCase();
-        return key === studentKey;
-      });
-
-      const enrIds = new Set(enrollmentsToDelete.map(e => e.id));
-      const rcIds = new Set(rollCallsToDelete.map(r => r.id));
-
-      state.enrollments = state.enrollments.filter(e => !enrIds.has(e.id));
-      state.rollCallRecords = state.rollCallRecords.filter(r => !rcIds.has(r.id));
-      state.archivedRollCalls = state.archivedRollCalls.filter(r => !rcIds.has(r.id));
-      salvarLocal(STORAGE_KEYS.localArchived, state.archivedRollCalls);
-
-      salvarLocal(STORAGE_KEYS.localEnrollments, state.enrollments);
-      salvarLocal(STORAGE_KEYS.localRollCall, state.rollCallRecords);
-
-      if (state.isSupabaseConnected && state.supabaseClient) {
-        try {
-          for (const enr of enrollmentsToDelete) {
-            await state.supabaseClient.from('alunos_aulas').delete().eq('id', enr.id);
-          }
-          for (const rc of rollCallsToDelete) {
-            await state.supabaseClient.from('chamada_presencas').delete().eq('id', rc.id);
-          }
-        } catch (err) {
-          console.error('Erro ao remover aluno no Supabase:', err);
-          showToast('Removido localmente; verifique a exclusão no Supabase.', 'error');
-        }
-      }
+      if (temBanco() && !(await gravar(
+        state.supabaseClient.rpc('remover_aluno', { p_whatsapp: studentKey }),
+        'O aluno não foi removido. Tente de novo.'
+      ))) return false;
+      const outraPessoa = (r) => (normalizeWhatsappDigits(r.whatsapp) || r.studentName.toLowerCase()) !== studentKey;
+      state.enrollments = state.enrollments.filter(outraPessoa);
+      state.rollCallRecords = state.rollCallRecords.filter(outraPessoa);
+      state.archivedRollCalls = state.archivedRollCalls.filter(outraPessoa);
+      return true;
     }
 
     /**
@@ -4081,8 +4021,7 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
 
       // Botão de acesso livre para Alunos (QR Code)
       document.getElementById('btnEnterAsStudent').addEventListener('click', () => {
-        closeAuthModal();
-        applyAccessRole('aluno');
+        Acesso.entrarComoAluno();
       });
 
       // Botão copiar link direto do QR Code dos Alunos (?aluno=1)
@@ -4120,76 +4059,11 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
       document.getElementById('inputLoginStudentWhatsapp').addEventListener('input', (e) => {
         e.target.value = formatWhatsappMask(e.target.value);
       });
-      document.getElementById('studentLoginForm').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const whatsapp = document.getElementById('inputLoginStudentWhatsapp').value.trim();
-        const cleanDigits = normalizeWhatsappDigits(whatsapp);
-        const errBox = document.getElementById('studentLoginErrorMsg');
-
-        if (cleanDigits.length < 10) {
-          errBox.textContent = 'Informe um WhatsApp válido com DDD.';
-          errBox.classList.remove('hidden');
-          return;
-        }
-
-        const matchedEnrollment = state.enrollments.find(
-          enr => normalizeWhatsappDigits(enr.whatsapp) === cleanDigits
-        );
-
-        if (!matchedEnrollment) {
-          errBox.textContent = 'WhatsApp não encontrado. Clique em "Cadastrar" para criar seu cadastro.';
-          errBox.classList.remove('hidden');
-          return;
-        }
-
-        errBox.classList.add('hidden');
-        saveStudentProfile(
-          matchedEnrollment.studentName,
-          formatWhatsappMask(matchedEnrollment.whatsapp),
-          matchedEnrollment.tribe || ''
-        );
-        closeStudentLoginModal();
-        renderAll();
-        showToast(`Bem-vindo(a) de volta, ${matchedEnrollment.studentName}!`, 'success');
-      });
       document.getElementById('btnCloseEnrollModal').addEventListener('click', closeStudentEnrollModal);
       document.getElementById('btnCancelEnroll').addEventListener('click', closeStudentEnrollModal);
       document.getElementById('inputStudentWhatsapp').addEventListener('input', (e) => {
         e.target.value = formatWhatsappMask(e.target.value);
       });
-      document.getElementById('studentEnrollForm').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const name = document.getElementById('inputStudentName').value.trim();
-        const whatsapp = document.getElementById('inputStudentWhatsapp').value.trim();
-        const tribe = document.getElementById('inputStudentTribe').value.trim();
-        const classId = document.getElementById('enrollTargetClassId').value;
-
-        if (!name || normalizeWhatsappDigits(whatsapp).length < 10 || !tribe) {
-          showToast('Informe seu nome completo, um WhatsApp válido com DDD e selecione sua tribo.', 'error');
-          return;
-        }
-
-        const antigo = normalizeWhatsappDigits(state.studentProfile.whatsapp);
-        const novo = normalizeWhatsappDigits(whatsapp);
-        if (antigo && antigo !== novo && state.enrollments.some(e => normalizeWhatsappDigits(e.whatsapp) === novo)) {
-          showToast('Este WhatsApp já é de outro aluno. Confira o número.', 'error');
-          return;
-        }
-        // Quem já entrou muda os dados em todas as aulas, para o professor ver o mesmo que o aluno
-        if (antigo && !(await updateStudentData(antigo, name, whatsapp, tribe))) return;
-        if (classId && !(await enrollStudentInClass(classId, name, whatsapp, tribe))) return;
-        saveStudentProfile(name, formatWhatsappMask(whatsapp), tribe);
-
-        if (classId) {
-          showToast('Cadastro na aula realizado com sucesso!', 'success');
-        } else {
-          showToast('Seus dados foram atualizados!', 'success');
-        }
-
-        closeStudentEnrollModal();
-        renderAll();
-      });
-
       // Cadastro de aluno pelo professor, dentro da lista de chamada
       document.getElementById('addStudentTribe').innerHTML = document.getElementById('inputStudentTribe').innerHTML;
       document.getElementById('btnAddStudentToClass').addEventListener('click', addStudentFromRollCall);
@@ -4225,38 +4099,6 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
         toggleModal('archivesModal', true);
       });
       document.getElementById('btnCloseArchivesModal').addEventListener('click', () => toggleModal('archivesModal', false));
-
-      // Sair do perfil de aluno neste aparelho
-      document.getElementById('btnStudentLogout').addEventListener('click', () => {
-        saveStudentProfile('', '', '');
-        state.studentView = null;
-        renderAll();
-        showToast('Você saiu. Até a próxima aula!', 'info');
-      });
-
-      // Autenticação por senha ao abrir o sistema
-      document.getElementById('authForm').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const pwd = document.getElementById('inputAccessPassword').value.trim();
-        const errBox = document.getElementById('authErrorMsg');
-
-        if (pwd === ACCESS_PASSWORDS.professor) {
-          errBox.classList.add('hidden');
-          closeAuthModal();
-          applyAccessRole('professor');
-        } else if (pwd === ACCESS_PASSWORDS.admin) {
-          errBox.classList.add('hidden');
-          closeAuthModal();
-          applyAccessRole('admin');
-        } else {
-          errBox.classList.remove('hidden');
-          document.getElementById('inputAccessPassword').focus();
-        }
-      });
-
-      document.getElementById('btnSwitchRole').addEventListener('click', () => {
-        openAuthModal();
-      });
 
       // Modal Criar Nova Aula (Administrador)
       document.getElementById('btnCloseNewClassModal').addEventListener('click', closeNewClassModal);
@@ -4383,7 +4225,7 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
             }
           }
 
-          await saveOrUpdateRecord({
+          const salvo = await saveOrUpdateRecord({
             id: recordId,
             classId: cls.id,
             className: cls.name,
@@ -4396,6 +4238,7 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
             teacher,
             photos: uploadedPhotos
           });
+          if (!salvo) return;
 
           state.currentWeekSundayStr = getSundayOfWeek(lessonDate);
           state.selectedDayCode = cls.day;
@@ -4416,7 +4259,7 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
           title: 'Excluir Lançamento',
           message: 'Deseja realmente excluir este lançamento de frequência e suas fotos?',
           onConfirm: async () => {
-            await deleteRecordById(recordId);
+            if (!(await deleteRecordById(recordId))) return;
             closeAttendanceModal();
             renderAll();
             showToast('Lançamento excluído.', 'info');
@@ -4454,39 +4297,13 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
         salvarLocal(STORAGE_KEYS.supabaseCfg, state.supabaseConfig);
         initSupabaseClient();
         await fetchScheduleFromSupabase();
-        await fetchAllRecords();
-        await fetchEnrollmentsAndRollCall();
+        await carregarDadosDaEquipe();
         renderAll();
 
         const modal = document.getElementById('supabaseModal');
         modal.classList.add('hidden');
         modal.classList.remove('flex');
         showToast('Configuração do Supabase atualizada e sincronizada!', 'success');
-      });
-
-      document.getElementById('btnDisconnectSupabase').addEventListener('click', () => {
-        if (state.isDemoMode) {
-          showToast('Limpe os dados de teste antes de mudar a conexão.', 'error');
-          return;
-        }
-        state.supabaseConfig = { url: '', anonKey: '', bucket: 'aula-fotos' };
-        salvarLocal(STORAGE_KEYS.supabaseCfg, state.supabaseConfig);
-        initSupabaseClient();
-        const modal = document.getElementById('supabaseModal');
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-        showToast('Modo local ativado.', 'info');
-      });
-
-      document.getElementById('btnCopySql').addEventListener('click', () => {
-        const sqlText = document.getElementById('supabaseSqlSnippet').textContent;
-        const tempArea = document.createElement('textarea');
-        tempArea.value = sqlText;
-        document.body.appendChild(tempArea);
-        tempArea.select();
-        document.execCommand('copy');
-        document.body.removeChild(tempArea);
-        showToast('Script SQL copiado para a área de transferência!', 'success');
       });
 
       // Acessibilidade dos modais: papel de diálogo, nome do botão fechar e tecla Esc
@@ -4530,23 +4347,11 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
       loadSavedSupabaseConfig();
       initSupabaseClient();
       loadExportedWeeks();
-      loadStudentProfile();
       applyFixedLogo();
       bindEvents();
 
       await fetchScheduleFromSupabase();
-      await fetchAllRecords();
-      await fetchEnrollmentsAndRollCall();
-      await purgeExpiredPhotos();
-
-      // Se o link aberto vier com ?aluno=1 (QR Code da sala), entra direto no modo Aluno
-      const params = new URLSearchParams(window.location.search);
-      if (params.get('aluno') === '1' || params.get('modo') === 'aluno') {
-        closeAuthModal();
-        applyAccessRole('aluno');
-      } else {
-        openAuthModal();
-      }
+      await Acesso.iniciar();
     });
   </script>
 </body>

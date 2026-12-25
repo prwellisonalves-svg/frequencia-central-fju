@@ -182,3 +182,7 @@ label:has(> #inputSharePhoto:focus-visible) { outline: 3px solid #38bdf8; outlin
 .grafico-semanas li:is(:hover, :focus-visible) .dica { display: block; }
 .grafico-semanas li:first-child .dica { left: 0; }
 .grafico-semanas li:last-child .dica { right: 0; }
+
+/* ---------- PIN do aluno ---------- */
+.campo-pin { letter-spacing: 0.5em; font-weight: 800; }
+.campo-pin::placeholder { letter-spacing: normal; font-weight: 400; }
