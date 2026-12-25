@@ -1,4 +1,4 @@
--- ETAPA 2 • Perfis da equipe e PIN do aluno. Não muda nada no site atual.
+-- ETAPA 2 • Perfis da equipe e PIN do aluno. O site atual continua funcionando.
 -- Antes: crie o primeiro ADM em Authentication > Users e troque o e-mail e o nome abaixo.
 begin;
 
@@ -70,6 +70,9 @@ create or replace function public.mascara_whatsapp(p text) returns text
 language sql immutable set search_path = '' as $$
   select '(' || substr(d, 1, 2) || ') ' || substr(d, 3, 5) || '-' || substr(d, 8) from (select public.so_numeros(p) d) x
 $$;
+
+-- A tribo do aluno entrou no site, mas a coluna ainda não existia no banco
+alter table public.alunos_aulas add column if not exists tribe text;
 
 insert into public.alunos (whatsapp, nome, tribo)
 select distinct on (public.so_numeros(whatsapp)) public.so_numeros(whatsapp), student_name, coalesce(tribe, '')
