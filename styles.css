@@ -4,7 +4,7 @@
 .trilha {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--passos, 5), minmax(0, 1fr));
   gap: 0.25rem;
 }
 .trilha::before,
@@ -12,20 +12,21 @@
   content: '';
   position: absolute;
   top: 1.375rem;
-  left: 10%;
-  width: 80%;
+  left: calc(50% / var(--passos, 5));
+  width: calc(100% - 100% / var(--passos, 5));
   height: 3px;
   border-radius: 2px;
-  background: #1e3a7a;
+  background: #cfdcf5;
 }
 .trilha::after {
-  background: #38bdf8;
+  background: #2563eb;
   transform: scaleX(var(--avanco, 0));
   transform-origin: left;
 }
-.trilha li {
-  position: relative;
-  z-index: 1;
+.trilha li { position: relative; z-index: 1; }
+.trilha button {
+  width: 100%;
+  cursor: pointer;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -42,12 +43,87 @@
   border: 2px solid;
 }
 .medalha svg { width: 1.375rem; height: 1.375rem; }
-.medalha.bloqueada { background: #0a1638; border-color: #1e3a7a; color: #6b86bd; }
-.medalha.ganha { background: #1d4ed8; border-color: #38bdf8; color: #fff; }
+.medalha.bloqueada { background: #eef3fc; border-color: #b8caec; color: #5b75a8; }
+.medalha.ganha { background: #2563eb; border-color: #1d4ed8; color: #fff; }
 .medalha.ganha.ouro { background: #b45309; border-color: #fcd34d; }
+.trilha button .medalha { transition: transform 0.2s; }
+.trilha button:hover .medalha { transform: translateY(-2px); }
+.trilha button[aria-pressed="true"] .medalha { outline: 2px solid #0a1638; outline-offset: 3px; }
+.trilha .proxima .medalha { background: #fef3c7; border-color: #f59e0b; color: #92400e; animation: medalha-proxima 2s ease-in-out infinite; }
+@keyframes medalha-proxima {
+  50% { box-shadow: 0 0 0 7px rgba(245, 158, 11, 0.22); }
+}
 .medalha.nova { animation: medalha-nova 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
 @keyframes medalha-nova {
   from { transform: scale(0.4); opacity: 0; }
+}
+
+.painel-conquistas {
+  display: grid;
+  gap: 1.75rem;
+  margin-top: 1rem;
+  padding: 1.25rem;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 12px 28px rgba(10, 22, 56, 0.22);
+}
+.resumo-curso { display: flex; align-items: center; gap: 1.25rem; }
+.anel { position: relative; flex-shrink: 0; width: 7.5rem; height: 7.5rem; }
+.anel svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.anel circle { fill: none; stroke: #dbe6fb; stroke-width: 11; }
+.anel .anel-valor {
+  stroke: #2563eb;
+  stroke-dasharray: var(--parte) 1;
+  animation: anel-encher 0.9s ease-out;
+}
+@keyframes anel-encher { from { stroke-dasharray: 0 1; } }
+.anel p { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; color: #475569; font-size: 0.75rem; font-weight: 600; }
+.anel strong { font-size: 2rem; line-height: 1; font-weight: 900; color: #0a1638; }
+.detalhe-medalha { display: grid; gap: 0.375rem; padding: 0.875rem 1rem; border-radius: 0.75rem; background: #eaf1fe; }
+.barra { height: 0.5rem; margin-top: 0.25rem; border-radius: 1rem; background: #c9d9f6; overflow: hidden; }
+.barra span { display: block; height: 100%; border-radius: inherit; background: #2563eb; width: calc(var(--parte) * 100%); }
+.cartela { display: flex; flex-wrap: wrap; gap: 0.375rem; }
+.cartela i { width: 1.375rem; height: 1.375rem; border-radius: 0.375rem; border: 2px dashed #9db4de; }
+.cartela .veio { border: 0; background: #34d399 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23052e1f' stroke-width='3.5'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center / 80%; }
+.cartela .faltou { border: 0; background: #fecdd3 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239f1239' stroke-width='3'%3E%3Cpath d='m7 7 10 10M17 7 7 17'/%3E%3C/svg%3E") center / 80%; }
+.chip-curso { padding: 0.5rem 1rem; border-radius: 2rem; border: 1px solid rgba(255, 255, 255, 0.6); color: #fff; font-size: 0.8125rem; font-weight: 700; cursor: pointer; }
+.chip-curso[aria-pressed="true"] { background: #fff; border-color: #fff; color: #0a1638; }
+@media (min-width: 1024px) {
+  .painel-conquistas { grid-template-columns: 2fr 3fr; padding: 1.75rem; }
+}
+
+/* ---------- Cards da área do aluno ---------- */
+.cards-aluno:not(.hidden) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+.card-aluno {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 1rem;
+  border-radius: 1rem;
+  border: 2px solid #fff;
+  background: #fff;
+  color: #0a1638;
+  box-shadow: 0 8px 20px rgba(10, 22, 56, 0.2);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+.card-aluno:hover { background: #eaf1fe; }
+.card-aluno[aria-pressed="true"] { background: #7dd3fc; }
+.card-aluno svg { flex-shrink: 0; width: 2rem; height: 2rem; fill: none; stroke: #2563eb; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.card-aluno[aria-pressed="true"] svg { stroke: #0a1638; }
+.card-aluno-texto { display: grid; gap: 0.125rem; min-width: 0; }
+.card-aluno strong { font-size: 1rem; line-height: 1.2; font-weight: 800; }
+.card-aluno small { font-size: 0.8125rem; color: #475569; }
+.card-aluno.com-aviso small { color: #047857; font-weight: 800; }
+.card-aluno[aria-pressed="true"] small { color: #0a1638; }
+@media (max-width: 639px) {
+  .cards-aluno:not(.hidden) { gap: 0.5rem; }
+  .card-aluno { flex-direction: column; justify-content: flex-start; gap: 0.5rem; padding: 0.875rem 0.375rem; text-align: center; }
+  .card-aluno strong { font-size: 0.8125rem; }
+  .card-aluno small { font-size: 0.75rem; }
+  .anel { width: 6.5rem; height: 6.5rem; }
 }
 
 /* ---------- Dias da semana: faixa deslizante no celular ---------- */
