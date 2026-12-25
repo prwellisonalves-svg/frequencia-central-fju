@@ -43,12 +43,30 @@ const Conquistas = (() => {
   const semAcento = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
   const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
 
-  /** Período de uma aula. Uma aula por semana: 1 mês = 4 aulas, com folga para feriados (3 meses = 13 semanas). */
+  /** Opções do seletor do ADM: s = semanas, m = meses. */
+  const DURACOES = [...Array.from({ length: 20 }, (_, i) => `s${i + 1}`), 'm3', 'm6', 'm12'];
+
+  function nomeDuracao(codigo) {
+    const n = Number(codigo.slice(1));
+    return codigo[0] === 's' ? plural(n, 'semana', 'semanas') : plural(n, 'mês', 'meses');
+  }
+
+  /**
+   * Período de uma aula, com uma aula por semana.
+   * Em semanas a conta é exata; em meses há folga para feriados (3 meses = 13 semanas e 12 aulas).
+   */
   function periodoDaAula(turma) {
     const inicio = turma.periodoInicio || PERIODO_PADRAO.inicio;
+    const emSemanas = Number(turma.duracaoSemanas) || 0;
     const meses = Number(turma.duracaoMeses) || PERIODO_PADRAO.meses;
-    const semanas = Math.round((meses * 13) / 3);
-    return { inicio, meses, aulas: meses * 4, fim: addDaysISO(inicio, semanas * 7 - 1) };
+    const semanas = emSemanas || Math.round((meses * 13) / 3);
+    return {
+      inicio,
+      semanas,
+      duracao: emSemanas ? `s${emSemanas}` : `m${meses}`,
+      aulas: emSemanas || meses * 4,
+      fim: addDaysISO(inicio, semanas * 7 - 1)
+    };
   }
 
   /** Aulas dadas de uma turma: datas do período em que houve chamada. Aula cancelada não entra. */
@@ -136,7 +154,7 @@ const Conquistas = (() => {
             ? 'Tente de novo no próximo período'
             : encerrado ? '100% de presença' : 'Não falte até o fim do período'
         }
-      ];
+      ].filter((e) => e.id !== 'mes-completo' || periodos.some((p) => p.semanas >= SEMANAS_MES)); // curso curto não tem mês para completar
 
       aulas.sort((a, b) => a.data.localeCompare(b.data));
       return { ...curso, presencas, seguidas, total, encerrado, inicio, fim, aulas, trilha, especiais };
@@ -346,5 +364,5 @@ const Conquistas = (() => {
     }
   }
 
-  return { calcular, contar, periodoDaAula, render };
+  return { calcular, contar, periodoDaAula, DURACOES, nomeDuracao, render };
 })();
