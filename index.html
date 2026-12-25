@@ -868,6 +868,7 @@
           </div>
           <pre id="supabaseSqlSnippet" class="text-[10px] leading-relaxed bg-blue-50 text-slate-800 p-3 rounded-xl border border-blue-200 overflow-x-auto max-h-40">grant usage on schema public to anon, authenticated;
 alter table public.grade_aulas add column if not exists duracao_meses int check (duracao_meses between 1 and 12);
+alter table public.grade_aulas add column if not exists duracao_semanas int check (duracao_semanas between 1 and 20);
 alter table public.grade_aulas add column if not exists periodo_inicio date;
 grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_aulas, public.checkin_sessoes, public.chamada_presencas to anon, authenticated;</pre>
         </div>
@@ -1424,6 +1425,7 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
             time: item.time,
             name: item.name,
             duracaoMeses: item.duracao_meses ?? null,
+            duracaoSemanas: item.duracao_semanas ?? null,
             periodoInicio: item.periodo_inicio ? String(item.periodo_inicio).slice(0, 10) : null
           }));
           writeLocalSchedule(state.schedule);
@@ -1480,6 +1482,7 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
       if (!state.isDemoMode && state.isSupabaseConnected && state.supabaseClient) {
         const row = {};
         if ('duracaoMeses' in changes) row.duracao_meses = changes.duracaoMeses;
+        if ('duracaoSemanas' in changes) row.duracao_semanas = changes.duracaoSemanas;
         if ('periodoInicio' in changes) row.periodo_inicio = changes.periodoInicio;
         try {
           const { data, error } = await state.supabaseClient
@@ -2434,13 +2437,13 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
                         id="duracao-${escapeHTML(cls.id)}"
                         class="select-duracao rounded-lg bg-white border border-blue-300 px-2.5 py-1.5 text-xs font-bold text-fjuNavy cursor-pointer"
                       >
-                        ${Array.from({ length: 12 }, (_, i) => i + 1).map(m =>
-                          `<option value="${m}" ${m === periodo.meses ? 'selected' : ''}>${m} ${m === 1 ? 'mês' : 'meses'}</option>`
+                        ${[...new Set([...Conquistas.DURACOES, periodo.duracao])].map(d =>
+                          `<option value="${d}" ${d === periodo.duracao ? 'selected' : ''}>${Conquistas.nomeDuracao(d)}</option>`
                         ).join('')}
                       </select>
                     </div>
                     <p class="text-xs text-slate-700">
-                      ${formatDateBR(periodo.inicio)} a ${formatDateBR(periodo.fim)} • ${periodo.aulas} aulas
+                      ${formatDateBR(periodo.inicio)} a ${formatDateBR(periodo.fim)} • ${periodo.aulas} ${periodo.aulas === 1 ? 'aula' : 'aulas'}
                     </p>
                     <div class="flex flex-wrap items-center justify-between gap-2">
                       <span class="text-[11px] font-semibold ${cls.periodoInicio ? 'text-emerald-700' : 'text-slate-600'}">
@@ -2521,11 +2524,16 @@ grant all on table public.frequencia_aulas, public.grade_aulas, public.alunos_au
           // Mexer na duração não pode abrir a lista de chamada, que é o clique do card
           card.querySelector('.area-periodo').addEventListener('click', (e) => e.stopPropagation());
           card.querySelector('.select-duracao').addEventListener('change', async (e) => {
-            const meses = Number(e.target.value);
+            const duracao = e.target.value;
+            const n = Number(duracao.slice(1));
+            const emSemanas = duracao[0] === 's';
             e.target.disabled = true;
-            const ok = await updateClassPeriod(cls.id, { duracaoMeses: meses });
+            const ok = await updateClassPeriod(cls.id, {
+              duracaoSemanas: emSemanas ? n : null,
+              duracaoMeses: emSemanas ? null : n
+            });
             renderAll();
-            if (ok) showToast(`Duração de "${cls.name}": ${meses} ${meses === 1 ? 'mês' : 'meses'}. Conquistas ajustadas!`, 'success');
+            if (ok) showToast(`Duração de "${cls.name}": ${Conquistas.nomeDuracao(duracao)}. Conquistas ajustadas!`, 'success');
           });
 
           const resetBtn = card.querySelector('.btn-reset-cycle');
