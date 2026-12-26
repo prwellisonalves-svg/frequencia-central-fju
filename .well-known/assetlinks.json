@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.centralfju.frequencia",
+      "sha256_cert_fingerprints": ["7A:62:76:A6:68:71:5F:7E:00:98:9C:6E:58:7D:AC:68:9A:5D:1B:9D:15:04:A6:2D:BA:08:11:62:D6:1B:B8:BB"]
+    }
+  }
+]
