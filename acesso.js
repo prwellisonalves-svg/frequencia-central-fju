@@ -323,7 +323,7 @@ const Acesso = (() => {
       const { data, error } = await state.supabaseClient.auth.signInWithPassword({ email: state.equipeUsuario.email, password: senha });
       toggleModal('newPasswordModal', false);
       if (error) {
-        openAuthModal();
+        openAuthModal(true);
         showToast('Senha criada! Entre com ela para continuar.', 'success');
         return;
       }
@@ -434,7 +434,16 @@ const Acesso = (() => {
 
   function ligarEventos() {
     $('authForm').addEventListener('submit', enviarLoginEquipe);
-    $('btnSwitchRole').addEventListener('click', () => (state.userRole === 'aluno' ? openAuthModal() : sairDaEquipe()));
+    $('btnSwitchRole').addEventListener('click', () => (state.userRole === 'aluno' ? openAuthModal(true) : sairDaEquipe()));
+    $('btnShowTeamLogin').addEventListener('click', () => {
+      mostrarLoginDaEquipe(true);
+      $('inputAccessEmail').focus();
+    });
+    $('btnBackToChoices').addEventListener('click', () => {
+      erro('authErrorMsg', '');
+      mostrarLoginDaEquipe(false);
+      $('btnShowTeamLogin').focus();
+    });
     $('newPasswordForm').addEventListener('submit', enviarNovaSenha);
     $('btnCancelNewPassword').addEventListener('click', () => {
       toggleModal('newPasswordModal', false);
@@ -480,7 +489,7 @@ const Acesso = (() => {
     const { data } = await state.supabaseClient.auth.getSession();
     const falha = data.session ? await abrirEquipe(data.session.user) : '';
     if (falha !== null) {
-      openAuthModal();
+      openAuthModal(Boolean(falha));
       if (falha) erro('authErrorMsg', falha);
     }
   }
