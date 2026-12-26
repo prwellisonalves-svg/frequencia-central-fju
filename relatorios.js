@@ -55,15 +55,15 @@ const Relatorios = (() => {
     if (apoio) escrever(doc, apoio, x + 5, y + 12.3, { tam: 7.8, cor: APOIO, largura: w - 10 });
   }
 
-  /** O logo da página é SVG; o PDF precisa de imagem comum. */
+  /** O logo é WebP; o PDF só aceita PNG ou JPEG. */
   async function carregarLogo() {
     try {
       const img = new Image();
       img.src = document.getElementById('fjuLogoImg').src;
       await img.decode();
       const tela = document.createElement('canvas');
-      tela.width = tela.height = 360;
-      tela.getContext('2d').drawImage(img, 0, 0, 360, 360);
+      tela.width = tela.height = 447;
+      tela.getContext('2d').drawImage(img, 0, 0, 447, 447);
       return tela.toDataURL('image/png');
     } catch (_) {
       return null;
@@ -73,8 +73,12 @@ const Relatorios = (() => {
   function cabecalho(doc, logo, titulo, linha) {
     caixa(doc, MARGEM, 12, LARGURA, 27, '#38bdf8', 4);
     caixa(doc, MARGEM, 12, LARGURA, 25.6, '#1d4ed8', 4);
-    const x = logo ? MARGEM + 28 : MARGEM + 6;
-    if (logo) doc.addImage(logo, 'PNG', MARGEM + 5, 15, 19, 19);
+    const x = logo ? MARGEM + 30 : MARGEM + 6;
+    if (logo) {
+      doc.setFillColor('#ffffff');
+      doc.circle(MARGEM + 14.75, 24.75, 11.4, 'F');
+      doc.addImage(logo, 'PNG', MARGEM + 4, 14, 21.5, 21.5);
+    }
     escrever(doc, 'CENTRAL FJU', x, 19.5, { tam: 8, cor: '#dbeafe', forte: true });
     escrever(doc, titulo, x, 26.5, { tam: 16, cor: '#ffffff', forte: true, largura: 152 });
     escrever(doc, linha, x, 32.3, { tam: 9.5, cor: '#dbeafe', largura: 152 });
