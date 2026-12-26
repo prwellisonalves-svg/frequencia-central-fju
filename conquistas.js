@@ -16,6 +16,8 @@ const Conquistas = (() => {
   const CHAVE_VISTAS = 'central_fju_conquistas_vistas_v1';
   const MINIMO_FORMATURA = 0.75;
   const SEMANAS_MES = 4;
+  const ORGULHO_LUGARES = 3;
+  const ORGULHO_MINIMO = 3; // presenças para entrar na disputa
 
   const TRILHA = [
     { id: 'primeiro-passo', nome: 'Primeiro Passo', icone: 'broto' },
@@ -32,6 +34,7 @@ const Conquistas = (() => {
     alvo: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
     capelo: '<path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c3 3 9 3 12 0v-5"/><path d="M22 9v6"/>',
     calendario: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/>',
+    escudo: '<path d="M12 3 4 6v5c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6l-8-3Z"/><path d="m12 8 1.2 2.5 2.7.4-2 1.9.5 2.7-2.4-1.3-2.4 1.3.5-2.7-2-1.9 2.7-.4L12 8Z"/>',
     diamante: '<path d="M6 4h12l4 6-10 11L2 10l4-6Z"/><path d="M2 10h20M9 10l3 11 3-11"/>'
   };
 
@@ -308,6 +311,43 @@ const Conquistas = (() => {
     return new Set(novas);
   }
 
+  /** Orgulho da Tribo: vale para todas as aulas juntas. A posição vem pronta do banco, sem dados de outros alunos. */
+  function orgulhoDaTribo() {
+    const o = state.orgulho;
+    if (o === undefined) return null;
+    const item = { id: 'orgulho-da-tribo', nome: 'Orgulho da Tribo', icone: 'escudo' };
+    if (o === null) return { ...item, ganha: false, texto: 'Escolha a sua tribo em Meus dados para participar.' };
+    const faltam = ORGULHO_MINIMO - o.presencas;
+    const ganha = faltam <= 0 && o.posicao <= ORGULHO_LUGARES;
+    return {
+      ...item,
+      ganha,
+      tribo: o.tribo,
+      presencas: o.presencas,
+      texto: faltam > 0
+        ? `${faltam === 1 ? 'Falta' : 'Faltam'} ${plural(faltam, 'presença', 'presenças')} para entrar na disputa da tribo ${o.tribo}.`
+        : ganha
+          ? `Você está em ${o.posicao}º lugar em presenças na tribo ${o.tribo}. Continue vindo para não perder o lugar!`
+          : `Você está em ${o.posicao}º lugar em presenças na tribo ${o.tribo}. Os ${ORGULHO_LUGARES} primeiros ganham.`
+    };
+  }
+
+  function htmlOrgulho(novas) {
+    const o = orgulhoDaTribo();
+    if (!o) return '';
+    return `
+      <article class="painel-orgulho">
+        ${medalha(o, novas.has(o.id))}
+        <div class="min-w-0">
+          <p class="text-xs font-bold text-blue-700">Desafio da tribo</p>
+          <h4 class="text-base font-black text-fjuNavy">${o.nome}</h4>
+          <p class="text-sm text-slate-600">${escapeHTML(o.texto)}</p>
+          <span class="sr-only">${o.ganha ? '(conquistada)' : '(bloqueada)'}</span>
+          ${o.ganha ? botaoCompartilhar(o) : ''}
+        </div>
+      </article>`;
+  }
+
   const calcularAgora = (matriculas) => calcular({
     matriculas,
     grade: state.schedule,
@@ -315,11 +355,16 @@ const Conquistas = (() => {
     hoje: getTodayISOInTZ()
   });
 
-  const listarGanhas = (cursos) => cursos.flatMap((c) =>
-    [...c.trilha, ...c.especiais].filter((i) => i.ganha).map((i) => ({
-      id: `${c.chave}:${i.id}`, vista: `${c.inicio}|${c.chave}:${i.id}`, nome: i.nome, curso: c.nome
-    }))
-  );
+  function listarGanhas(cursos) {
+    const ganhas = cursos.flatMap((c) =>
+      [...c.trilha, ...c.especiais].filter((i) => i.ganha).map((i) => ({
+        id: `${c.chave}:${i.id}`, vista: `${c.inicio}|${c.chave}:${i.id}`, nome: i.nome, curso: c.nome
+      }))
+    );
+    const o = cursos.length > 0 && orgulhoDaTribo();
+    if (o && o.ganha) ganhas.push({ id: o.id, vista: `${o.id}|${o.tribo}`, nome: o.nome, curso: o.tribo });
+    return ganhas;
+  }
 
   /** Total de conquistas ganhas, para o card da área do aluno. */
   const contar = (matriculas) => listarGanhas(calcularAgora(matriculas)).length;
@@ -345,7 +390,7 @@ const Conquistas = (() => {
     const novaAqui = curso.trilha.filter((t) => novas.some((g) => g.id === `${curso.chave}:${t.id}`)).pop();
     if (novaAqui) medalhaAberta[curso.chave] = novaAqui.id; // abre a que acabou de ganhar, pronta para compartilhar
 
-    const montar = (novas) => htmlSeletor(cursos, curso) + htmlCurso(curso, novas);
+    const montar = (novas) => htmlSeletor(cursos, curso) + htmlCurso(curso, novas) + htmlOrgulho(novas);
     const base = aluno + montar(new Set());
     if (base === ultimoHtml) return; // nada mudou: não repinta nem repete a animação
     ultimoHtml = base;
@@ -362,13 +407,15 @@ const Conquistas = (() => {
       render(matriculas, aluno);
     }));
     lista.querySelectorAll('[data-compartilhar]').forEach((b) => b.addEventListener('click', () => {
-      const item = [...curso.trilha, ...curso.especiais].find((i) => i.id === b.dataset.compartilhar);
+      const orgulho = orgulhoDaTribo();
+      const daTribo = orgulho && b.dataset.compartilhar === orgulho.id;
+      const item = daTribo ? orgulho : [...curso.trilha, ...curso.especiais].find((i) => i.id === b.dataset.compartilhar);
       Compartilhar.abrir({
         nome: item.nome,
         icone: ICONES[item.icone],
         ouro: Boolean(item.ouro),
-        curso: curso.nome,
-        presencas: curso.presencas,
+        curso: daTribo ? orgulho.tribo : curso.nome,
+        presencas: daTribo ? orgulho.presencas : curso.presencas,
         aluno: state.studentProfile.name
       });
     }));

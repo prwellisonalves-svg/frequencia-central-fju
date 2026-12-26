@@ -19,6 +19,7 @@ const Acesso = (() => {
     state.archivedRollCalls = [];
     state.records = [];
     state.resumoAulas = new Map();
+    state.orgulho = undefined;
     setStudentProfile();
   }
 
@@ -93,6 +94,7 @@ const Acesso = (() => {
       return false;
     }
     setStudentProfile(r.nome, r.whatsapp, r.tribo);
+    state.orgulho = r.orgulho;
     state.enrollments = r.matriculas.map((m) => ({
       id: m.id, classId: m.class_id, studentName: r.nome, whatsapp: r.whatsapp, tribe: r.tribo, createdAt: m.created_at
     }));
