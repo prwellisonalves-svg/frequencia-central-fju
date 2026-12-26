@@ -1,0 +1,5 @@
+android/lib/
+android/out/
+android/chave/
+android/*.apk
+*.jks
