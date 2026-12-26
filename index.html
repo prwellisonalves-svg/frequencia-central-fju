@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0A1638" />
   <title>Sistema de Frequência • Central FJU</title>
+  <link rel="icon" href="favicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
 
   <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -60,13 +62,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
       <!-- Identidade Visual & Logo -->
       <div class="flex items-center gap-3.5">
-        <div class="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full p-0.5 bg-gradient-to-tr from-fjuRed via-fjuCyan to-fjuRoyal shadow-md shrink-0 overflow-hidden">
-          <img
-            id="fjuLogoImg"
-            alt="Logo Central FJU"
-            class="w-full h-full object-cover rounded-full bg-fjuNavy"
-          />
-        </div>
+        <img id="fjuLogoImg" src="logo.webp" width="447" height="447" alt="Logo Central FJU" class="w-14 h-14 sm:w-16 sm:h-16 rounded-full shadow-md shrink-0" />
 
         <div>
           <div class="flex items-center gap-2 flex-wrap">
@@ -459,30 +455,29 @@
   <div id="authModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/75 backdrop-blur-sm">
     <div class="w-full max-w-md rounded-2xl bg-white border border-blue-200 p-6 shadow-2xl space-y-5">
       <div class="flex flex-col items-center text-center gap-2">
-        <div class="w-16 h-16 rounded-full p-0.5 bg-gradient-to-tr from-fjuRed via-fjuCyan to-fjuRoyal shadow-lg overflow-hidden">
-          <img id="authModalLogoImg" alt="Central FJU" class="w-full h-full object-cover rounded-full bg-fjuNavy" />
-        </div>
+        <img src="logo.webp" width="447" height="447" alt="" class="w-28 h-28 rounded-full shadow-lg" />
         <h2 class="text-xl font-black text-fjuNavy">CENTRAL <span class="text-blue-700">FJU</span></h2>
-        <p class="text-xs text-slate-700">Escolha como deseja acessar o sistema:</p>
+        <p id="authSubtitle" class="text-xs text-slate-700">Escolha como deseja acessar o sistema:</p>
       </div>
 
-      <button
-        id="btnEnterAsStudent"
-        type="button"
-        class="w-full py-3 px-4 rounded-xl bg-fjuBlue hover:bg-blue-700 text-white font-black text-sm shadow-lg transition cursor-pointer"
-      >
-        🎓 Sou Aluno
-      </button>
-
-      <div class="relative flex items-center justify-center">
-        <div class="border-t border-blue-200 w-full"></div>
-        <span class="bg-white px-3 text-[11px] font-bold uppercase tracking-wider text-slate-600 shrink-0">
-          ou equipe
-        </span>
-        <div class="border-t border-blue-200 w-full"></div>
+      <div id="authChoices" class="space-y-3">
+        <button
+          id="btnEnterAsStudent"
+          type="button"
+          class="w-full py-3.5 px-4 rounded-xl bg-fjuBlue hover:bg-blue-700 text-white font-black text-base shadow-lg transition cursor-pointer"
+        >
+          🎓 Sou Aluno
+        </button>
+        <button
+          id="btnShowTeamLogin"
+          type="button"
+          class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-blue-50 text-blue-800 border border-blue-300 font-extrabold text-sm transition cursor-pointer"
+        >
+          Equipe
+        </button>
       </div>
 
-      <form id="authForm" class="space-y-3">
+      <form id="authForm" class="hidden space-y-3">
         <div>
           <label for="inputAccessEmail" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">E-mail</label>
           <input id="inputAccessEmail" type="email" required autocomplete="username" class="w-full rounded-xl bg-white border border-blue-300 focus:border-blue-600 focus:outline-none px-4 py-2.5 text-fjuNavy text-sm" />
@@ -496,11 +491,12 @@
         <button
           id="btnTeamLogin"
           type="submit"
-          class="w-full py-2.5 rounded-xl bg-white hover:bg-blue-50 text-blue-800 border border-blue-300 font-extrabold text-sm transition cursor-pointer disabled:opacity-60"
+          class="w-full py-3 rounded-xl bg-fjuBlue hover:bg-blue-700 text-white font-extrabold text-sm transition cursor-pointer disabled:opacity-60"
         >
           Entrar
         </button>
         <p class="text-xs text-center text-slate-600">Esqueceu a senha? Peça uma nova a um ADM.</p>
+        <button id="btnBackToChoices" type="button" class="w-full py-2.5 text-sm font-bold text-blue-800 hover:underline cursor-pointer">← Voltar</button>
       </form>
     </div>
   </div>
@@ -1218,6 +1214,7 @@
   <!-- ===================================================================== -->
   <script src="conquistas.js"></script>
   <script src="compartilhar.js"></script>
+  <script src="relatorios.js"></script>
   <script src="acesso.js"></script>
   <script>
     /**
@@ -1569,39 +1566,6 @@
       if (digits.length <= 2) return digits;
       if (digits.length <= 7) return `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
       return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
-    }
-
-    /**
-     * =====================================================================
-     * 3. IDENTIDADE VISUAL (LOGO SVG CENTRAL FJU)
-     * =====================================================================
-     */
-    function applyFixedLogo() {
-      const svgMarkup = `
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
-          <defs>
-            <linearGradient id="fjuBg" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#0A1638"/>
-              <stop offset="100%" stop-color="#102563"/>
-            </linearGradient>
-            <linearGradient id="fjuRing" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#E11D48"/>
-              <stop offset="50%" stop-color="#38BDF8"/>
-              <stop offset="100%" stop-color="#2563EB"/>
-            </linearGradient>
-          </defs>
-          <circle cx="60" cy="60" r="58" fill="url(#fjuBg)" stroke="url(#fjuRing)" stroke-width="4"/>
-          <text x="60" y="54" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="28" letter-spacing="1">FJU</text>
-          <rect x="26" y="63" width="68" height="3" rx="1.5" fill="#E11D48"/>
-          <text x="60" y="82" text-anchor="middle" fill="#38BDF8" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="11" letter-spacing="2">CENTRAL</text>
-        </svg>
-      `.trim();
-
-      const dataUrl = `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svgMarkup)}`;
-      const headerImg = document.getElementById('fjuLogoImg');
-      const authImg = document.getElementById('authModalLogoImg');
-      if (headerImg) headerImg.src = dataUrl;
-      if (authImg) authImg.src = dataUrl;
     }
 
     /**
@@ -3226,7 +3190,6 @@
       }
 
       const sundayISO = state.currentWeekSundayStr;
-      const saturdayISO = addDaysISO(sundayISO, 6);
       const weekRecs = getRecordsForWeek(sundayISO);
 
       const btn = document.getElementById('btnExportPDF');
@@ -3235,112 +3198,7 @@
       btn.innerHTML = '<span>⏳ Gerando PDF...</span>';
 
       try {
-        const { jsPDF } = window.jspdf;
-        const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-        const pageW = doc.internal.pageSize.getWidth();
-        const pageH = doc.internal.pageSize.getHeight();
-        const margin = 14;
-        const contentW = pageW - margin * 2;
-        let y = 16;
-
-        // Cabeçalho institucional
-        doc.setFillColor(10, 22, 56);
-        doc.roundedRect(margin, y, contentW, 24, 3, 3, 'F');
-        doc.setTextColor(255, 255, 255);
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(15);
-        doc.text('CENTRAL FJU • RELATÓRIO SEMANAL DE AULAS', margin + 5, y + 9.5);
-
-        doc.setFont('helvetica', 'normal');
-        doc.setFontSize(10);
-        doc.setTextColor(56, 189, 248);
-        doc.text(`Período: ${formatDateBR(sundayISO)} a ${formatDateBR(saturdayISO)}`, margin + 5, y + 17.5);
-        y += 30;
-
-        // Resumo Consolidado
-        const totalStudents = weekRecs.reduce((s, r) => s + r.totalStudents, 0);
-        const firstTimeStudents = weekRecs.reduce((s, r) => s + r.firstTimeStudents, 0);
-        doc.setFillColor(241, 245, 249);
-        doc.roundedRect(margin, y, contentW, 16, 2.5, 2.5, 'F');
-        doc.setTextColor(15, 23, 42);
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(9.5);
-        doc.text(
-          `Aulas Lançadas: ${weekRecs.length}/${state.schedule.length}   |   Total de Alunos: ${totalStudents}   |   1ª Vez: ${firstTimeStudents}`,
-          margin + 4,
-          y + 10
-        );
-        y += 22;
-
-        if (weekRecs.length === 0) {
-          doc.setFont('helvetica', 'italic');
-          doc.setFontSize(11);
-          doc.setTextColor(100, 116, 139);
-          doc.text('Nenhuma aula foi lançada nesta semana.', margin, y + 8);
-        } else {
-          // Ordena por dia da semana e horário
-          const dayOrder = { DOM: 0, SEG: 1, TER: 2, QUA: 3, QUI: 4, SEX: 5, SAB: 6 };
-          const orderedRecs = [...weekRecs].sort(
-            (a, b) => (dayOrder[a.dayCode] ?? 9) - (dayOrder[b.dayCode] ?? 9) || parseTimeMinutes(a.scheduledTime) - parseTimeMinutes(b.scheduledTime)
-          );
-
-          for (const rec of orderedRecs) {
-            const validPhotos = [];
-            if (Array.isArray(rec.photos)) {
-              for (const p of rec.photos) {
-                const imgData = await loadImageAsDataUrlForPDF(p);
-                if (imgData) validPhotos.push(imgData);
-              }
-            }
-
-            const photoRows = validPhotos.length > 0 ? Math.ceil(validPhotos.length / 3) : 0;
-            const cardH = 30 + (photoRows > 0 ? photoRows * 34 + 4 : 0);
-
-            if (y + cardH > pageH - 14) {
-              doc.addPage();
-              y = 16;
-            }
-
-            doc.setDrawColor(203, 213, 225);
-            doc.setFillColor(255, 255, 255);
-            doc.roundedRect(margin, y, contentW, cardH, 2.5, 2.5, 'FD');
-
-            const dayMeta = DAYS_META.find(d => d.code === rec.dayCode);
-            doc.setFont('helvetica', 'bold');
-            doc.setFontSize(11);
-            doc.setTextColor(16, 37, 99);
-            doc.text(`${rec.className} (${dayMeta ? dayMeta.name : rec.dayCode} • ${formatClassTime(rec.scheduledTime)})`, margin + 4, y + 7.5);
-
-            doc.setFont('helvetica', 'normal');
-            doc.setFontSize(9.5);
-            doc.setTextColor(30, 41, 59);
-            doc.text(`Data: ${formatDateBR(rec.lessonDate)}   |   Professor: ${rec.teacher}`, margin + 4, y + 14);
-            doc.text(`Total de Alunos: ${rec.totalStudents}   |   Pela 1ª Vez: ${rec.firstTimeStudents}`, margin + 4, y + 20);
-
-            const themeLines = doc.splitTextToSize(`Tema: ${rec.theme}`, contentW - 8);
-            doc.text(themeLines[0] || '', margin + 4, y + 26);
-
-            if (validPhotos.length > 0) {
-              const thumbW = (contentW - 14) / 3;
-              const thumbH = 30;
-              validPhotos.forEach((imgData, idx) => {
-                const col = idx % 3;
-                const row = Math.floor(idx / 3);
-                const px = margin + 4 + col * (thumbW + 3);
-                const py = y + 30 + row * (thumbH + 3);
-                try {
-                  doc.addImage(imgData, 'JPEG', px, py, thumbW, thumbH);
-                } catch (_) {
-                  // Ignora imagem inválida no PDF
-                }
-              });
-            }
-
-            y += cardH + 5;
-          }
-        }
-
-        doc.save(`Relatorio-Central-FJU-${sundayISO}.pdf`);
+        await Relatorios.semana(sundayISO);
         markWeekAsExported(sundayISO);
         renderWeekHeaderAndPolicy();
         showToast('Relatório PDF exportado com sucesso!', 'success');
@@ -3375,142 +3233,7 @@
       }
 
       try {
-        const { jsPDF } = window.jspdf;
-        const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-        const pageW = doc.internal.pageSize.getWidth();
-        const pageH = doc.internal.pageSize.getHeight();
-        const margin = 14;
-        const contentW = pageW - margin * 2;
-        let y = 16;
-
-        const dayMeta = DAYS_META.find(d => d.code === cls.day);
-        const dayLabel = dayMeta ? dayMeta.name : cls.day;
-
-        // Coleta todos os alunos matriculados nesta aula
-        const enrolled = state.enrollments
-          .filter(e => e.classId === cls.id)
-          .sort((a, b) => a.studentName.localeCompare(b.studentName));
-
-        // Coleta todas as presenças desta aula
-        const classRollCalls = state.rollCallRecords.filter(r => r.classId === cls.id && r.present);
-        const uniqueDates = Array.from(new Set(classRollCalls.map(r => r.lessonDate))).sort();
-        const totalSessions = uniqueDates.length;
-
-        const statsByStudent = enrolled.map((enr) => {
-          const attendedDates = classRollCalls.filter(r => r.enrollmentId === enr.id);
-          const count = attendedDates.length;
-          const pct = totalSessions > 0 ? Math.round((count / totalSessions) * 100) : 0;
-          const isAttending = count > 0;
-          return {
-            name: enr.studentName,
-            whatsapp: enr.whatsapp,
-            tribe: enr.tribe || '—',
-            count,
-            pct,
-            status: isAttending ? 'Vindo às aulas' : 'Sem presença'
-          };
-        }).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
-
-        const attendingCount = statsByStudent.filter(s => s.count > 0).length;
-        const absentCount = statsByStudent.length - attendingCount;
-        const avgRate = statsByStudent.length > 0 && totalSessions > 0
-          ? Math.round(statsByStudent.reduce((sum, s) => sum + s.pct, 0) / statsByStudent.length)
-          : 0;
-
-        // Cabeçalho
-        doc.setFillColor(10, 22, 56);
-        doc.roundedRect(margin, y, contentW, 24, 3, 3, 'F');
-        doc.setTextColor(255, 255, 255);
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(14);
-        doc.text(`CENTRAL FJU • DASHBOARD DA AULA`, margin + 5, y + 9.5);
-        doc.setFont('helvetica', 'normal');
-        doc.setFontSize(10);
-        doc.setTextColor(56, 189, 248);
-        doc.text(`${cls.name} (${dayLabel} • ${formatClassTime(cls.time)})${cls.periodoInicio ? `  |  Período desde ${formatDateBR(cls.periodoInicio)}` : ''}`, margin + 5, y + 17.5);
-        y += 30;
-
-        // Cards de resumo (Dashboard da Aula)
-        const boxW = (contentW - 9) / 4;
-        const kpis = [
-          { label: 'Inscritos', value: String(statsByStudent.length) },
-          { label: 'Aulas Registradas', value: String(totalSessions) },
-          { label: 'Vindo às Aulas', value: String(attendingCount) },
-          { label: 'Sem Presença', value: String(absentCount) }
-        ];
-        kpis.forEach((k, idx) => {
-          const bx = margin + idx * (boxW + 3);
-          doc.setFillColor(241, 245, 249);
-          doc.setDrawColor(203, 213, 225);
-          doc.roundedRect(bx, y, boxW, 18, 2, 2, 'FD');
-          doc.setFont('helvetica', 'bold');
-          doc.setFontSize(7.5);
-          doc.setTextColor(71, 85, 105);
-          doc.text(k.label.toUpperCase(), bx + 3, y + 6);
-          doc.setFontSize(13);
-          doc.setTextColor(15, 23, 42);
-          doc.text(k.value, bx + 3, y + 14);
-        });
-        y += 23;
-
-        doc.setFont('helvetica', 'normal');
-        doc.setFontSize(8.5);
-        doc.setTextColor(71, 85, 105);
-        doc.text(`Média de frequência da turma: ${avgRate}%   |   Gerado em: ${formatDateBR(getTodayISOInTZ())}`, margin, y);
-        y += 7;
-
-        // Cabeçalho da Tabela
-        doc.setFillColor(16, 37, 99);
-        doc.rect(margin, y, contentW, 8, 'F');
-        doc.setTextColor(255, 255, 255);
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(8.5);
-        doc.text('Aluno', margin + 2, y + 5.5);
-        doc.text('WhatsApp', margin + 62, y + 5.5);
-        doc.text('Tribo', margin + 100, y + 5.5);
-        doc.text('Presenças', margin + 128, y + 5.5);
-        doc.text('Situação', margin + 150, y + 5.5);
-        y += 8;
-
-        if (statsByStudent.length === 0) {
-          doc.setTextColor(100, 116, 139);
-          doc.setFont('helvetica', 'italic');
-          doc.setFontSize(9.5);
-          doc.text('Nenhum aluno cadastrado nesta aula ainda.', margin + 2, y + 8);
-        } else {
-          statsByStudent.forEach((s, idx) => {
-            if (y + 8 > pageH - 14) {
-              doc.addPage();
-              y = 16;
-            }
-            if (idx % 2 === 0) {
-              doc.setFillColor(248, 250, 252);
-              doc.rect(margin, y, contentW, 7.5, 'F');
-            }
-            doc.setDrawColor(226, 232, 240);
-            doc.line(margin, y + 7.5, margin + contentW, y + 7.5);
-
-            doc.setFont('helvetica', 'normal');
-            doc.setFontSize(8.5);
-            doc.setTextColor(15, 23, 42);
-            doc.text(doc.splitTextToSize(s.name, 57)[0] || '', margin + 2, y + 5.2);
-            doc.text(s.whatsapp || '—', margin + 62, y + 5.2);
-            doc.text(doc.splitTextToSize(s.tribe, 25)[0] || '', margin + 100, y + 5.2);
-            doc.text(`${s.count}/${totalSessions} (${s.pct}%)`, margin + 128, y + 5.2);
-
-            if (s.count > 0) {
-              doc.setTextColor(5, 150, 105);
-            } else {
-              doc.setTextColor(225, 29, 72);
-            }
-            doc.setFont('helvetica', 'bold');
-            doc.text(s.status, margin + 150, y + 5.2);
-            y += 7.5;
-          });
-        }
-
-        const safeName = cls.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-        doc.save(`Aula-${safeName}-${getTodayISOInTZ()}.pdf`);
+        await Relatorios.turma(cls);
         showToast(`PDF da aula "${cls.name}" exportado com sucesso!`, 'success');
       } catch (err) {
         console.error('Erro ao gerar PDF da aula:', err);
@@ -3523,7 +3246,15 @@
      * 10. CONTROLE DE ACESSO (ALUNO LIVRE, PROFESSOR E ADMINISTRADOR)
      * =====================================================================
      */
-    function openAuthModal() {
+    /** A entrada tem dois passos: escolher Aluno ou Equipe e, na equipe, e-mail e senha. */
+    function mostrarLoginDaEquipe(mostrar) {
+      document.getElementById('authChoices').classList.toggle('hidden', mostrar);
+      document.getElementById('authForm').classList.toggle('hidden', !mostrar);
+      document.getElementById('authSubtitle').textContent = mostrar ? 'Acesso da equipe' : 'Escolha como deseja acessar o sistema:';
+    }
+
+    function openAuthModal(equipe = false) {
+      mostrarLoginDaEquipe(equipe);
       document.getElementById('inputAccessPassword').value = '';
       document.getElementById('authErrorMsg').classList.add('hidden');
       const modal = document.getElementById('authModal');
@@ -4347,7 +4078,6 @@
       loadSavedSupabaseConfig();
       initSupabaseClient();
       loadExportedWeeks();
-      applyFixedLogo();
       bindEvents();
 
       await fetchScheduleFromSupabase();
