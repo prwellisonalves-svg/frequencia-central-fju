@@ -65,14 +65,9 @@
         <img id="fjuLogoImg" src="logo.webp" width="447" height="447" alt="Logo Central FJU" class="w-14 h-14 sm:w-16 sm:h-16 rounded-full shadow-md shrink-0" />
 
         <div>
-          <div class="flex items-center gap-2 flex-wrap">
-            <h1 class="text-lg sm:text-xl font-black tracking-tight text-fjuNavy">
-              CENTRAL <span class="text-blue-600">FJU</span>
-            </h1>
-            <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-rose-50 text-fjuRed border border-rose-200">
-              Frequência & Aulas
-            </span>
-          </div>
+          <h1 class="text-lg sm:text-xl font-black tracking-tight text-fjuNavy">
+            CENTRAL <span class="text-blue-600">FJU</span>
+          </h1>
         </div>
       </div>
 
@@ -1235,12 +1230,11 @@
       alunoSessao: 'central_fju_aluno_sessao_v1',
       supabaseCfg: 'central_fju_supabase_cfg_v1',
       exportedWeeks: 'central_fju_exported_weeks_v1',
-      selectedDay: 'central_fju_selected_day_v1',
       customSchedule: 'central_fju_schedule_v1',
     };
 
     // Versões antigas guardavam nome e WhatsApp dos alunos em todo aparelho: apaga
-    ['records', 'enrollments', 'rollcall', 'archived', 'student_profile', 'checkin_sessions'].forEach((nome) => {
+    ['records', 'enrollments', 'rollcall', 'archived', 'student_profile', 'checkin_sessions', 'selected_day'].forEach((nome) => {
       try {
         localStorage.removeItem(`central_fju_${nome}_v1`);
       } catch (_) {
@@ -2395,7 +2389,6 @@
 
         btn.addEventListener('click', () => {
           state.selectedDayCode = dayObj.code;
-          localStorage.setItem(STORAGE_KEYS.selectedDay, dayObj.code);
           renderDayTabsAndClasses();
         });
 
@@ -4073,7 +4066,7 @@
     document.addEventListener('DOMContentLoaded', async () => {
       const todayISO = getTodayISOInTZ();
       state.currentWeekSundayStr = getSundayOfWeek(todayISO);
-      state.selectedDayCode = localStorage.getItem(STORAGE_KEYS.selectedDay) || getCurrentDayCodeInTZ();
+      state.selectedDayCode = getCurrentDayCodeInTZ();
 
       loadSavedSupabaseConfig();
       initSupabaseClient();
