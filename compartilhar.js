@@ -116,15 +116,15 @@ const Compartilhar = (() => {
     const [file] = e.target.files;
     e.target.value = '';
     if (!file) return;
-    const url = URL.createObjectURL(file);
+    const rotulo = $('sharePhotoLabel');
+    rotulo.textContent = 'Preparando a foto...';
     try {
-      foto = await carregar(url);
-      await desenhar();
-    } catch (_) {
-      showToast('Não foi possível abrir esta foto. Tente outra.', 'error');
-    } finally {
-      URL.revokeObjectURL(url);
+      foto = await Fotos.abrir(file);
+    } catch (err) {
+      console.error('foto', file.type, file.size, err);
+      showToast('Não foi possível abrir esta foto. Verifique a internet e tente de novo, ou use um print dela.', 'error');
     }
+    await desenhar(); // também devolve o texto do botão
   }
 
   async function abrir(conquista) {
