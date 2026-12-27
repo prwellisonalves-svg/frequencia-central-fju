@@ -18,7 +18,6 @@ const Acesso = (() => {
     state.rollCallRecords = [];
     state.archivedRollCalls = [];
     state.records = [];
-    state.resumoAulas = new Map();
     state.orgulho = undefined;
     setStudentProfile();
   }
@@ -76,14 +75,7 @@ const Acesso = (() => {
   function esquecerAluno() {
     guardarToken(null);
     state.studentView = null;
-    const resumo = state.resumoAulas;
     limparDados();
-    state.resumoAulas = resumo;
-  }
-
-  async function carregarResumo() {
-    const { data } = await state.supabaseClient.rpc('resumo_aulas');
-    state.resumoAulas = new Map((data || []).map((r) => [r.class_id, Number(r.total)]));
   }
 
   async function carregarAluno() {
@@ -110,7 +102,7 @@ const Acesso = (() => {
     closeAuthModal();
     limparDados();
     applyAccessRole('aluno');
-    await Promise.all([carregarResumo(), carregarAluno()]);
+    await carregarAluno();
     renderAll();
   }
 
@@ -120,7 +112,7 @@ const Acesso = (() => {
       if (r.status !== 'sessao_invalida') showToast(mensagem(r), 'error');
       return false;
     }
-    await Promise.all([carregarResumo(), carregarAluno()]);
+    await carregarAluno();
     renderAll();
     showToast(`Você entrou em ${cls.name}!`, 'success');
     return true;
@@ -146,7 +138,7 @@ const Acesso = (() => {
       if (r.status !== 'sessao_invalida') showToast(mensagem(r), 'error');
       return false;
     }
-    await Promise.all([carregarResumo(), carregarAluno()]);
+    await carregarAluno();
     renderAll();
     return true;
   }

@@ -1362,7 +1362,6 @@
       enrollments: [],
       rollCallRecords: [], // presenças do período atual
       archivedRollCalls: [], // presenças de períodos arquivados
-      resumoAulas: new Map(), // aula -> quantos alunos (visão do aluno, sem nomes)
       alunoToken: null,
       orgulho: undefined, // { tribo, presencas, posicao }; null = sem tribo; undefined = banco ainda não informa
       equipeUsuario: null, // { id, nome, tipo }
@@ -2482,7 +2481,6 @@
           const enrolledItem = studentDigits
             ? state.enrollments.find(e => e.classId === cls.id && normalizeWhatsappDigits(e.whatsapp) === studentDigits)
             : null;
-          const totalEnrolled = state.resumoAulas.get(cls.id) || 0;
 
           const card = document.createElement('div');
           card.className = enrolledItem
@@ -2498,7 +2496,7 @@
                 ${
                   enrolledItem
                     ? '<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-300">✓ Você está inscrito</span>'
-                    : `<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800">${totalEnrolled} aluno(s)</span>`
+                    : ''
                 }
               </div>
               <h3 class="text-base font-extrabold text-fjuNavy mt-3">${escapeHTML(cls.name)}</h3>
