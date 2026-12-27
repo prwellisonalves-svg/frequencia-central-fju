@@ -20,6 +20,7 @@ const Acesso = (() => {
     state.records = [];
     state.orgulho = undefined;
     setStudentProfile();
+    Avisos.limpar();
   }
 
   /** Trava o botão enquanto espera, para um toque duplo não repetir a ação. */
@@ -78,11 +79,15 @@ const Acesso = (() => {
     limparDados();
   }
 
-  async function carregarAluno() {
-    if (!state.alunoToken) return false;
+  async function carregarAluno({ silencioso = false } = {}) {
+    if (!state.alunoToken) {
+      await Avisos.carregar();
+      return false;
+    }
     const r = await chamar('aluno_dados', { p_token: state.alunoToken });
     if (r.status !== 'ok') {
-      if (r.status === 'erro') showToast(SEM_REDE, 'error');
+      if (r.status === 'erro' && !silencioso) showToast(SEM_REDE, 'error');
+      if (r.status === 'sessao_invalida') await Avisos.carregar();
       return false;
     }
     setStudentProfile(r.nome, r.whatsapp, r.tribo);
@@ -95,7 +100,15 @@ const Acesso = (() => {
       ...r.presencas.map((p) => ({ id: p.id, classId: p.class_id, lessonDate: p.lesson_date, enrollmentId: p.enrollment_id, present: true })),
       ...r.aulas_dadas.map((a) => ({ id: `aula-${a.class_id}-${a.lesson_date}`, classId: a.class_id, lessonDate: a.lesson_date, enrollmentId: null, present: true }))
     ];
+    await Avisos.carregar();
     return true;
+  }
+
+  /** Atualiza em segundo plano, quando o aluno volta para o site. */
+  async function atualizarAluno() {
+    const token = state.alunoToken;
+    await carregarAluno({ silencioso: true });
+    if (state.userRole === 'aluno' && state.alunoToken === token) renderAll();
   }
 
   async function entrarComoAluno() {
@@ -231,6 +244,8 @@ const Acesso = (() => {
     renderAll();
     showToast('Você saiu. Até a próxima aula!', 'info');
     await state.supabaseClient.rpc('aluno_sair', { p_token: token });
+    await Avisos.carregar();
+    Avisos.render();
   }
 
   function liberarPin(aluno) {
@@ -427,6 +442,7 @@ const Acesso = (() => {
   }
 
   function ligarEventos() {
+    Avisos.ligar();
     $('authForm').addEventListener('submit', enviarLoginEquipe);
     $('btnSwitchRole').addEventListener('click', () => (state.userRole === 'aluno' ? openAuthModal(true) : sairDaEquipe()));
     $('btnShowTeamLogin').addEventListener('click', () => {
@@ -488,5 +504,5 @@ const Acesso = (() => {
     }
   }
 
-  return { iniciar, entrarComoAluno, escolherAula, sairDaAula, liberarPin };
+  return { iniciar, entrarComoAluno, atualizarAluno, escolherAula, sairDaAula, liberarPin };
 })();
