@@ -14,7 +14,10 @@ import androidx.browser.customtabs.CustomTabColorSchemeParams;
 import androidx.browser.customtabs.CustomTabsClient;
 import androidx.browser.customtabs.CustomTabsServiceConnection;
 import androidx.browser.customtabs.CustomTabsSession;
+import androidx.browser.trusted.Token;
 import androidx.browser.trusted.TrustedWebActivityIntentBuilder;
+
+import com.google.androidbrowserhelper.trusted.SharedPreferencesTokenStore;
 
 import java.util.List;
 
@@ -60,6 +63,8 @@ public class Entrada extends Activity {
                             .build(sessao)
                             .launchTrustedWebActivity(Entrada.this);
                     abriu = true;
+                    // Autoriza só este navegador a mostrar notificações pelo app
+                    new SharedPreferencesTokenStore(Entrada.this).store(Token.create(navegador, getPackageManager()));
                 } catch (ActivityNotFoundException e) {
                     abrirNoNavegador();
                 }

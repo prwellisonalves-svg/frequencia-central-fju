@@ -243,6 +243,7 @@ const Acesso = (() => {
     esquecerAluno();
     renderAll();
     showToast('Você saiu. Até a próxima aula!', 'info');
+    await Avisos.desligarCelular(token);
     await state.supabaseClient.rpc('aluno_sair', { p_token: token });
     await Avisos.carregar();
     Avisos.render();
@@ -494,6 +495,7 @@ const Acesso = (() => {
     const params = new URLSearchParams(location.search);
     if (params.get('aluno') === '1' || params.get('modo') === 'aluno') {
       await entrarComoAluno();
+      if (params.get('avisos') === '1') Avisos.abrir(); // veio de uma notificação
       return;
     }
     const { data } = await state.supabaseClient.auth.getSession();

@@ -1150,6 +1150,25 @@
         <ul id="avisosLista" class="divide-y divide-blue-100"></ul>
         <p id="avisosDica" class="hidden px-5 py-4 text-sm text-blue-900 bg-blue-50 border-t border-blue-100">Entre com seu WhatsApp e PIN para ver também os avisos das suas aulas.</p>
       </div>
+      <div id="avisosCelular" class="hidden px-5 py-4 bg-blue-50 border-t border-blue-200 text-sm text-blue-900">
+        <button id="btnLigarCelular" data-celular="pode" type="button" class="hidden w-full px-5 py-3 rounded-xl text-sm font-extrabold bg-fjuBlue hover:bg-blue-700 text-white cursor-pointer disabled:opacity-60">Receber também no celular</button>
+        <div data-celular="ligado" class="hidden">
+          <div class="flex items-center justify-between gap-3">
+            <p class="font-semibold">Os avisos também chegam neste celular.</p>
+            <button id="btnDesligarCelular" type="button" class="shrink-0 px-3 py-2 rounded-lg text-xs font-bold bg-white hover:bg-blue-100 text-blue-800 border border-blue-300 cursor-pointer">Desligar</button>
+          </div>
+        </div>
+        <p data-celular="negado" class="hidden">As notificações estão bloqueadas. Para receber no celular, libere a Central FJU nas configurações de notificações do aparelho ou do navegador.</p>
+        <div data-celular="iphone" class="hidden">
+          <p class="font-extrabold">Para receber também no iPhone</p>
+          <ol class="mt-1 list-decimal pl-5 space-y-0.5">
+            <li>No Safari, toque em Compartilhar e em Adicionar à Tela de Início.</li>
+            <li>Abra a Central FJU pelo ícone novo e entre com seu PIN.</li>
+            <li>Toque no sininho e em Receber também no celular.</li>
+          </ol>
+        </div>
+        <p data-celular="sem" class="hidden">Para receber também no celular, abra o site no Chrome ou baixe o app.</p>
+      </div>
     </div>
   </div>
 
