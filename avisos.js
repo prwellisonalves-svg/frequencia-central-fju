@@ -23,6 +23,8 @@ const Avisos = (() => {
   let vistos = new Set();
   let lidosAgora = new Set(); // continuam marcados como novos enquanto a lista está aberta
   let ultimaBusca = 0;
+  let chavePush = null; // vazia enquanto o envio ao celular não estiver ligado no banco
+  let celular = '';     // situação deste aparelho: 'pode', 'ligado', 'negado', 'iphone' ou 'sem'
 
   const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
   const diaDaSemana = (codigo) => (DAYS_META.find((d) => d.code === codigo) || DAYS_META[0]).name.toLowerCase();
@@ -55,14 +57,15 @@ const Avisos = (() => {
   }
 
   // ---------- Os avisos ----------
-  function montar() {
+  /** Também roda no servidor, para o envio ao celular: não pode usar nada da tela. */
+  function montar(doBanco = recados) {
     const hoje = getTodayISOInTZ();
     const limite = addDaysISO(hoje, -DIAS_GUARDADOS);
     const lista = [];
     const matriculas = state.alunoToken ? state.enrollments : [];
     const turma = new Map(state.schedule.map((c) => [c.id, c]));
 
-    recados.forEach((r) => {
+    doBanco.forEach((r) => {
       const m = matriculas.find((x) => x.classId === r.class_id);
       if (r.class_id && (!m || new Date(r.criado_em) < new Date(m.createdAt || 0))) return; // recado de antes da matrícula
       lista.push({ id: `recado:${r.id}`, tipo: r.tipo, titulo: r.titulo, texto: r.texto, quando: horario(r.criado_em) });
@@ -73,7 +76,7 @@ const Avisos = (() => {
       if (!cls) return;
       const periodo = Conquistas.periodoDaAula(cls);
       const minhas = state.rollCallRecords.filter((r) => r.present && r.enrollmentId === m.id);
-      const cancelada = recados.some((r) => r.tipo === 'cancelada' && r.data === hoje && (!r.class_id || r.class_id === cls.id));
+      const cancelada = doBanco.some((r) => r.tipo === 'cancelada' && r.data === hoje && (!r.class_id || r.class_id === cls.id));
 
       if (cls.day === getCurrentDayCodeInTZ() && hoje >= periodo.inicio && hoje <= periodo.fim && !cancelada
         && agoraEmMinutos() < parseTimeMinutes(cls.time) && !minhas.some((r) => r.lessonDate === hoje)) {
@@ -159,9 +162,93 @@ const Avisos = (() => {
       ul.appendChild(li);
     });
     $('avisosDica').classList.toggle('hidden', Boolean(state.alunoToken));
+    renderCelular();
+  }
+
+  // ---------- Receber no celular ----------
+  const ehIphone = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+  async function inscricaoAtual() {
+    const sw = await navigator.serviceWorker.getRegistration();
+    return sw ? sw.pushManager.getSubscription() : null;
+  }
+
+  function gravarAparelho(inscricao) {
+    const { endpoint, keys } = inscricao.toJSON();
+    return state.supabaseClient.rpc('aluno_ligar_push', {
+      p_token: state.alunoToken, p_endpoint: endpoint, p_p256dh: keys.p256dh, p_auth: keys.auth
+    });
+  }
+
+  /** Descobre a situação deste aparelho. Se já estava ligado, confirma no banco. */
+  async function verCelular() {
+    if (!state.alunoToken || state.isDemoMode) return;
+    if (!chavePush) {
+      const { data } = await state.supabaseClient.rpc('push_chave');
+      chavePush = data || null;
+      if (!chavePush) return;
+    }
+    if (!('Notification' in window && 'PushManager' in window && 'serviceWorker' in navigator)) {
+      celular = ehIphone() ? 'iphone' : 'sem';
+    } else if (Notification.permission === 'denied') {
+      celular = 'negado';
+    } else {
+      const inscricao = Notification.permission === 'granted' ? await inscricaoAtual() : null;
+      const { data } = inscricao ? await gravarAparelho(inscricao) : {};
+      celular = data ? 'ligado' : 'pode';
+    }
+    renderCelular();
+  }
+
+  function renderCelular() {
+    const visivel = Boolean(state.alunoToken && chavePush && celular);
+    $('avisosCelular').classList.toggle('hidden', !visivel);
+    if (visivel) document.querySelectorAll('[data-celular]').forEach((el) => el.classList.toggle('hidden', el.dataset.celular !== celular));
+  }
+
+  async function ligarCelular() {
+    const botao = $('btnLigarCelular');
+    botao.disabled = true;
+    try {
+      const permissao = await Notification.requestPermission();
+      if (permissao !== 'granted') {
+        celular = permissao === 'denied' ? 'negado' : 'pode';
+        return;
+      }
+      await navigator.serviceWorker.register('sw.js');
+      const sw = await navigator.serviceWorker.ready;
+      const chave = Uint8Array.from(atob(chavePush.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
+      const inscricao = await sw.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: chave });
+      const { data, error } = await gravarAparelho(inscricao);
+      if (error || !data) throw error || new Error('sessão inválida');
+      celular = 'ligado';
+      await sw.showNotification('Pronto!', { body: 'Os avisos da Central FJU vão chegar aqui.', icon: 'icone-192.png', badge: 'icone-aviso.png', tag: 'ligado', lang: 'pt-BR' });
+    } catch (err) {
+      console.error('ligar celular', err);
+      showToast('Não deu para ligar as notificações neste celular. Verifique a internet e tente de novo.', 'error');
+    } finally {
+      botao.disabled = false;
+      renderCelular();
+    }
+  }
+
+  /** Para de receber neste aparelho. Também roda quando o aluno sai da conta. */
+  async function desligarCelular(token = state.alunoToken) {
+    try {
+      const inscricao = 'serviceWorker' in navigator && 'PushManager' in window ? await inscricaoAtual() : null;
+      if (inscricao) {
+        await inscricao.unsubscribe();
+        await state.supabaseClient.rpc('aluno_desligar_push', { p_token: token, p_endpoint: inscricao.endpoint });
+      }
+      celular = 'pode';
+    } catch (err) {
+      console.error('desligar celular', err);
+    }
+    renderCelular();
   }
 
   function abrir() {
+    verCelular();
     const lista = montar();
     const novos = lista.filter((a) => !vistos.has(a.id)).map((a) => a.id);
     lidosAgora = new Set(novos);
@@ -189,12 +276,14 @@ const Avisos = (() => {
     if (error) console.error('aluno_avisos', error);
     else recados = data.recados;
     vistos = new Set([...lerLocais(), ...(data?.vistos || [])]);
+    verCelular();
   }
 
   function limpar() {
     recados = recados.filter((r) => !r.class_id);
     vistos = new Set();
     lidosAgora = new Set();
+    celular = '';
   }
 
   // ===================================================================
@@ -315,6 +404,14 @@ const Avisos = (() => {
   function ligar() {
     $('btnAvisos').addEventListener('click', abrir);
     $('btnCloseAvisosModal').addEventListener('click', fechar);
+    $('btnLigarCelular').addEventListener('click', ligarCelular);
+    $('btnDesligarCelular').addEventListener('click', () => desligarCelular());
+    // Aluno tocou numa notificação com o site já aberto
+    navigator.serviceWorker?.addEventListener('message', async (e) => {
+      if (e.data !== 'abrir-avisos' || state.userRole !== 'aluno') return;
+      await Acesso.atualizarAluno();
+      abrir();
+    });
     $('btnOpenRecados').addEventListener('click', abrirRecados);
     $('btnCloseRecadosModal').addEventListener('click', () => toggleModal('recadosModal', false));
     $('recadoForm').addEventListener('submit', enviarRecado);
@@ -327,5 +424,5 @@ const Avisos = (() => {
     });
   }
 
-  return { ligar, carregar, limpar, render, montar };
+  return { ligar, carregar, limpar, render, montar, abrir, desligarCelular };
 })();
