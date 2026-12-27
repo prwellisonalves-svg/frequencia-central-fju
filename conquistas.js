@@ -123,22 +123,29 @@ const Conquistas = (() => {
 
       let seguidas = 0;
       let melhorSequencia = 0;
+      let semanaDoMes = null; // domingo da semana que completou o mês
       [...semanas.keys()].sort().forEach((s) => {
         seguidas = semanas.get(s) ? seguidas + 1 : 0;
         melhorSequencia = Math.max(melhorSequencia, seguidas);
+        if (!semanaDoMes && seguidas >= SEMANAS_MES) semanaDoMes = s;
       });
 
       // Durante o período a meta é o previsto; no fim, vale o que realmente foi dado.
       const previstas = periodos.reduce((soma, p) => soma + p.aulas, 0);
       const total = encerrado ? Math.max(dadas, Math.ceil(previstas / 2)) : previstas;
 
+      // Dia em que cada conquista foi ganha, para o sininho de avisos
+      const vindas = aulas.filter((a) => a.veio).map((a) => a.data).sort();
+      const depoisDoFim = addDaysISO(fim, 1);
+      const diaDoMes = semanaDoMes && vindas.filter((d) => getSundayOfWeek(d) === semanaDoMes).pop();
+
       const trilha = TRILHA.map((t) => {
         if (t.id === 'formado') {
           const meta = Math.ceil(total * MINIMO_FORMATURA);
-          return { ...t, meta, ganha: encerrado && presencas >= meta };
+          return { ...t, meta, ganha: encerrado && presencas >= meta, em: depoisDoFim };
         }
         const meta = t.parte ? Math.ceil(total * t.parte) : 1;
-        return { ...t, meta, ganha: presencas >= meta };
+        return { ...t, meta, ganha: presencas >= meta, em: vindas[meta - 1] };
       }).filter((t, i, todas) => t.id === 'formado' || i === 0 || t.meta > todas[i - 1].meta); // curso curto: sem etapas repetidas
 
       const faltas = dadas - presencas;
@@ -146,6 +153,7 @@ const Conquistas = (() => {
         {
           id: 'mes-completo', nome: 'Mês Completo', icone: 'calendario',
           ganha: melhorSequencia >= SEMANAS_MES,
+          em: diaDoMes,
           texto: melhorSequencia >= SEMANAS_MES
             ? '4 semanas seguidas sem faltar'
             : `${seguidas} de ${SEMANAS_MES} semanas seguidas`
@@ -153,6 +161,7 @@ const Conquistas = (() => {
         {
           id: 'presenca-de-ouro', nome: 'Presença de Ouro', icone: 'diamante', ouro: true,
           ganha: encerrado && faltas === 0 && presencas >= total,
+          em: depoisDoFim,
           texto: faltas > 0
             ? 'Tente de novo no próximo período'
             : encerrado ? '100% de presença' : 'Não falte até o fim do período'
@@ -358,16 +367,19 @@ const Conquistas = (() => {
   function listarGanhas(cursos) {
     const ganhas = cursos.flatMap((c) =>
       [...c.trilha, ...c.especiais].filter((i) => i.ganha).map((i) => ({
-        id: `${c.chave}:${i.id}`, vista: `${c.inicio}|${c.chave}:${i.id}`, nome: i.nome, curso: c.nome
+        id: `${c.chave}:${i.id}`, vista: `${c.inicio}|${c.chave}:${i.id}`, nome: i.nome, curso: c.nome, em: i.em
       }))
     );
     const o = cursos.length > 0 && orgulhoDaTribo();
-    if (o && o.ganha) ganhas.push({ id: o.id, vista: `${o.id}|${o.tribo}`, nome: o.nome, curso: o.tribo });
+    if (o && o.ganha) ganhas.push({ id: o.id, vista: `${o.id}|${o.tribo}`, nome: o.nome, curso: o.tribo, em: cursos.flatMap((c) => c.aulas.filter((a) => a.veio).map((a) => a.data)).sort().pop() });
     return ganhas;
   }
 
   /** Total de conquistas ganhas, para o card da área do aluno. */
   const contar = (matriculas) => listarGanhas(calcularAgora(matriculas)).length;
+
+  /** As mesmas conquistas, com o dia em que cada uma foi ganha. */
+  const ganhasComData = (matriculas) => listarGanhas(calcularAgora(matriculas)).filter((g) => g.em);
 
   function render(matriculas, aluno) {
     const lista = document.getElementById('studentAchievementsContainer');
@@ -431,5 +443,5 @@ const Conquistas = (() => {
     }
   }
 
-  return { calcular, contar, periodoDaAula, DURACOES, nomeDuracao, render };
+  return { calcular, contar, ganhasComData, periodoDaAula, DURACOES, nomeDuracao, render };
 })();
