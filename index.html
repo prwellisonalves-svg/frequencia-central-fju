@@ -2479,6 +2479,8 @@
     }
 
     function renderDayTabsAndClasses() {
+      // A aula se repete toda semana: o aluno vê só o dia, sem data
+      const isStudent = state.userRole === 'aluno';
       const sundayISO = state.currentWeekSundayStr;
       const tabsContainer = document.getElementById('daysTabsContainer');
       tabsContainer.innerHTML = '';
@@ -2504,11 +2506,11 @@
                 ? 'bg-emerald-100 text-emerald-800'
                 : 'bg-blue-100 text-blue-800'
             }">
-              ${state.userRole === 'aluno' ? `${dayClasses.length} aula(s)` : `${filledCount}/${dayClasses.length}`}
+              ${isStudent ? `${dayClasses.length} aula(s)` : `${filledCount}/${dayClasses.length}`}
             </span>
           </div>
           <p class="text-sm font-extrabold ${isSelected ? 'text-white' : 'text-fjuNavy'} mt-1 truncate">${dayObj.name}</p>
-          <p class="text-[11px] ${isSelected ? 'text-blue-100' : 'text-slate-600'} mt-0.5">${formatDateBR(dayDateISO)}</p>
+          ${isStudent ? '' : `<p class="text-[11px] ${isSelected ? 'text-blue-100' : 'text-slate-600'} mt-0.5">${formatDateBR(dayDateISO)}</p>`}
         `;
 
         btn.addEventListener('click', () => {
@@ -2529,7 +2531,7 @@
       const activeDayMeta = DAYS_META.find(d => d.code === state.selectedDayCode) || DAYS_META[0];
       const activeDayISO = addDaysISO(sundayISO, activeDayMeta.offset);
       document.getElementById('selectedDayDatePreview').textContent =
-        `${activeDayMeta.name} • ${formatDateBR(activeDayISO)}`;
+        isStudent ? activeDayMeta.name : `${activeDayMeta.name} • ${formatDateBR(activeDayISO)}`;
 
       // Renderiza aulas do dia ordenadas por horário
       const classesContainer = document.getElementById('dayClassesContainer');
@@ -2539,7 +2541,6 @@
         .filter(c => c.day === state.selectedDayCode)
         .sort((a, b) => parseTimeMinutes(a.time) - parseTimeMinutes(b.time) || a.name.localeCompare(b.name));
 
-      const isStudent = state.userRole === 'aluno';
       const studentDigits = normalizeWhatsappDigits(state.studentProfile.whatsapp);
 
       dayClasses.forEach((cls) => {
