@@ -1220,6 +1220,26 @@
   </div>
 
   <!-- ===================================================================== -->
+  <!-- MODAL: ALUNOS DA TURMA (EQUIPE)                                       -->
+  <!-- ===================================================================== -->
+  <div id="turmaModal" role="dialog" aria-modal="true" aria-labelledby="turmaTitulo" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#0A1638]/70 backdrop-blur-sm">
+    <div class="w-full max-w-lg max-h-[88vh] flex flex-col rounded-2xl bg-white border border-blue-200 shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 bg-gradient-to-r from-[#1D4ED8] to-[#1E3A9A] border-b border-blue-200 flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-sky-200">Alunos da aula</p>
+          <h3 id="turmaTitulo" class="text-base font-extrabold text-white"></h3>
+          <p id="turmaSubtitulo" class="text-xs text-blue-100"></p>
+        </div>
+        <button id="btnCloseTurmaModal" type="button" aria-label="Fechar" class="text-blue-100 hover:text-white p-2 rounded-xl hover:bg-white/10 transition cursor-pointer">✕</button>
+      </div>
+      <div id="turmaRolagem" class="overflow-y-auto">
+        <div id="turmaResumo" class="px-5 py-3 flex flex-wrap gap-2 bg-blue-50 border-b border-blue-100 empty:hidden"></div>
+        <ul id="turmaLista" class="divide-y divide-blue-100"></ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
   <!-- MODAL: BAIXAR O APP (ANDROID E IPHONE)                                -->
   <!-- ===================================================================== -->
   <div id="appModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#0A1638]/70 backdrop-blur-sm">
@@ -1365,6 +1385,7 @@
   <script src="conquistas.js"></script>
   <script src="compartilhar.js"></script>
   <script src="relatorios.js"></script>
+  <script src="turma.js"></script>
   <script src="avisos.js"></script>
   <script src="acesso.js"></script>
   <script>
@@ -2606,9 +2627,14 @@
                 ${escapeHTML(formatClassTime(cls.time))}
               </span>
               <div class="flex flex-wrap items-center justify-end gap-1.5">
-                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap bg-blue-100 text-blue-800 border border-blue-200" title="Alunos inscritos na lista de chamada">
+                <button
+                  type="button"
+                  class="btn-turma text-xs font-extrabold px-3 py-1 rounded-full whitespace-nowrap bg-blue-100 hover:bg-fjuBlue text-blue-800 hover:text-white border border-blue-300 transition cursor-pointer"
+                  title="Ver os alunos desta aula"
+                  aria-label="Ver os alunos de ${escapeHTML(cls.name)}: ${enrolledForClass}"
+                >
                   👥 ${enrolledForClass}
-                </span>
+                </button>
                 ${
                   rec
                     ? '<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-300">✓ Preenchida</span>'
@@ -2709,6 +2735,11 @@
             </button>
           </div>
         `;
+
+        card.querySelector('.btn-turma').addEventListener('click', (e) => {
+          e.stopPropagation(); // o clique do card abre o lançamento de frequência
+          Turma.abrir(cls);
+        });
 
         const pdfClassBtn = card.querySelector('.btn-export-class-pdf');
         if (pdfClassBtn) {
